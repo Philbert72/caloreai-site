@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calore: every meal, counted from one photo</title>
+<meta name="description" content="Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day.">
+<meta name="theme-color" content="#f7f4ec">
+<link rel="preload" as="image" href="assets/app-home.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+  /* Same palette and faces as style.css and the app, so the site and the
+     product read as one thing. The homepage carries its own layout. */
+  :root {
+    --forest: #0c3c26;
+    --lime: #a1d845;
+    --sun: #ffda1f;
+    --cream: #f7f4ec;
+    --text-secondary: #4f6156;
+    --nav-h: 76px;
+    --gutter: clamp(20px, 5.5vw, 88px);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--forest);
+    font: 400 17px/1.6 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--sun); color: var(--forest); }
+  a { color: inherit; text-underline-offset: 4px; text-decoration-color: var(--lime); }
+  :focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; border-radius: 6px; }
+  img { display: block; max-width: 100%; }
+
+  /* ── Nav ─────────────────────────────────────────── */
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 20;
+    height: var(--nav-h);
+    padding: 0 var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .nav > * { pointer-events: auto; }
+  .nav .wordmark img { height: 28px; width: auto; }
+  .nav ul { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .nav ul a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    background: rgb(247 244 236 / 0.82);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: background-color 160ms ease-out;
+  }
+  .nav ul a:hover { background: #fff; }
+
+  /* ── The story ───────────────────────────────────── */
+  /* One tall section and one sticky stage. The phone stays on stage the whole
+     way down: it rises into view, stands up between the two halves of the
+     line, then steps right while each feature takes the left. JS sets the
+     height from the timeline. */
+  .story { position: relative; height: 660svh; }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    contain: layout paint;
+  }
+
+  .display {
+    font-family: "Baloo 2", Nunito, system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .intro {
+    position: absolute;
+    left: var(--gutter);
+    top: 50%;
+    width: min(36rem, 40vw);
+    transform: translateY(-50%);
+    z-index: 3;
+  }
+  .intro h1 {
+    margin: 0 0 22px;
+    font-size: clamp(2.6rem, 4.9vw, 5.4rem);
+    line-height: 0.98;
+  }
+  .intro h1 em { font-style: normal; position: relative; white-space: nowrap; }
+  /* A hand-drawn sun-yellow underline. */
+  .intro h1 em svg {
+    position: absolute;
+    left: -2%;
+    bottom: -0.04em;
+    width: 104%;
+    height: 0.28em;
+    z-index: -1;
+  }
+  .intro p, .feature p {
+    margin: 0;
+    max-width: 30rem;
+    font-size: clamp(17px, 1.35vw, 20px);
+    color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+
+  /* The line set either side of the phone once it stands up. */
+  .outro {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    z-index: 1;
+    pointer-events: none;
+    font-size: clamp(2.75rem, 5.6vw, 6rem);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+  }
+  .outro .side {
+    position: absolute;
+    top: 50%;
+    width: calc(50% - var(--half-phone, 200px) - 40px);
+  }
+  .outro .left { left: 0; text-align: right; transform: translateY(-78%); }
+  .outro .right { right: 0; text-align: left; transform: translateY(-4%); }
+  .outro .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .outro .line > span { display: block; will-change: transform; }
+
+  /* One feature at a time on the left while the phone shows it on the right. */
+  .feature {
+    position: absolute;
+    left: var(--gutter);
+    top: 50%;
+    width: min(32rem, 40vw);
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .feature h2 {
+    margin: 0 0 18px;
+    font-size: clamp(2.3rem, 4vw, 4.4rem);
+    line-height: 1;
+  }
+  .feature .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--forest);
+  }
+  .feature .tag svg { width: 22px; height: 22px; }
+
+  .sun {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    background: var(--sun);
+    z-index: 0;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  /* ── Phone ───────────────────────────────────────── */
+  /* Drawn at 720px wide and only ever scaled down, so the screenshots stay
+     sharp at every pose. */
+  .phone {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 720px;
+    height: 1508px;
+    z-index: 2;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  .phone .body {
+    position: absolute;
+    inset: 0;
+    border-radius: 125px;
+    padding: 23px;
+    background: linear-gradient(150deg, #2c3a33 0%, #101814 38%, #18221d 70%, #0b110e 100%);
+    box-shadow:
+      inset 0 0 0 2px #3d4b44,
+      inset 0 0 0 8px #0c120f,
+      0 70px 130px -36px rgb(12 60 38 / 0.45),
+      0 26px 52px -20px rgb(12 60 38 / 0.35);
+  }
+  .phone .screen {
+    position: relative;
+    height: 100%;
+    border-radius: 103px;
+    overflow: hidden;
+    background: var(--cream);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+  }
+  .phone .shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    will-change: transform, opacity;
+  }
+  .phone .shot + .shot { opacity: 0; }
+  .phone .island {
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    width: 200px;
+    height: 58px;
+    margin-left: -100px;
+    border-radius: 999px;
+    background: #050706;
+    z-index: 5;
+  }
+  .phone .btn {
+    position: absolute;
+    width: 8px;
+    background: linear-gradient(90deg, #0d1411, #33423a);
+    border-radius: 4px;
+  }
+  .phone .btn.l { left: -6px; }
+  .phone .btn.r { right: -6px; background: linear-gradient(270deg, #0d1411, #33423a); }
+
+  /* ── Footer ──────────────────────────────────────── */
+  .foot {
+    position: relative;
+    z-index: 5;
+    background: var(--forest);
+    color: #e9efe9;
+    padding: 56px var(--gutter) 48px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    align-items: end;
+    justify-content: space-between;
+  }
+  .foot p { margin: 0; font-size: 15px; color: #d3e6bf; }
+  .foot strong {
+    display: block;
+    font-family: "Baloo 2", Nunito, sans-serif;
+    font-size: 26px;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .foot ul { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font-weight: 700; font-size: 15px; }
+  .foot a { color: #fff; text-decoration-color: var(--lime); }
+  .foot a:hover { color: var(--sun); }
+  .foot :focus-visible { outline-color: var(--sun); }
+
+  /* ── Small screens ───────────────────────────────── */
+  @media (max-width: 899px) {
+    :root { --nav-h: 64px; }
+    .nav .wordmark img { height: 24px; }
+    .nav ul a { padding: 7px 12px; font-size: 14px; }
+    .intro, .feature {
+      top: calc(var(--nav-h) + 3svh);
+      left: var(--gutter);
+      right: var(--gutter);
+      width: auto;
+      transform: none;
+    }
+    .intro h1 { font-size: clamp(2.3rem, 10.5vw, 3.6rem); margin-bottom: 14px; }
+    .feature h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 10px; }
+    .feature .tag { margin-bottom: 10px; font-size: 14px; }
+    .intro p, .feature p { font-size: 16px; max-width: 26rem; }
+    .feature p { font-size: 15px; line-height: 1.5; }
+    .outro {
+      inset: calc(var(--nav-h) + 8px) var(--gutter) auto;
+      font-size: clamp(2rem, 8.6vw, 3rem);
+      text-align: center;
+    }
+    .outro .side { position: static; width: auto; transform: none; text-align: center; }
+    .outro .line { display: inline-block; vertical-align: top; }
+    .outro .left .line + .line, .outro .right .line + .line { margin-left: 0.22em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .outro { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="wordmark" href="/" aria-label="Calore home"><img src="calore-wordmark.png" alt="Calore" width="140" height="28"></a>
+  <ul>
+    <li><a href="/feedback/">Help</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="story" aria-labelledby="hero-title">
+    <div class="stage">
+      <div class="sun" aria-hidden="true"></div>
+
+      <div class="intro">
+        <h1 id="hero-title" class="display">Every meal, counted from <em>one photo.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h1>
+        <p>Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day against goals made for your body.</p>
+      </div>
+
+      <p class="outro display">
+        <span class="side left"><span class="line"><span>Snap the</span></span><span class="line"><span>plate.</span></span></span>
+        <span class="side right"><span class="line"><span>We count</span></span><span class="line"><span>the rest.</span></span></span>
+      </p>
+
+      <!-- Each feature names the app tab it lives on, with the tab's own icon. -->
+      <article class="feature" data-shot="1">
+        <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M12 4v16M15.5 10h2M15.5 14h2"/></svg>Meals</p>
+        <h2 class="display">Look back at any day.</h2>
+        <p>Meals keeps every day you've logged. Pick a day in the week to see each meal with its calories and macros, how the day added up, and your daily average for the week.</p>
+      </article>
+
+      <article class="feature" data-shot="2">
+        <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Goals</p>
+        <h2 class="display">Targets made for your body.</h2>
+        <p>Calore works out your calorie, protein, carb and fat targets from your body and your pace, then shows today against each one. Log your weight to see how far you are from your goal, and about how long it'll take.</p>
+      </article>
+
+      <article class="feature" data-shot="3">
+        <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg>Social</p>
+        <h2 class="display">Eat with friends.</h2>
+        <p>Add friends and see what they're eating. Cheer a meal on, leave a comment, or log the same dish for yourself.</p>
+      </article>
+
+      <div class="phone">
+        <div class="body">
+          <span class="btn l" style="top:252px;height:74px"></span>
+          <span class="btn l" style="top:384px;height:132px"></span>
+          <span class="btn l" style="top:540px;height:132px"></span>
+          <span class="btn r" style="top:420px;height:204px"></span>
+          <span class="btn r" style="top:840px;height:144px"></span>
+          <div class="screen">
+            <img class="shot" src="assets/app-home.webp" width="1320" height="2868" fetchpriority="high"
+                 alt="Calore's home screen: Good afternoon, Thomas. 2,300 kcal left today, with protein, carbs and fat below and one logged meal.">
+            <img class="shot" src="assets/app-meals.webp" width="1320" height="2868" decoding="async" fetchpriority="low"
+                 alt="The Meals tab: last week with a daily average of 1,384 kcal, and the four meals logged on Monday 23 November.">
+            <img class="shot" src="assets/app-goals.webp" width="1320" height="2868" decoding="async" fetchpriority="low"
+                 alt="The Goals tab: 810 of 3,110 kcal, protein, carbs and fat against their targets, and a body weight of 70 kg on the way to 73 kg.">
+            <img class="shot" src="assets/app-social.webp" width="1320" height="2868" decoding="async" fetchpriority="low"
+                 alt="The Social tab: a friend's lunch post with its photo, 810 kcal, macros, reactions and a Log this button.">
+            <span class="island"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <strong>Calore</strong>
+    <p>Snap a meal. See what's in it.</p>
+  </div>
+  <ul>
+    <li><a href="/feedback/">Help &amp; feedback</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+    <li><a href="/terms/">Terms</a></li>
+    <li><a href="/delete-account/">Delete your account</a></li>
+  </ul>
+</footer>
+
+<script>
+(() => {
+  const story = document.querySelector('.story');
+  const stage = story.querySelector('.stage');
+  const phone = story.querySelector('.phone');
+  const intro = story.querySelector('.intro');
+  const outro = story.querySelector('.outro');
+  const sun = story.querySelector('.sun');
+  const lines = [...story.querySelectorAll('.outro .line > span')];
+  const shots = [...story.querySelectorAll('.shot')];
+  const features = [...story.querySelectorAll('.feature')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const PW = phone.offsetWidth, PH = phone.offsetHeight;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const inOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const out = t => 1 - Math.pow(1 - t, 4);
+  // Progress of `u` through [a, b], 0..1.
+  const span = (u, a, b) => clamp((u - a) / (b - a));
+
+  // The timeline, in screen-heights of scroll.
+  const T = {
+    rise: [0, 1.3],          // top half of the phone → the whole phone, centred
+    outroIn: [0.55, 1.15],
+    step: [1.8, 2.6],        // phone steps right, the first feature arrives
+    outroOut: [1.8, 2.15],
+    features: [2.15, 3.55, 4.95], // where each feature starts taking over
+    swap: 0.42,              // how long one feature takes to hand over
+    end: 5.7,
+  };
+  story.style.height = `${(T.end + 1) * 100}svh`;
+
+  let P = {}, vw, vh, wide;
+
+  function layout() {
+    vw = stage.clientWidth;
+    vh = stage.clientHeight;
+    wide = vw >= 900;
+    const nav = wide ? 76 : 64;
+    // Layout boxes, not painted ones: the copy is mid-animation at whatever
+    // scroll position a resize lands on.
+    const rel = el => el.offsetTop + el.offsetHeight;
+
+    if (wide) {
+      // Opening: upright on the right, only the top half above the fold.
+      const top = nav + 28;
+      const s0 = Math.min((vh - top) / (PH * 0.56), vw * 0.46 / PW, 1);
+      P.start = { s: s0, x: vw * 0.72, y: top + PH * s0 / 2 };
+      const s1 = Math.min((vh - nav - 40) / PH, 0.82);
+      P.centre = { s: s1, x: vw / 2, y: nav / 2 + vh / 2 };
+      const s2 = s1 * 0.96;
+      P.right = { s: s2, x: Math.min(vw * 0.7, vw - 88 - PW * s2 / 2), y: nav / 2 + vh / 2 };
+      // Features centre on the stage, beside the phone.
+      features.forEach(f => f.style.top = `${(vh + nav / 2 - f.offsetHeight) / 2}px`);
+    } else {
+      features.forEach(f => f.style.top = '');
+      const s0 = Math.min(vw * 0.9 / PW, 1);
+      const top0 = rel(intro) + 26;
+      P.start = { s: s0, x: vw / 2, y: top0 + PH * s0 / 2 };
+      const fit = top => {
+        const s = Math.min((vh - top - 18) / PH, vw * 0.78 / PW);
+        return { s, x: vw / 2, y: top + PH * s / 2 };
+      };
+      P.centre = fit((reduce.matches ? rel(intro) : rel(outro)) + 22);
+      P.right = fit(Math.max(...features.map(rel)) + 20);
+    }
+
+    const d = PH * P.centre.s * 0.78;
+    sun.style.width = sun.style.height = d + 'px';
+    outro.style.setProperty('--half-phone', (PW * P.centre.s / 2) + 'px');
+  }
+
+  const mix = (a, b, t) => ({ s: lerp(a.s, b.s, t), x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) });
+
+  function render(u) {
+    const rm = reduce.matches;
+
+    // Phone pose.
+    let pose;
+    if (rm) pose = P.right;
+    else if (u < T.step[0]) pose = mix(P.start, P.centre, inOut(span(u, ...T.rise)));
+    else pose = mix(P.centre, P.right, inOut(span(u, ...T.step)));
+    phone.style.transform = `translate3d(${pose.x - PW / 2}px, ${pose.y - PH / 2}px, 0) scale(${pose.s})`;
+
+    // Sun disc follows the phone once it stands.
+    const k = rm ? 1 : out(span(u, T.outroIn[0] - 0.1, T.outroIn[1]));
+    const d = sun.offsetWidth;
+    const grow = rm ? 1 : 0.55 + 0.45 * k;
+    const sunScale = grow * pose.s / P.centre.s;
+    sun.style.opacity = k;
+    sun.style.transform = `translate3d(${pose.x - d / 2}px, ${pose.y - d / 2}px, 0) scale(${sunScale})`;
+
+    // Opening copy leaves as the phone rises.
+    const q = rm ? (u > T.features[0] ? 1 : 0) : span(u, 0, 0.42);
+    intro.style.opacity = 1 - q;
+    intro.style.filter = !rm && q > 0.001 && q < 1 ? `blur(${q * 8}px)` : '';
+    intro.style.visibility = q >= 1 ? 'hidden' : '';
+    intro.style.translate = rm ? '' : `0 ${-q * 48}px`;
+
+    // "Snap the plate. / We count the rest." rises in, then lifts away.
+    if (!rm) {
+      const gone = out(span(u, ...T.outroOut));
+      lines.forEach((el, i) => {
+        const t = out(span(u, T.outroIn[0] + i * 0.05, T.outroIn[1] + i * 0.05));
+        el.style.transform = `translate3d(0, ${(1 - t) * 108 - gone * 108}%, 0)`;
+      });
+    }
+
+    // Features hand over one to the next; the screen follows.
+    let active = -1;
+    features.forEach((f, i) => {
+      const a = T.features[i], next = T.features[i + 1];
+      const tin = rm ? (u >= a ? 1 : 0) : out(span(u, a, a + T.swap));
+      const tout = next === undefined ? 0 : (rm ? (u >= next ? 1 : 0) : span(u, next - 0.05, next + T.swap * 0.6));
+      const o = tin * (1 - tout);
+      f.style.opacity = o;
+      f.style.visibility = o < 0.01 ? 'hidden' : '';
+      f.style.translate = rm ? '' : `0 ${(1 - tin) * 36 - tout * 28}px`;
+      if (tin > 0.5 && tout < 0.5) active = i;
+    });
+
+    shots.forEach((img, i) => {
+      if (i === 0) return;
+      const a = T.features[i - 1];
+      const t = rm ? (u >= a ? 1 : 0) : inOut(span(u, a - 0.08, a + T.swap - 0.05));
+      img.style.opacity = t;
+      img.style.transform = rm ? '' : `translate3d(0, ${(1 - t) * 7}%, 0)`;
+    });
+  }
+
+  // Scroll drives a short spring, so the phone glides rather than jumping
+  // with every wheel notch.
+  let target = 0, current = 0, last = 0, raf = 0;
+  function readScroll() {
+    target = Math.max(0, (scrollY - story.offsetTop) / vh);
+    target = Math.min(target, T.end + 0.2);
+  }
+  function tick(now) {
+    const dt = Math.min(64, now - (last || now));
+    last = now;
+    current += (target - current) * (1 - Math.exp(-dt / 90));
+    if (Math.abs(target - current) < 0.0005) current = target;
+    render(current);
+    raf = current === target ? 0 : requestAnimationFrame(tick);
+    if (!raf) last = 0;
+  }
+  function kick() { readScroll(); if (!raf) raf = requestAnimationFrame(tick); }
+  function relayout() { layout(); readScroll(); current = target; render(current); }
+
+  addEventListener('scroll', kick, { passive: true });
+  new ResizeObserver(relayout).observe(stage);
+  reduce.addEventListener('change', relayout);
+  document.fonts && document.fonts.ready.then(relayout);
+  relayout();
+})();
+</script>
+</body>
+</html>

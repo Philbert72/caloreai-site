@@ -3,6 +3,7 @@
 The public pages for **Calore**, the meal-scanning nutrition app.
 
 ```
+index.html        caloreai.app                  (homepage; phone shot in assets/)
 privacy/          caloreai.app/privacy          (Indonesian: privasi/)
 terms/            caloreai.app/terms            (Indonesian: ketentuan/)
 delete-account/   caloreai.app/delete-account   (Indonesian: hapus-akun/)
