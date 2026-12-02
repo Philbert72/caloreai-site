@@ -259,15 +259,6 @@
     color: var(--text-secondary);
     text-wrap: pretty;
   }
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 18px;
-    font-weight: 700;
-    font-size: 15px;
-  }
-  .tag svg { width: 22px; height: 22px; }
 
   /* ── Footer ──────────────────────────────────────── */
   .foot {
@@ -308,7 +299,6 @@
     .section { align-items: flex-start; padding-top: calc(var(--nav-h) + 3svh); }
     .copy { width: 100%; }
     .copy h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 10px; }
-    .tag { margin-bottom: 10px; font-size: 14px; }
     .copy p:last-child { font-size: 15px; line-height: 1.5; max-width: 26rem; }
   }
 
@@ -344,11 +334,9 @@
       </span>
     </h1>
 
-    <!-- Each section names the app tab it lives on, with the tab's own icon.
-         Home shares the hero's stage and phone; it scrolls away with them. -->
+    <!-- Home shares the hero's stage and phone; it scrolls away with them. -->
     <section class="section intro">
       <div class="copy">
-        <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-3.5v-6h-7v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg>Home</p>
         <h2 class="display">Every meal, counted from <em>one photo.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
         <p>Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day against goals made for your body.</p>
       </div>
@@ -377,7 +365,6 @@
 <div class="sections">
   <section class="section">
     <div class="copy">
-      <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M12 4v16M15.5 10h2M15.5 14h2"/></svg>Meals</p>
       <h2 class="display">Look back at any day.</h2>
       <p>Meals keeps every day you've logged. Pick a day in the week to see each meal with its calories and macros, how the day added up, and your daily average for the week.</p>
     </div>
@@ -387,7 +374,6 @@
 
   <section class="section">
     <div class="copy">
-      <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Goals</p>
       <h2 class="display">Targets made for your body.</h2>
       <p>Calore works out your calorie, protein, carb and fat targets from your body and your pace, then shows today against each one. Log your weight to see how far you are from your goal, and about how long it'll take.</p>
     </div>
@@ -397,7 +383,6 @@
 
   <section class="section">
     <div class="copy">
-      <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg>Social</p>
       <h2 class="display">Eat with friends.</h2>
       <p>Add friends and see what they're eating. Cheer a meal on, leave a comment, or log the same dish for yourself.</p>
     </div>
