@@ -21,6 +21,7 @@
     --text-secondary: #4f6156;
     --nav-h: 76px;
     --gutter: clamp(20px, 5.5vw, 88px);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   * { box-sizing: border-box; }
@@ -49,8 +50,8 @@
     justify-content: space-between;
     pointer-events: none;
   }
-  /* Once the copy starts scrolling, a cream fade keeps it from running
-     into the wordmark. */
+  /* Once the sections start scrolling, a cream fade keeps the copy from
+     running into the wordmark. */
   .nav::before {
     content: "";
     position: absolute;
@@ -79,20 +80,10 @@
   .nav ul a:hover { background: #fff; }
 
   /* ── The story ───────────────────────────────────── */
-  /* A pinned stage holds the headline and the phone. The chapters scroll past
-     it as ordinary page content: the phone stays, the words move. */
+  /* One pinned stage carries the phone from the hero through every section.
+     The hero is the line and the sun; the sections scroll past the phone as
+     ordinary page content. */
   .story { position: relative; }
-
-  /* Pale sun sky behind the opening; it burns off as you scroll. */
-  .sky {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(60% 42% at 50% 78%, rgb(255 253 244 / 0.95), rgb(255 253 244 / 0) 70%),
-      linear-gradient(180deg, #fff0b3 0%, #fdf3d2 34%, var(--cream) 78%);
-  }
 
   .stage {
     position: sticky;
@@ -111,20 +102,43 @@
     text-wrap: balance;
   }
 
-  .headline {
+  /* The hero line, set either side of the phone. */
+  .hero-line {
     position: absolute;
-    left: var(--gutter);
-    right: var(--gutter);
-    top: calc(var(--nav-h) + 4svh);
+    inset: 0;
     margin: 0;
-    text-align: center;
-    text-transform: uppercase;
-    font-size: clamp(3rem, 7.6vw, 8.25rem);
-    line-height: 0.9;
-    letter-spacing: -0.02em;
-    will-change: transform, filter, opacity;
+    z-index: 1;
+    font-size: clamp(2.75rem, 5.6vw, 6rem);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    will-change: filter, opacity;
   }
-  .headline span { display: block; }
+  .hero-line .side {
+    position: absolute;
+    top: 50%;
+    width: calc(50% - var(--half-phone, 200px) - 40px);
+  }
+  .hero-line .left { left: 0; text-align: right; transform: translateY(-78%); }
+  .hero-line .right { right: 0; text-align: left; transform: translateY(-4%); }
+  .hero-line .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .hero-line .line > span {
+    display: block;
+    animation: rise 1100ms var(--ease-out) both;
+  }
+  .hero-line .left .line:nth-child(2) > span { animation-delay: 90ms; }
+  .hero-line .right .line:nth-child(1) > span { animation-delay: 180ms; }
+  .hero-line .right .line:nth-child(2) > span { animation-delay: 270ms; }
+  @keyframes rise { from { transform: translate3d(0, 108%, 0); } }
+
+  .sun {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    background: var(--sun);
+    z-index: 0;
+    will-change: transform, opacity;
+  }
 
   /* ── Phone ───────────────────────────────────────── */
   /* Drawn at 720px wide and only ever scaled down, so the screenshots stay
@@ -169,7 +183,7 @@
     object-fit: cover;
     opacity: 0;
     transform: translate3d(0, 6%, 0) scale(1.02);
-    transition: opacity 420ms ease-out, transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 420ms ease-out, transform 700ms var(--ease-out);
   }
   .phone .shot.on { opacity: 1; transform: none; }
   .phone .island {
@@ -192,24 +206,36 @@
   .phone .btn.l { left: -6px; }
   .phone .btn.r { right: -6px; background: linear-gradient(270deg, #0d1411, #33423a); }
 
-  /* ── Chapters ────────────────────────────────────── */
-  .chapters {
+  /* ── Sections ────────────────────────────────────── */
+  /* The lead is the hero's share of the scroll; the first section arrives
+     as the phone finishes stepping right. */
+  .sections {
     position: relative;
     z-index: 1;
     margin-top: -100svh;
   }
-  .chapters .lead { height: 100svh; }
-  .chapter {
+  .sections .lead { height: 200svh; }
+  .section {
     min-height: 100svh;
     display: flex;
     align-items: center;
     padding: 0 var(--gutter);
   }
-  .copy { width: min(32rem, 40vw); }
+  .copy { width: min(32rem, 40vw); will-change: filter, opacity, translate; }
   .copy h2 {
     margin: 0 0 18px;
     font-size: clamp(2.3rem, 4vw, 4.4rem);
     line-height: 1;
+  }
+  .copy h2 em { font-style: normal; position: relative; white-space: nowrap; }
+  /* A hand-drawn sun-yellow underline. */
+  .copy h2 em svg {
+    position: absolute;
+    left: -2%;
+    bottom: -0.06em;
+    width: 104%;
+    height: 0.28em;
+    z-index: -1;
   }
   .copy p:last-child {
     margin: 0;
@@ -255,23 +281,29 @@
   .foot :focus-visible { outline-color: var(--sun); }
 
   /* ── Small screens ───────────────────────────────── */
-  /* The phone sits under the copy rather than beside it, and the copy scrolls
-     behind the phone on its way up. */
+  /* The line sits above the phone; section copy sits above it too and
+     scrolls up behind it. */
   @media (max-width: 899px) {
     :root { --nav-h: 64px; }
     .nav .wordmark img { height: 24px; }
     .nav ul a { padding: 7px 12px; font-size: 14px; }
-    .headline { font-size: clamp(2.3rem, 10.4vw, 4.4rem); top: calc(var(--nav-h) + 3svh); }
-    .chapter { align-items: flex-start; padding-top: calc(var(--nav-h) + 3svh); }
+    .hero-line {
+      inset: calc(var(--nav-h) + 3svh) var(--gutter) auto;
+      font-size: clamp(2.1rem, 9.4vw, 3.2rem);
+      text-align: center;
+    }
+    .hero-line .side { position: static; width: auto; transform: none; text-align: center; }
+    .hero-line .line { display: inline-block; vertical-align: top; }
+    .section { align-items: flex-start; padding-top: calc(var(--nav-h) + 3svh); }
     .copy { width: 100%; }
     .copy h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 10px; }
     .tag { margin-bottom: 10px; font-size: 14px; }
     .copy p:last-child { font-size: 15px; line-height: 1.5; max-width: 26rem; }
   }
 
-  /* No travelling: the phone waits at its feature pose and things fade. */
+  /* Nothing travels: no entrance, no glide; things fade where they are. */
   @media (prefers-reduced-motion: reduce) {
-    .phone { transition: opacity 400ms ease-out; }
+    .hero-line .line > span { animation: none; }
     .phone .shot { transform: none; transition: opacity 300ms ease-out; }
   }
 </style>
@@ -287,10 +319,13 @@
 </nav>
 
 <main class="story">
-  <div class="sky" aria-hidden="true"></div>
-
   <div class="stage">
-    <h1 class="headline display"><span>Snap the plate.</span> <span>We count</span> <span>the rest.</span></h1>
+    <div class="sun" aria-hidden="true"></div>
+
+    <h1 class="hero-line display">
+      <span class="side left"><span class="line"><span>Snap the</span></span> <span class="line"><span>plate.</span></span></span>
+      <span class="side right"><span class="line"><span>We count</span></span> <span class="line"><span>the rest.</span></span></span>
+    </h1>
 
     <div class="phone">
       <div class="body">
@@ -314,19 +349,19 @@
     </div>
   </div>
 
-  <div class="chapters">
+  <div class="sections">
     <div class="lead" aria-hidden="true"></div>
 
-    <!-- Each chapter names the app tab it lives on, with the tab's own icon. -->
-    <section class="chapter">
+    <!-- Each section names the app tab it lives on, with the tab's own icon. -->
+    <section class="section">
       <div class="copy">
         <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-3.5v-6h-7v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg>Home</p>
-        <h2 class="display">Every meal, counted from one photo.</h2>
+        <h2 class="display">Every meal, counted from <em>one photo.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
         <p>Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day against goals made for your body.</p>
       </div>
     </section>
 
-    <section class="chapter">
+    <section class="section">
       <div class="copy">
         <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M12 4v16M15.5 10h2M15.5 14h2"/></svg>Meals</p>
         <h2 class="display">Look back at any day.</h2>
@@ -334,7 +369,7 @@
       </div>
     </section>
 
-    <section class="chapter">
+    <section class="section">
       <div class="copy">
         <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Goals</p>
         <h2 class="display">Targets made for your body.</h2>
@@ -342,7 +377,7 @@
       </div>
     </section>
 
-    <section class="chapter">
+    <section class="section">
       <div class="copy">
         <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg>Social</p>
         <h2 class="display">Eat with friends.</h2>
@@ -369,9 +404,9 @@
 (() => {
   const story = document.querySelector('.story');
   const stage = story.querySelector('.stage');
-  const sky = story.querySelector('.sky');
   const nav = document.querySelector('.nav');
-  const headline = story.querySelector('.headline');
+  const line = story.querySelector('.hero-line');
+  const sun = story.querySelector('.sun');
   const phone = story.querySelector('.phone');
   const shots = [...story.querySelectorAll('.shot')];
   const copies = [...story.querySelectorAll('.copy')];
@@ -385,113 +420,157 @@
   const span = (u, a, b) => clamp((u - a) / (b - a));   // progress of u through [a, b]
   const mix = (a, b, t) => ({ s: lerp(a.s, b.s, t), x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) });
 
-  // Scroll positions, in screen-heights. The opening plays out over the
-  // first screen; chapter i sits in place at u = i + 1.
-  const OPEN = 0.85;
+  // The timeline, in screen-heights of scroll. Section i sits in place at
+  // FIRST + i; FIRST matches the 200svh lead in the CSS.
+  const T = {
+    rise: [0, 0.9],       // top half of the phone → the whole phone
+    leave: [1.15, 2.0],   // the line dissolves, the sun burns off, the phone steps right
+  };
+  const FIRST = 2.0;
 
-  let vw, vh, wide, navH, hero, rest;
+  let vw, vh, wide, navH, start, centre, rest;
 
   function layout() {
     vw = stage.clientWidth;
     vh = stage.clientHeight;
     wide = vw >= 900;
     navH = wide ? 76 : 64;
-    const headBottom = headline.offsetTop + headline.offsetHeight;
+    const fit = top => {
+      const s = Math.min((vh - top - 18) / PH, vw * 0.78 / PW);
+      return { s, x: vw / 2, y: top + PH * s / 2 };
+    };
 
     if (wide) {
-      // Opening: the top half of the phone, centred under the headline.
-      const top = headBottom + 28;
-      const s0 = Math.min((vh - top) / (PH * 0.5), vw * 0.3 / PW, 0.7);
-      hero = { s: s0, x: vw / 2, y: top + PH * s0 / 2 };
-      // Then the whole phone, pinned right of the copy.
       const s1 = Math.min((vh - navH - 40) / PH, 0.82);
-      rest = { s: s1, x: Math.min(vw * 0.7, vw - 88 - PW * s1 / 2), y: navH / 2 + vh / 2 };
+      centre = { s: s1, x: vw / 2, y: navH / 2 + vh / 2 };
+      rest = { s: s1, x: Math.min(vw * 0.7, vw - 88 - PW * s1 / 2), y: centre.y };
     } else {
-      // Under the tallest chapter's copy, so no line is ever covered.
-      const copyTop = navH + vh * 0.03;
-      const restTop = copyTop + Math.max(...copies.map(c => c.offsetHeight)) + 22;
-      const s1 = Math.min((vh - restTop - 18) / PH, vw * 0.78 / PW);
-      rest = { s: s1, x: vw / 2, y: restTop + PH * s1 / 2 };
-      const top = headBottom + 24;
-      const s0 = Math.min(vw * 0.8 / PW, Math.max(s1, (vh - top) / (PH * 0.55)));
-      hero = { s: s0, x: vw / 2, y: top + PH * s0 / 2 };
+      centre = fit(line.offsetTop + line.offsetHeight + 22);
+      // Under the tallest section's copy, so no line is ever covered.
+      rest = fit(navH + vh * 0.03 + Math.max(...copies.map(c => c.offsetHeight)) + 22);
     }
+    // Opening: the same phone sunk so only its top half shows.
+    start = { s: centre.s * 1.04, x: centre.x, y: centre.y + PH * centre.s * (wide ? 0.5 : 0.42) };
+
+    const d = PH * centre.s * 0.8;
+    sun.style.width = sun.style.height = d + 'px';
+    line.style.setProperty('--half-phone', (PW * centre.s / 2) + 'px');
   }
 
+  // A short entrance on load: the phone and the sun settle in as the line rises.
+  const BOOT_MS = 1300;
+  let boot = reduce.matches ? 1 : 0, bootAt = 0;
+
   let active = 0;
-  function render(u) {
+  function render() {
+    const u = Math.max(0, (scrollY - story.offsetTop) / vh);
     const rm = reduce.matches;
-    const t = span(u, 0, OPEN);
+    const b = out(boot);
 
-    // The phone rises out of the haze and steps aside for the copy.
-    const pose = rm ? rest : mix(hero, rest, inOut(t));
-    phone.style.transform = `translate3d(${pose.x - PW / 2}px, ${pose.y - PH / 2}px, 0) scale(${pose.s})`;
-    if (rm) phone.style.opacity = u > 0.45 ? 1 : 0;
-    else phone.style.opacity = '';
+    // Phone: rises into full view, then steps right for the sections.
+    let pose;
+    if (rm) pose = u < 1.5 ? centre : rest;
+    else if (u < T.leave[0]) pose = mix(start, centre, inOut(span(u, ...T.rise)));
+    else pose = mix(centre, rest, inOut(span(u, ...T.leave)));
+    const lift = (1 - b) * vh * 0.22;
+    phone.style.transform = `translate3d(${pose.x - PW / 2}px, ${pose.y - PH / 2 + lift}px, 0) scale(${pose.s})`;
 
-    sky.style.opacity = 1 - span(u, 0.05, 0.8);
-
-    // The headline dissolves from the middle out, as if the phone were
-    // pushing up through it, then blurs and drifts off.
+    // The line dissolves outward from the top of the phone, as if the phone
+    // were pushing up through it, then blurs away.
+    const q = span(u, T.leave[0] - 0.05, T.leave[1] - 0.15);
     if (rm) {
-      headline.style.opacity = 1 - span(u, 0.1, 0.45);
-      headline.style.filter = headline.style.translate = '';
-      headline.style.webkitMaskImage = headline.style.maskImage = '';
+      line.style.opacity = 1 - span(u, 1.2, 1.5);
     } else {
-      // Slow at first, so the middle goes while the edges hold on.
-      const q = span(u, 0, 0.8);
-      // Sized to the headline, so it rests with only a breath of haze on the
-      // last line at any width.
-      const fade = headline.offsetHeight * 1.1;
-      const r = lerp(-fade * 0.6, Math.max(vw, vh) * 0.75, Math.pow(q, 1.5));
-      const mask = `radial-gradient(circle at 50% 118%, transparent ${r}px, #000 ${r + fade}px)`;
-      headline.style.webkitMaskImage = headline.style.maskImage = mask;
-      headline.style.filter = q > 0.001 ? `blur(${q * q * 14}px)` : '';
-      headline.style.translate = `0 ${-q * 8}vh`;
-      headline.style.opacity = 1 - span(u, 0.5, 0.85);
+      // Mask coordinates are the line's own box; on small screens that box
+      // starts below the nav.
+      const cx = pose.x - line.offsetLeft, cy = pose.y - PH * pose.s / 2 - line.offsetTop;
+      const fade = Math.max(vw, vh) * 0.35;
+      const inner = wide ? PW * centre.s / 2 + 40 : 0;
+      const r = lerp(inner - fade, Math.max(vw, vh) * 1.1, Math.pow(q, 1.4));
+      const mask = q > 0 ? `radial-gradient(circle at ${cx}px ${cy}px, transparent ${r}px, #000 ${r + fade}px)` : '';
+      line.style.webkitMaskImage = line.style.maskImage = mask;
+      line.style.filter = q > 0.001 ? `blur(${q * q * 14}px)` : '';
+      line.style.translate = `0 ${-span(u, 0, T.leave[1]) * 6}vh`;
+      line.style.opacity = 1 - span(u, T.leave[0] + 0.35, T.leave[1] - 0.1);
     }
-    headline.style.visibility = u > 0.8 ? 'hidden' : '';
+    line.style.visibility = u > T.leave[1] ? 'hidden' : '';
 
-    nav.classList.toggle('solid', u > 0.6);
+    // The sun holds behind the hero, then burns off as the phone leaves.
+    const sq = rm ? span(u, 1.2, 1.5) : span(u, T.leave[0], T.leave[1] - 0.2);
+    const d = sun.offsetWidth;
+    sun.style.opacity = b * (1 - sq);
+    sun.style.transform = `translate3d(${centre.x - d / 2}px, ${centre.y - d / 2}px, 0) scale(${(0.6 + 0.4 * b) * (1 + (rm ? 0 : sq * 0.25))})`;
 
-    // Copy brightens as it reaches its place and dims as it leaves.
+    nav.classList.toggle('solid', u > T.leave[0] + 0.2);
+
+    // Section copy comes out of a blur as it reaches its place, and goes
+    // back into one as it leaves.
     copies.forEach(c => {
-      const b = c.getBoundingClientRect();
+      const r = c.getBoundingClientRect();
       const d = wide
-        ? Math.abs(b.top + b.height / 2 - (vh + navH / 2) / 2) / vh
-        : Math.abs(b.top - (navH + vh * 0.03)) / vh;
-      c.style.opacity = 1 - clamp((d - 0.2) / 0.28);
+        ? (r.top + r.height / 2 - (vh + navH / 2) / 2) / vh
+        : (r.top - (navH + vh * 0.03)) / vh;
+      const o = 1 - clamp((Math.abs(d) - 0.16) / 0.3);
+      c.style.opacity = o;
+      c.style.filter = !rm && o < 0.999 ? `blur(${(1 - o) * 10}px)` : '';
+      c.style.translate = rm ? '' : `0 ${Math.sign(d) * (1 - o) * 40}px`;
     });
 
-    // The screen follows whichever chapter is in place.
-    const next = clamp(Math.floor(u + 0.5) - 1, 0, shots.length - 1);
+    // The screen follows the section in place.
+    const next = clamp(Math.floor(u - FIRST + 0.5), 0, shots.length - 1);
     if (next !== active) {
       shots.forEach((s, i) => s.classList.toggle('on', i === next));
       active = next;
     }
   }
 
-  // Scroll drives a short spring, so the stage glides rather than jumping
-  // with every wheel notch. The copy scrolls natively.
-  let target = 0, current = 0, last = 0, raf = 0;
-  function readScroll() { target = Math.max(0, (scrollY - story.offsetTop) / vh); }
-  function tick(now) {
-    const dt = Math.min(64, now - (last || now));
-    last = now;
-    current += (target - current) * (1 - Math.exp(-dt / 90));
-    if (Math.abs(target - current) < 0.0005) current = target;
-    render(current);
-    raf = current === target ? 0 : requestAnimationFrame(tick);
-    if (!raf) last = 0;
+  let queued = 0;
+  function frame(now) {
+    queued = 0;
+    if (boot < 1) {
+      bootAt = bootAt || now;
+      boot = clamp((now - bootAt) / BOOT_MS);
+      if (boot < 1) queue();
+    }
+    render();
   }
-  function kick() { readScroll(); if (!raf) raf = requestAnimationFrame(tick); }
-  function relayout() { layout(); readScroll(); current = target; render(current); }
+  function queue() { if (!queued) queued = requestAnimationFrame(frame); }
 
-  addEventListener('scroll', kick, { passive: true });
+  // Smooth wheel scrolling: the page glides toward where the wheel sends it
+  // instead of stepping a notch at a time. Touch keeps its native momentum;
+  // keyboard and scrollbar scrolling stay native too.
+  let glideTo = scrollY, glideAt = scrollY, gliding = 0, glideLast = 0;
+  const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
+  function glide(now) {
+    const dt = Math.min(64, now - (glideLast || now));
+    glideLast = now;
+    glideAt += (glideTo - glideAt) * (1 - Math.exp(-dt / 110));
+    if (Math.abs(glideTo - glideAt) < 0.4) glideAt = glideTo;
+    scrollTo(0, glideAt);
+    gliding = glideAt === glideTo ? 0 : requestAnimationFrame(glide);
+    if (!gliding) glideLast = 0;
+  }
+  addEventListener('wheel', e => {
+    if (reduce.matches || e.ctrlKey || e.defaultPrevented) return;
+    e.preventDefault();
+    const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
+    if (!gliding) glideAt = glideTo = scrollY;
+    glideTo = clamp(glideTo + e.deltaY * unit, 0, maxScroll());
+    if (!gliding) gliding = requestAnimationFrame(glide);
+  }, { passive: false });
+  // Any scroll the glide didn't cause (keys, scrollbar, find-in-page) wins.
+  addEventListener('scroll', () => {
+    if (gliding && Math.abs(scrollY - glideAt) > 2) { cancelAnimationFrame(gliding); gliding = 0; glideLast = 0; }
+    queue();
+  }, { passive: true });
+
+  function relayout() { layout(); queue(); }
   new ResizeObserver(relayout).observe(stage);
-  reduce.addEventListener('change', relayout);
+  reduce.addEventListener('change', () => { boot = 1; relayout(); });
   document.fonts && document.fonts.ready.then(relayout);
-  relayout();
+  layout();
+  render();
+  queue();
 })();
 </script>
 </body>
