@@ -102,32 +102,33 @@
     text-wrap: balance;
   }
 
-  /* The hero line, set either side of the phone. */
+  /* The hero line, stacked on the left; the phone fills the right. */
   .hero-line {
     position: absolute;
     inset: 0;
     margin: 0;
     z-index: 1;
-    font-size: clamp(2.75rem, 5.6vw, 6rem);
     line-height: 0.94;
     letter-spacing: -0.03em;
     will-change: filter, opacity;
   }
-  .hero-line .side {
+  .hero-text {
     position: absolute;
-    top: 50%;
-    width: calc(50% - var(--half-phone, 200px) - 40px);
+    left: var(--gutter);
+    top: calc(50% + var(--nav-h) / 2);
+    transform: translateY(-50%);
+    width: var(--text-w, 40vw);
+    font-size: min(clamp(2.75rem, 6.4vw, 6.75rem), calc(var(--text-w, 40vw) / 4.4));
   }
-  .hero-line .left { left: 0; text-align: right; transform: translateY(-78%); }
-  .hero-line .right { right: 0; text-align: left; transform: translateY(-4%); }
+  .hero-line .grp { display: block; }
   .hero-line .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
   .hero-line .line > span {
     display: block;
     animation: rise 1100ms var(--ease-out) both;
   }
-  .hero-line .left .line:nth-child(2) > span { animation-delay: 90ms; }
-  .hero-line .right .line:nth-child(1) > span { animation-delay: 180ms; }
-  .hero-line .right .line:nth-child(2) > span { animation-delay: 270ms; }
+  .hero-line .grp:first-child .line:nth-child(2) > span { animation-delay: 90ms; }
+  .hero-line .grp:last-child .line:nth-child(1) > span { animation-delay: 180ms; }
+  .hero-line .grp:last-child .line:nth-child(2) > span { animation-delay: 270ms; }
   @keyframes rise { from { transform: translate3d(0, 108%, 0); } }
 
   .sun {
@@ -287,12 +288,8 @@
     :root { --nav-h: 64px; }
     .nav .wordmark img { height: 24px; }
     .nav ul a { padding: 7px 12px; font-size: 14px; }
-    .hero-line {
-      inset: calc(var(--nav-h) + 3svh) var(--gutter) auto;
-      font-size: clamp(2.1rem, 9.4vw, 3.2rem);
-      text-align: center;
-    }
-    .hero-line .side { position: static; width: auto; transform: none; text-align: center; }
+    .hero-line { inset: calc(var(--nav-h) + 3svh) var(--gutter) auto; }
+    .hero-text { position: static; transform: none; width: auto; font-size: clamp(2.3rem, 10.4vw, 3.4rem); }
     .hero-line .line { display: inline-block; vertical-align: top; }
     .section { align-items: flex-start; padding-top: calc(var(--nav-h) + 3svh); }
     .copy { width: 100%; }
@@ -323,8 +320,10 @@
     <div class="sun" aria-hidden="true"></div>
 
     <h1 class="hero-line display">
-      <span class="side left"><span class="line"><span>Snap the</span></span> <span class="line"><span>plate.</span></span></span>
-      <span class="side right"><span class="line"><span>We count</span></span> <span class="line"><span>the rest.</span></span></span>
+      <span class="hero-text">
+        <span class="grp"><span class="line"><span>Snap the</span></span> <span class="line"><span>plate.</span></span></span>
+        <span class="grp"><span class="line"><span>We count</span></span> <span class="line"><span>the rest.</span></span></span>
+      </span>
     </h1>
 
     <div class="phone">
@@ -406,6 +405,7 @@
   const stage = story.querySelector('.stage');
   const nav = document.querySelector('.nav');
   const line = story.querySelector('.hero-line');
+  const heroText = line.querySelector('.hero-text');
   const sun = story.querySelector('.sun');
   const phone = story.querySelector('.phone');
   const shots = [...story.querySelectorAll('.shot')];
@@ -423,8 +423,8 @@
   // The timeline, in screen-heights of scroll. Section i sits in place at
   // FIRST + i; FIRST matches the 200svh lead in the CSS.
   const T = {
-    rise: [0, 0.9],       // top half of the phone → the whole phone
-    leave: [1.15, 2.0],   // the line dissolves, the sun burns off, the phone steps right
+    rise: [0, 0.9],       // the big top half of the phone → the whole phone
+    leave: [0.95, 1.55],  // the line dissolves and the sun burns off
   };
   const FIRST = 2.0;
 
@@ -441,20 +441,28 @@
     };
 
     if (wide) {
+      // The phone keeps to the right the whole way; the hero only makes it big.
       const s1 = Math.min((vh - navH - 40) / PH, 0.82);
-      centre = { s: s1, x: vw / 2, y: navH / 2 + vh / 2 };
-      rest = { s: s1, x: Math.min(vw * 0.7, vw - 88 - PW * s1 / 2), y: centre.y };
+      const x = Math.min(vw * 0.7, vw - 88 - PW * s1 / 2);
+      centre = rest = { s: s1, x, y: navH / 2 + vh / 2 };
+      // Opening: big, from just under the nav, with only its top half on screen.
+      const top = navH + vh * 0.06;
+      const s0 = Math.min((vh - top) / (PH * 0.56), 2 * (vw - 24 - x) / PW, 1);
+      start = { s: s0, x, y: top + PH * s0 / 2 };
+      const gutter = parseFloat(getComputedStyle(heroText).left) || 0;
+      line.style.setProperty('--text-w', Math.max(240, x - PW * s0 / 2 - 48 - gutter) + 'px');
     } else {
+      line.style.removeProperty('--text-w');
       centre = fit(line.offsetTop + line.offsetHeight + 22);
       // Under the tallest section's copy, so no line is ever covered.
       rest = fit(navH + vh * 0.03 + Math.max(...copies.map(c => c.offsetHeight)) + 22);
+      // Opening: the same phone sunk so only its top half shows.
+      start = { s: centre.s * 1.1, x: centre.x, y: centre.y + PH * centre.s * 0.3 };
     }
-    // Opening: the same phone sunk so only its top half shows.
-    start = { s: centre.s * 1.04, x: centre.x, y: centre.y + PH * centre.s * (wide ? 0.5 : 0.42) };
 
-    const d = PH * centre.s * 0.8;
+    // The sun sits behind the top of the phone, a little wider than it.
+    const d = PW * start.s * 1.3;
     sun.style.width = sun.style.height = d + 'px';
-    line.style.setProperty('--half-phone', (PW * centre.s / 2) + 'px');
   }
 
   // A short entrance on load: the phone and the sun settle in as the line rises.
@@ -467,39 +475,43 @@
     const rm = reduce.matches;
     const b = out(boot);
 
-    // Phone: rises into full view, then steps right for the sections.
+    // Phone: shrinks into full view, then (on small screens) drops below the
+    // section copy.
     let pose;
-    if (rm) pose = u < 1.5 ? centre : rest;
+    if (rm) pose = u < 0.5 ? start : u < 1.5 ? centre : rest;
     else if (u < T.leave[0]) pose = mix(start, centre, inOut(span(u, ...T.rise)));
     else pose = mix(centre, rest, inOut(span(u, ...T.leave)));
     const lift = (1 - b) * vh * 0.22;
     phone.style.transform = `translate3d(${pose.x - PW / 2}px, ${pose.y - PH / 2 + lift}px, 0) scale(${pose.s})`;
 
-    // The line dissolves outward from the top of the phone, as if the phone
-    // were pushing up through it, then blurs away.
-    const q = span(u, T.leave[0] - 0.05, T.leave[1] - 0.15);
+    // The line dissolves outward from the phone, as if the phone were
+    // pushing it away, then blurs off.
+    const q = span(u, T.leave[0] - 0.05, T.leave[1] - 0.1);
     if (rm) {
-      line.style.opacity = 1 - span(u, 1.2, 1.5);
+      line.style.opacity = 1 - span(u, 1.0, 1.3);
     } else {
       // Mask coordinates are the line's own box; on small screens that box
       // starts below the nav.
       const cx = pose.x - line.offsetLeft, cy = pose.y - PH * pose.s / 2 - line.offsetTop;
       const fade = Math.max(vw, vh) * 0.35;
-      const inner = wide ? PW * centre.s / 2 + 40 : 0;
+      // On wide screens the dissolve starts at the headline's right edge.
+      const inner = wide ? cx - (heroText.offsetLeft + heroText.offsetWidth) : 0;
       const r = lerp(inner - fade, Math.max(vw, vh) * 1.1, Math.pow(q, 1.4));
       const mask = q > 0 ? `radial-gradient(circle at ${cx}px ${cy}px, transparent ${r}px, #000 ${r + fade}px)` : '';
       line.style.webkitMaskImage = line.style.maskImage = mask;
       line.style.filter = q > 0.001 ? `blur(${q * q * 14}px)` : '';
-      line.style.translate = `0 ${-span(u, 0, T.leave[1]) * 6}vh`;
+      line.style.translate = wide ? `0 ${-span(u, 0, T.leave[1]) * 6}vh` : '';
       line.style.opacity = 1 - span(u, T.leave[0] + 0.35, T.leave[1] - 0.1);
     }
     line.style.visibility = u > T.leave[1] ? 'hidden' : '';
 
     // The sun holds behind the hero, then burns off as the phone leaves.
-    const sq = rm ? span(u, 1.2, 1.5) : span(u, T.leave[0], T.leave[1] - 0.2);
+    // It rides with the phone, behind its top half.
+    const sq = rm ? span(u, 1.0, 1.3) : span(u, T.leave[0], T.leave[1] - 0.1);
     const d = sun.offsetWidth;
+    const sx = pose.x, sy = pose.y - PH * pose.s * 0.22 + lift;
     sun.style.opacity = b * (1 - sq);
-    sun.style.transform = `translate3d(${centre.x - d / 2}px, ${centre.y - d / 2}px, 0) scale(${(0.6 + 0.4 * b) * (1 + (rm ? 0 : sq * 0.25))})`;
+    sun.style.transform = `translate3d(${sx - d / 2}px, ${sy - d / 2}px, 0) scale(${(0.6 + 0.4 * b) * (pose.s / start.s) * (1 + (rm ? 0 : sq * 0.25))})`;
 
     nav.classList.toggle('solid', u > T.leave[0] + 0.2);
 
