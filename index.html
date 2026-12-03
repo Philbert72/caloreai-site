@@ -365,8 +365,89 @@
   }
   /* Each part comes out of a blur where it stands as it scrolls into view;
      the reasons follow one another. */
-  .why.reveal .r { transition: opacity 700ms ease-out var(--d, 0ms), filter 700ms ease-out var(--d, 0ms); }
-  .why.reveal .r:not(.in) { opacity: 0; filter: blur(10px); }
+  .reveal .r { transition: opacity 700ms ease-out var(--d, 0ms), filter 700ms ease-out var(--d, 0ms); }
+  .reveal .r:not(.in) { opacity: 0; filter: blur(10px); }
+
+  /* ── FAQ ─────────────────────────────────────────── */
+  /* The heading holds on the left while the questions open on the right. */
+  .faq {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    padding: calc(var(--nav-h) + 5svh) var(--gutter) 9svh;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: center;
+    scroll-snap-align: start;
+  }
+  .faq h2 {
+    margin: 0 0 14px;
+    font-size: clamp(2.3rem, 4vw, 4.4rem);
+    line-height: 1;
+  }
+  .faq-intro p { margin: 0; font-size: clamp(16px, 1.2vw, 18px); color: var(--text-secondary); }
+  .faq-intro a { color: var(--forest); font-weight: 700; text-decoration-thickness: 2px; }
+  .faq-list { border-top: 2px solid rgb(12 60 38 / 0.12); }
+  .faq details { border-bottom: 2px solid rgb(12 60 38 / 0.12); }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: clamp(14px, 2.1svh, 20px) 0;
+    cursor: pointer;
+    list-style: none;
+    font: 800 clamp(1.15rem, 1.45vw, 1.45rem)/1.3 "Baloo 2", Nunito, sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:focus-visible { outline-offset: 2px; }
+  /* A plus in a ring that turns to a cross on a sun disc once open. */
+  .faq summary i {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px rgb(12 60 38 / 0.18);
+    transition: background-color 200ms ease-out, box-shadow 200ms ease-out, transform 300ms var(--ease-out);
+  }
+  .faq summary i::before, .faq summary i::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 2.5px;
+    margin: -1.25px 0 0 -7px;
+    border-radius: 2px;
+    background: var(--forest);
+  }
+  .faq summary i::after { transform: rotate(90deg); }
+  .faq summary:hover i { box-shadow: inset 0 0 0 2px rgb(12 60 38 / 0.4); }
+  .faq details[open] summary i { background: var(--sun); box-shadow: none; transform: rotate(45deg); }
+  .faq details p {
+    margin: 0;
+    padding: 0 56px 22px 0;
+    max-width: 40rem;
+    font-size: clamp(16px, 1.15vw, 18px);
+    color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+  .faq details a { color: var(--forest); font-weight: 700; }
+  /* Where the browser can, the answer opens to its height instead of
+     appearing at once. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+    .faq details::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: height 380ms var(--ease-out), opacity 300ms ease-out, content-visibility 380ms allow-discrete;
+    }
+    .faq details[open]::details-content { height: auto; opacity: 1; }
+  }
 
   /* ── Footer ──────────────────────────────────────── */
   .foot {
@@ -420,15 +501,23 @@
     .why h3 { font-size: 1.3rem; }
     .why li p { font-size: 15px; line-height: 1.5; max-width: 30rem; }
     .why-close { font-size: 1.45rem; }
-    .why li { --d: 0ms !important; }
+    .why li, .faq details { --d: 0ms !important; }
+    .faq { grid-template-columns: 1fr; align-items: start; align-content: start; gap: 24px; padding-top: calc(var(--nav-h) + 3svh); }
+    .faq h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 8px; }
+    .faq-intro p { font-size: 15px; }
+    .faq summary { font-size: 1.1rem; padding: 13px 0; gap: 14px; }
+    .faq summary i { width: 32px; height: 32px; }
+    .faq details p { font-size: 15px; line-height: 1.5; padding: 0 0 16px; }
   }
 
   /* Nothing travels: no entrance, no glide; things fade where they are. */
   @media (prefers-reduced-motion: reduce) {
     .hero-line .line > span, .cta { animation: none; }
     .phone .shot { transform: none; transition: opacity 300ms ease-out; }
-    .why.reveal .r { transition: opacity 400ms ease-out; }
-    .why.reveal .r:not(.in) { filter: none; }
+    .reveal .r { transition: opacity 400ms ease-out; }
+    .reveal .r:not(.in) { filter: none; }
+    .faq details::details-content { transition: none; }
+    .faq summary i { transition: none; }
   }
   /* Lenis's own stylesheet (lenis@1.3.27/dist/lenis.css), inlined. */
   html.lenis, html.lenis body { height: auto; }
@@ -525,25 +614,62 @@
 
 <!-- After the phone has gone: the case for Calore, in one screen. -->
 <section class="why" aria-labelledby="why-title">
-  <h2 class="display why-block r" id="why-title">Why <em>Calore?<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+  <h2 class="display part r" id="why-title">Why <em>Calore?<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
   <ol>
-    <li class="why-block r" style="--d:0ms">
+    <li class="part r" style="--d:0ms">
       <img class="star" src="assets/star-camera.webp" width="343" height="400" alt="Star-E taking a photo with a camera" loading="lazy" decoding="async">
       <div class="head"><span class="num" aria-hidden="true">1</span><h3 class="display">One photo is all it takes.</h3></div>
       <p>No searching or typing in ingredients. Snap your plate, a shared table or a nutrition label, and Calore does the rest in seconds.</p>
     </li>
-    <li class="why-block r" style="--d:120ms">
+    <li class="part r" style="--d:120ms">
       <img class="star" src="assets/star-wave.webp" width="321" height="400" alt="Star-E waving" loading="lazy" decoding="async">
       <div class="head"><span class="num" aria-hidden="true">2</span><h3 class="display">Star-E explains it in plain words.</h3></div>
       <p>Star-E, Calore's mascot, tells you what your numbers mean, right next to them. Missed a day? No guilt, no nagging.</p>
     </li>
-    <li class="why-block r" style="--d:240ms">
+    <li class="part r" style="--d:240ms">
       <img class="star" src="assets/star-friends.webp" width="499" height="400" alt="Star-E with its friends, a happy avocado and apple" loading="lazy" decoding="async">
       <div class="head"><span class="num" aria-hidden="true">3</span><h3 class="display">Eat better together.</h3></div>
       <p>Add friends, see the meals they share and cheer each other on. You choose what to share. The rest stays private.</p>
     </li>
   </ol>
-  <p class="display why-close why-block r">Snap any meal. Understand it in plain words. Share the journey with friends.</p>
+  <p class="display why-close part r">Snap any meal. Understand it in plain words. Share the journey with friends.</p>
+</section>
+
+<section class="faq" aria-labelledby="faq-title">
+  <div class="faq-intro part r">
+    <h2 class="display" id="faq-title">Questions, answered.</h2>
+    <p>Can't find yours? <a href="/feedback/">Ask us</a> and we'll get back to you.</p>
+  </div>
+  <div class="faq-list">
+      <details class="part r" style="--d:60ms">
+        <summary><span>Is Calore free?</span><i aria-hidden="true"></i></summary>
+        <p>Yes. Calore is free to use, with a few scans a day. Calore Pro is an optional subscription that gives you more scans a day and extras like several photos for one meal. You buy it through the App Store and can cancel any time.</p>
+      </details>
+      <details class="part r" style="--d:120ms">
+        <summary><span>How accurate are the numbers?</span><i aria-hidden="true"></i></summary>
+        <p>Every scan is an estimate. A photo can't show everything in a dish, like the oil it was cooked in, so when a portion looks off you can correct it.</p>
+      </details>
+      <details class="part r" style="--d:180ms">
+        <summary><span>Can I scan packaged food?</span><i aria-hidden="true"></i></summary>
+        <p>Yes. Scan the nutrition label on the pack and Calore reads the numbers from it.</p>
+      </details>
+      <details class="part r" style="--d:240ms">
+        <summary><span>How does Calore set my targets?</span><i aria-hidden="true"></i></summary>
+        <p>From your age, sex, height, weight, goal weight and how active you are. It works out a daily calorie target and how much protein, carbs and fat to aim for.</p>
+      </details>
+      <details class="part r" style="--d:300ms">
+        <summary><span>Who can see my meals and photos?</span><i aria-hidden="true"></i></summary>
+        <p>Only you, unless you share a meal with your friends. Photos are kept in private storage, and Calore has no ads or trackers. The AI that reads your photo gets the photo, not your name or email, and doesn't train on it.</p>
+      </details>
+      <details class="part r" style="--d:360ms">
+        <summary><span>Is Calore medical advice?</span><i aria-hidden="true"></i></summary>
+        <p>No. Calore helps you keep track of what you eat. If you're pregnant, have a health condition or have a history of disordered eating, talk to a doctor or dietitian before changing how you eat.</p>
+      </details>
+      <details class="part r" style="--d:420ms">
+        <summary><span>How do I delete my account?</span><i aria-hidden="true"></i></summary>
+        <p>In the app, go to Profile, then Account, then Delete account. Everything is removed straight away. No app? Email <a href="mailto:admin@caloreai.app">admin@caloreai.app</a> from your account's address. <a href="/delete-account/">More on deleting your account</a></p>
+      </details>
+  </div>
 </section>
 </main>
 
@@ -574,6 +700,7 @@
   const copies = sections.map(s => s.querySelector('.copy'));
   const shots = [...phone.querySelectorAll('.shot')];
   const why = document.querySelector('.why');
+  const faq = document.querySelector('.faq');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const touch = matchMedia('(hover: none) and (pointer: coarse)');
 
@@ -726,14 +853,15 @@
   const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
   const stops = () => {
     const top = story.offsetTop, max = maxScroll();
-    const list = [top, ...sections.map(s => s.getBoundingClientRect().top + scrollY), ...whyStops(), max];
+    const list = [top, ...sections.map(s => s.getBoundingClientRect().top + scrollY), ...partStops(why), ...partStops(faq), max];
     return [...new Set(list.map(y => Math.round(clamp(y, 0, max))))].sort((a, b) => a - b);
   };
-  // Why Calore rests at its top; where it runs past one screen (a narrow
-  // window), it also rests with each later part just under the nav.
-  function whyStops() {
-    const list = [why.getBoundingClientRect().top + scrollY];
-    for (const b of why.querySelectorAll('.why-block')) {
+  // Why Calore and the FAQ rest at their tops; where one runs past a screen
+  // (a narrow window, or several answers open), it also rests with each
+  // later part just under the nav.
+  function partStops(section) {
+    const list = [section.getBoundingClientRect().top + scrollY];
+    for (const b of section.querySelectorAll('.part')) {
       const r = b.getBoundingClientRect(), last = list[list.length - 1];
       const t = r.top + scrollY - navH - 24;
       if (r.bottom + scrollY > last + vh - 24 && t > last + 40) list.push(t);
@@ -837,13 +965,16 @@
     }, 220);
   }, { passive: true });
 
-  // Why Calore's parts come out of a blur as they scroll into view.
+  // Why Calore's and the FAQ's parts come out of a blur as they scroll
+  // into view.
   if ('IntersectionObserver' in window) {
-    why.classList.add('reveal');
     const seen = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
     }), { threshold: 0.2 });
-    why.querySelectorAll('.r').forEach(el => seen.observe(el));
+    [why, faq].forEach(sec => {
+      sec.classList.add('reveal');
+      sec.querySelectorAll('.r').forEach(el => seen.observe(el));
+    });
   }
 
   function relayout() { layout(); queue(); }
