@@ -53,7 +53,13 @@
   img { display: block; max-width: 100%; }
 
   /* ── Nav ─────────────────────────────────────────── */
+  /* No bar of its own: the header reads what is behind it and takes
+     .on-light (forest ink) or .on-dark (cream ink); see the script after the
+     footer. Each state only swaps these tokens. Both inks are about 11.8:1
+     against cream and forest. */
   .nav {
+    --nav-ink: var(--forest);
+    --nav-tint: rgb(247 244 236 / 0.74);
     position: fixed;
     inset: 0 0 auto 0;
     z-index: 20;
@@ -63,21 +69,29 @@
     align-items: center;
     justify-content: space-between;
     pointer-events: none;
+    color: var(--nav-ink);
+    background-color: transparent;
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease;
   }
-  /* Once the sections start scrolling, a cream fade keeps the copy from
-     running into the wordmark. */
-  .nav::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 -32px;
-    z-index: -1;
-    background: linear-gradient(var(--cream) 60%, rgb(247 244 236 / 0));
-    opacity: 0;
-    transition: opacity 300ms ease-out;
+  .nav.on-dark {
+    --nav-ink: var(--cream);
+    --nav-tint: rgb(12 60 38 / 0.74);
   }
-  .nav.solid::before { opacity: 1; }
+  /* While words or pictures pass underneath, a frosted band in the same
+     state's tint keeps them from running into the header. */
+  .nav.header-frosted {
+    background-color: var(--nav-tint);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
   .nav > * { pointer-events: auto; }
-  .nav .wordmark img { height: 28px; width: auto; }
+  .nav :focus-visible { outline-color: currentColor; }
+  /* The logo keeps its yellow star, so it swaps between the dark and the
+     light artwork rather than taking the text colour. */
+  .nav .wordmark { display: grid; }
+  .nav .wordmark img { grid-area: 1 / 1; height: 25px; width: auto; transition: opacity .25s ease; }
+  .nav .wordmark .on-dark-logo, .nav.on-dark .wordmark .on-light-logo { opacity: 0; }
+  .nav.on-dark .wordmark .on-dark-logo { opacity: 1; }
   .nav ul { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .nav ul a {
     display: block;
@@ -86,12 +100,10 @@
     font-weight: 700;
     font-size: 15px;
     text-decoration: none;
-    background: rgb(247 244 236 / 0.82);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    transition: background-color 160ms ease-out;
+    color: inherit;
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease;
   }
-  .nav ul a:hover { background: #fff; }
+  .nav ul a:hover { background-color: color-mix(in srgb, currentColor 12%, transparent); }
 
   /* ── The story ───────────────────────────────────── */
   /* One pinned stage carries the phone from the hero through every section.
@@ -531,29 +543,32 @@
   @keyframes bob { 50% { transform: translate3d(0, -3%, 0) rotate(-2deg); } }
 
   /* ── Footer ──────────────────────────────────────── */
+  /* The logo on its own line, a hairline, then one quiet row: the
+     copyright, and the links split by thin rules. */
   .foot {
     position: relative;
     z-index: 5;
     background: var(--forest);
-    color: #e9efe9;
-    padding: 56px var(--gutter) 48px;
+    color: rgba(255, 255, 255, 0.72);
+    padding: 40px var(--gutter) 36px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .foot-logo { display: block; height: 28px; width: auto; }
+  .foot-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px 48px;
-    align-items: end;
-    justify-content: space-between;
+    align-items: center;
+    row-gap: 10px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
   }
-  .foot p { margin: 0; font-size: 15px; color: #d3e6bf; }
-  .foot strong {
-    display: block;
-    font-family: "Baloo 2", Nunito, sans-serif;
-    font-size: 26px;
-    color: #fff;
-    margin-bottom: 2px;
-  }
-  .foot ul { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font-weight: 700; font-size: 15px; }
-  .foot a { color: #fff; text-decoration-color: var(--lime); }
-  .foot a:hover { color: var(--sun); }
+  .foot-row p { margin: 0 22px 0 0; }
+  .foot ul { display: flex; flex-wrap: wrap; row-gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .foot li { padding: 0 22px; border-left: 1px solid rgba(255, 255, 255, 0.22); }
+  .foot a { color: inherit; text-decoration: none; }
+  .foot a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
   .foot :focus-visible { outline-color: var(--sun); }
 
   /* ── Small screens ───────────────────────────────── */
@@ -561,7 +576,7 @@
      scrolls up behind it. */
   @media (max-width: 899px) {
     :root { --nav-h: 64px; }
-    .nav .wordmark img { height: 24px; }
+    .nav .wordmark img { height: 21px; }
     .nav ul a { padding: 7px 12px; font-size: 14px; }
     .hero-line { inset: calc(var(--nav-h) + 3svh) var(--gutter) auto; }
     .hero-text { position: static; transform: none; width: auto; font-size: clamp(2rem, 10vw, 3.4rem); }
@@ -597,7 +612,25 @@
   }
 
   /* Nothing travels: no entrance, no glide; things fade where they are. */
+  /* The one-row footer needs about 905px; below that the copyright takes
+     its own line, so no divider is left starting a line. */
+  @media (max-width: 1023px) {
+    .foot-row { display: block; }
+    .foot-row p { margin: 0 0 12px; }
+    .foot li:first-child { padding-left: 0; border-left: 0; }
+  }
+
+  @media (max-width: 639px) {
+    .foot { padding: 32px var(--gutter) 28px; }
+    .foot-logo { height: 24px; }
+    .foot-row { display: block; margin-top: 22px; padding-top: 20px; }
+    .foot-row p { margin: 0 0 14px; }
+    .foot ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+    .foot li { padding: 0; border: 0; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .nav, .nav * { transition: none !important; }
     .hero-line .line > span, .cta { animation: none; }
     .phone .shot { transform: none; transition: opacity 300ms ease-out; }
     .reveal .r { transition: opacity 400ms ease-out; }
@@ -614,8 +647,11 @@
 </head>
 <body>
 
-<nav class="nav" aria-label="Main">
-  <a class="wordmark" href="/" aria-label="Calore home"><img src="calore-wordmark.png" alt="Calore" width="140" height="28"></a>
+<nav class="nav on-light" aria-label="Main">
+  <a class="wordmark" href="/" aria-label="Calore home">
+    <img class="on-light-logo" src="assets/nav-logo-dark.png" alt="" width="420" height="75">
+    <img class="on-dark-logo" src="assets/nav-logo-light.png" alt="" width="420" height="75">
+  </a>
   <ul>
     <li><a href="/feedback/">Help</a></li>
     <li><a href="/privacy/">Privacy</a></li>
@@ -765,7 +801,7 @@
 
 <!-- The last word before the footer; the two share the final screen. -->
 <section class="get" aria-labelledby="get-title">
-  <div class="get-card part r">
+  <div class="get-card part r" data-header-surface="dark">
     <div class="get-text">
       <h2 class="display" id="get-title">Snap your <em>next meal.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
       <p>Take a photo and Calore counts the calories, protein, carbs and fat for you. Free to use.</p>
@@ -784,24 +820,99 @@
 </main>
 
 <footer class="foot">
-  <div>
-    <strong>Calore</strong>
-    <p>Snap a meal. See what's in it.</p>
+  <img class="foot-logo" src="assets/calore-logo-white.png" width="466" height="84" alt="Calore">
+  <div class="foot-row">
+    <p>Copyright © <span class="foot-year">2026</span> Calore. All rights reserved.</p>
+    <ul>
+      <li><a href="/terms/">Terms of Service</a></li>
+      <li><a href="/privacy/">Privacy Policy</a></li>
+      <li><a href="/feedback/">Help &amp; feedback</a></li>
+      <li><a href="/delete-account/">Delete your account</a></li>
+    </ul>
   </div>
-  <ul>
-    <li><a href="/feedback/">Help &amp; feedback</a></li>
-    <li><a href="/privacy/">Privacy</a></li>
-    <li><a href="/terms/">Terms</a></li>
-    <li><a href="/delete-account/">Delete your account</a></li>
-  </ul>
 </footer>
 
+<script>
+// The header has no background of its own, so it reads the surface behind
+// it and takes .on-dark or .on-light. Only the section (or anything marked
+// with data-header-surface) and its ancestors count, never the pictures and
+// cards inside, so the colour doesn't flicker over small things.
+(() => {
+  const header = document.querySelector('.nav');
+  if (!header) return;
+  const SECTION = '[data-header-surface], section, footer, main > *, body > *';
+  // Words and pictures that would run into the header if they slid under it.
+  const CONTENT = 'h1, h2, h3, p, li, summary, small, img, .phone, .cta, .get-card, .foot-row';
+
+  const hit = (x, y) => document.elementsFromPoint(x, y).find(el => !header.contains(el));
+
+  function rgba(c) {
+    const m = c.match(/[\d.]+/g);
+    return m ? { r: +m[0], g: +m[1], b: +m[2], a: m[3] === undefined ? 1 : +m[3] } : null;
+  }
+  function tone(el) {
+    if (!el) return 'light';
+    const section = el.closest(SECTION) || el;
+    const marked = section.dataset && section.dataset.headerSurface;
+    if (marked === 'dark' || marked === 'light') return marked;
+    for (let n = section; n && n !== document.documentElement; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      if (cs.backgroundImage && cs.backgroundImage !== 'none') return 'dark';
+      const c = rgba(cs.backgroundColor);
+      if (c && c.a > 0.08) return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b < 160 ? 'dark' : 'light';
+    }
+    return 'light';
+  }
+  // How visible an element really is, through every faded ancestor.
+  function seen(el) {
+    let o = 1;
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      if (cs.visibility === 'hidden' || cs.display === 'none') return 0;
+      o *= +cs.opacity;
+      if (o < 0.05) return 0;
+    }
+    return o;
+  }
+  function busy(band) {
+    const marked = document.elementsFromPoint(band.left + band.width / 2, band.bottom - 4)
+      .find(el => !header.contains(el) && el.closest('[data-header-frosted]'));
+    if (marked) return true;
+    for (const el of document.querySelectorAll(CONTENT)) {
+      if (header.contains(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.bottom > band.top && r.top < band.bottom && r.right > band.left && r.left < band.right && r.height && seen(el) > 0.05) return true;
+    }
+    return false;
+  }
+
+  let queued = 0;
+  function update() {
+    queued = 0;
+    const band = header.getBoundingClientRect();
+    const x = band.left + band.width / 2;
+    const top = hit(x, band.top + 4), bottom = hit(x, band.bottom - 4);
+    const dark = tone(bottom || top) === 'dark';
+    header.classList.toggle('on-dark', dark);
+    header.classList.toggle('on-light', !dark);
+    header.classList.toggle('header-frosted', busy(band));
+  }
+  const queue = () => { if (!queued) queued = requestAnimationFrame(update); };
+
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('popstate', queue);
+  addEventListener('hashchange', queue);
+  addEventListener('load', queue);
+  new ResizeObserver(queue).observe(document.body);
+  queue();
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha256-gPU+d/HBPjefwkbSteKZGI4gvLKy/n67E+jox1Y6bac=" crossorigin="anonymous"></script>
 <script>
 (() => {
   const story = document.querySelector('.story');
   const stage = story.querySelector('.stage');
-  const nav = document.querySelector('.nav');
   const line = story.querySelector('.hero-line');
   const heroText = line.querySelector('.hero-text');
   const heroCta = heroText.querySelector('.cta');
@@ -814,6 +925,7 @@
   const faq = document.querySelector('.faq');
   const get = document.querySelector('.get');
   const foot = document.querySelector('.foot');
+  foot.querySelector('.foot-year').textContent = new Date().getFullYear();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const touch = matchMedia('(hover: none) and (pointer: coarse)');
 
@@ -938,7 +1050,6 @@
     sun.style.opacity = b * (1 - sq);
     sun.style.transform = `translate3d(${sx - d / 2}px, ${sy - d / 2}px, 0) scale(${(0.6 + 0.4 * b) * (p.s / start.s) * (1 + (rm ? 0 : sq * 0.25))})`;
 
-    nav.classList.toggle('solid', u > T.leave[0] + 0.2);
 
     sections.forEach((s, i) => show(copies[i], near(s.getBoundingClientRect().top), !rm));
 
