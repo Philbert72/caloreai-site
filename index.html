@@ -82,7 +82,7 @@
   /* ── The story ───────────────────────────────────── */
   /* One pinned stage carries the phone from the hero through every section.
      The hero is the line and the sun; the sections scroll past the phone as
-     ordinary page content. */
+     ordinary page content, and the phone's screen follows them. */
   .story { position: relative; }
 
   .stage {
@@ -244,12 +244,17 @@
   .phone .btn.r { right: -6px; background: linear-gradient(270deg, #0d1411, #33423a); }
 
   /* ── Sections ────────────────────────────────────── */
-  /* The lead is the hero's share of the scroll: the stage holds still for
-     two screens (the half phone grows to the whole phone, then Home comes
-     in), then scrolls away like any section. Every section carries its own
-     phone, so the words and the phone always move as one. */
+  /* The lead is the hero's share of the scroll: two screens in which the
+     half phone grows to the whole phone and the headline dissolves. Then the
+     sections scroll past the pinned phone; once Social has gone by, the
+     stage scrolls away with it. */
+  .sections {
+    position: relative;
+    z-index: 1;
+    margin-top: -100svh;
+  }
   .lead { height: 200svh; }
-  /* Stops the page settles on inside the hero: the half phone and Home. */
+  /* The stop at the very top, for touch snapping. */
   .stop { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
   .section {
     position: relative;
@@ -258,14 +263,6 @@
     align-items: center;
     padding: 0 var(--gutter);
     scroll-snap-align: start;
-  }
-  .stage .section {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    min-height: 0;
-    pointer-events: auto;
-    scroll-snap-align: none;
   }
   .foot { scroll-snap-align: end; }
   /* Touch keeps its own momentum, then settles on a stop; a hard flick can
@@ -362,7 +359,6 @@
 
 <main class="story">
   <span class="stop" style="top:0" aria-hidden="true"></span>
-  <span class="stop" style="top:200svh" aria-hidden="true"></span>
 
   <div class="stage">
     <div class="sun" aria-hidden="true"></div>
@@ -381,14 +377,6 @@
       </div>
     </div>
 
-    <!-- Home shares the hero's stage and phone; it scrolls away with them. -->
-    <section class="section intro">
-      <div class="copy">
-        <h2 class="display">Every meal, counted from <em>one photo.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
-        <p>Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day against goals made for your body.</p>
-      </div>
-    </section>
-
     <div class="phone">
       <div class="body">
         <span class="btn l" style="top:252px;height:74px"></span>
@@ -399,44 +387,51 @@
         <div class="screen">
           <img class="shot on" src="assets/app-home.webp" width="1320" height="2868" fetchpriority="high"
                alt="Calore's home screen: Good afternoon, Thomas. 2,300 kcal left today, with protein, carbs and fat below and one logged meal.">
+          <img class="shot" src="assets/app-meals.webp" width="1320" height="2868" decoding="async"
+               alt="The Meals tab: last week with a daily average of 1,384 kcal, and the four meals logged on Monday 23 November.">
+          <img class="shot" src="assets/app-goals.webp" width="1320" height="2868" decoding="async"
+               alt="The Goals tab: 810 of 3,110 kcal, protein, carbs and fat against their targets, and a body weight of 70 kg on the way to 73 kg.">
+          <img class="shot" src="assets/app-social.webp" width="1320" height="2868" decoding="async"
+               alt="The Social tab: a friend's lunch post with its photo, 810 kcal, macros, reactions and a Log this button.">
           <span class="island"></span>
         </div>
       </div>
     </div>
   </div>
-  <div class="lead" aria-hidden="true"></div>
+  <!-- The sections scroll past the pinned phone; each switches its screen
+       to the tab it talks about. -->
+  <div class="sections">
+    <div class="lead" aria-hidden="true"></div>
+
+    <section class="section">
+      <div class="copy">
+        <h2 class="display">Every meal, counted from <em>one photo.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+        <p>Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day against goals made for your body.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <h2 class="display">Look back at any day.</h2>
+        <p>Meals keeps every day you've logged. Pick a day in the week to see each meal with its calories and macros, how the day added up, and your daily average for the week.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <h2 class="display">Targets made for your body.</h2>
+        <p>Calore works out your calorie, protein, carb and fat targets from your body and your pace, then shows today against each one. Log your weight to see how far you are from your goal, and about how long it'll take.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <h2 class="display">Eat with friends.</h2>
+        <p>Add friends and see what they're eating. Cheer a meal on, leave a comment, or log the same dish for yourself.</p>
+      </div>
+    </section>
+  </div>
 </main>
-
-<!-- Each slot holds a screenshot; the script dresses it in the same phone
-     as the hero, so the words and the phone scroll as one. -->
-<div class="sections">
-  <section class="section">
-    <div class="copy">
-      <h2 class="display">Look back at any day.</h2>
-      <p>Meals keeps every day you've logged. Pick a day in the week to see each meal with its calories and macros, how the day added up, and your daily average for the week.</p>
-    </div>
-    <div class="slot"><img class="shot on" src="assets/app-meals.webp" width="1320" height="2868" decoding="async"
-         alt="The Meals tab: last week with a daily average of 1,384 kcal, and the four meals logged on Monday 23 November."></div>
-  </section>
-
-  <section class="section">
-    <div class="copy">
-      <h2 class="display">Targets made for your body.</h2>
-      <p>Calore works out your calorie, protein, carb and fat targets from your body and your pace, then shows today against each one. Log your weight to see how far you are from your goal, and about how long it'll take.</p>
-    </div>
-    <div class="slot"><img class="shot on" src="assets/app-goals.webp" width="1320" height="2868" decoding="async"
-         alt="The Goals tab: 810 of 3,110 kcal, protein, carbs and fat against their targets, and a body weight of 70 kg on the way to 73 kg."></div>
-  </section>
-
-  <section class="section">
-    <div class="copy">
-      <h2 class="display">Eat with friends.</h2>
-      <p>Add friends and see what they're eating. Cheer a meal on, leave a comment, or log the same dish for yourself.</p>
-    </div>
-    <div class="slot"><img class="shot on" src="assets/app-social.webp" width="1320" height="2868" decoding="async"
-         alt="The Social tab: a friend's lunch post with its photo, 810 kcal, macros, reactions and a Log this button."></div>
-  </section>
-</div>
 
 <footer class="foot">
   <div>
@@ -461,23 +456,14 @@
   const heroText = line.querySelector('.hero-text');
   const sun = story.querySelector('.sun');
   const phone = story.querySelector('.phone');
-  const intro = stage.querySelector('.copy');
-  const sections = [...document.querySelectorAll('.sections .section')];
-  const copies = [intro, ...sections.map(s => s.querySelector('.copy'))];
+  const sections = [...story.querySelectorAll('.sections .section')];
+  const copies = sections.map(s => s.querySelector('.copy'));
+  const shots = [...phone.querySelectorAll('.shot')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const touch = matchMedia('(hover: none) and (pointer: coarse)');
 
-  // Every later section gets the hero's phone around its own screenshot.
-  const phones = sections.map(s => {
-    const slot = s.querySelector('.slot');
-    const p = phone.cloneNode(true);
-    p.querySelector('.shot').replaceWith(slot.querySelector('.shot'));
-    slot.replaceWith(p);
-    return p;
-  });
-  // Decode their screenshots early, so none arrives blank mid-glide.
-  addEventListener('load', () => phones.forEach(p => {
-    const img = p.querySelector('.shot');
+  // Decode the later screens early, so none switches in blank.
+  addEventListener('load', () => shots.forEach(img => {
     img.decode && img.decode().catch(() => {});
   }));
 
@@ -491,13 +477,13 @@
   const pose = p => `translate3d(${p.x - PW / 2}px, ${p.y - PH / 2}px, 0) scale(${p.s})`;
 
   // The timeline, in screen-heights of scroll. The page rests at 0 (half
-  // phone), 1 (whole phone) and 2 (Home); then the stage scrolls away and
-  // each section rests one screen further on. 2 matches the 200svh lead.
+  // phone); section i rests at FIRST + i, beside the pinned phone. FIRST
+  // matches the 200svh lead.
   const T = {
     rise: [0, 0.9],       // the big top half of the phone → the whole phone
     leave: [1.0, 1.6],    // the line dissolves and the sun burns off
-    home: [1.35, 1.9],    // Home comes out of a blur beside the phone
   };
+  const FIRST = 2;
 
   let vw, vh, wide, navH, start, centre, rest;
 
@@ -531,10 +517,6 @@
       start = { s: centre.s * 1.1, x: centre.x, y: centre.y + PH * centre.s * 0.3 };
     }
 
-    // Each section's phone sits where the hero's phone comes to rest, so
-    // every section looks the same once it is in place.
-    phones.forEach(p => { p.style.transform = pose(rest); });
-
     // The sun sits behind the top of the phone, a little wider than it.
     const d = PW * start.s * 1.3;
     sun.style.width = sun.style.height = d + 'px';
@@ -544,8 +526,8 @@
   const BOOT_MS = 1300;
   let boot = reduce.matches ? 1 : 0, bootAt = 0;
 
-  // Words come out of a blur where they stand, and the phone fades with
-  // them; nothing slides on its own.
+  // Words scroll past the phone, coming out of a blur as they reach their
+  // place and going back into one as they leave.
   function show(el, o, blur) {
     el.style.opacity = o;
     el.style.filter = blur && o < 0.999 ? `blur(${(1 - o) * 10}px)` : '';
@@ -596,18 +578,16 @@
 
     nav.classList.toggle('solid', u > T.leave[0] + 0.2);
 
-    // Home blurs in beside the phone; once the stage scrolls away, Home and
-    // its phone leave together like every other section.
-    const homeIn = rm ? (u >= 1.5 ? 1 : 0) : span(u, ...T.home);
-    const homeOut = near(Math.max(0, u - 2) * vh);
-    show(intro, Math.min(homeIn, homeOut), !rm);
-    phone.style.opacity = homeOut;
-    sections.forEach((s, i) => {
-      const o = near(s.getBoundingClientRect().top);
-      show(copies[i + 1], o, !rm);
-      phones[i].style.opacity = o;
-    });
+    sections.forEach((s, i) => show(copies[i], near(s.getBoundingClientRect().top), !rm));
+
+    // The phone's screen follows the section closest to its place.
+    const next = Math.round(clamp(u - FIRST, 0, shots.length - 1));
+    if (next !== active) {
+      shots.forEach((img, i) => img.classList.toggle('on', i === next));
+      active = next;
+    }
   }
+  let active = 0;
 
   let queued = 0;
   function frame(now) {
@@ -622,8 +602,8 @@
   function queue() { if (!queued) queued = requestAnimationFrame(frame); }
 
   // ── Stops ──────────────────────────────────────────
-  // The page comes to rest only on a stop: the half phone, Home, each
-  // section, and the footer. In between it follows the wheel or trackpad
+  // The page comes to rest only on a stop: the half phone, each section,
+  // and the footer. In between it follows the wheel or trackpad
   // freely, through Lenis, and the moment the input stops it carries on to
   // the next stop in the direction it was going. Keys step a stop at a time;
   // a scrollbar drag settles on the nearest. Touch keeps the phone's own
@@ -631,7 +611,7 @@
   const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
   const stops = () => {
     const top = story.offsetTop, max = maxScroll();
-    const list = [top, top + 2 * vh, ...sections.map(s => s.offsetTop), max];
+    const list = [top, ...sections.map(s => s.getBoundingClientRect().top + scrollY), max];
     return [...new Set(list.map(y => Math.round(clamp(y, 0, max))))].sort((a, b) => a - b);
   };
   const nearest = y => stops().reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a);
