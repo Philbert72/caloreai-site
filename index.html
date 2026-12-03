@@ -297,16 +297,17 @@
   /* ── Why Calore ──────────────────────────────────── */
   /* One screen after the phone has gone: the heading, three reasons side by
      side, and the line that sums them up. */
+  /* No background of its own, and under the stage: the phone's shadow
+     fades out over the top of it instead of being cut off at its edge. */
   .why {
     position: relative;
-    z-index: 3;
+    z-index: 1;
     min-height: 100svh;
     padding: calc(var(--nav-h) + 5svh) var(--gutter) 7svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: clamp(32px, 6svh, 72px);
-    background: var(--cream);
     scroll-snap-align: start;
   }
   .why h2 {
@@ -324,7 +325,17 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(28px, 4vw, 72px);
   }
+  .why li { display: flex; flex-direction: column; }
+  /* Star-E stands over each reason, feet on a shared line. */
+  .why .star {
+    width: auto;
+    height: clamp(120px, 17svh, 170px);
+    margin-bottom: 22px;
+    align-self: flex-start;
+  }
+  .why .head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
   .why .num {
+    flex: none;
     display: grid;
     place-items: center;
     width: 48px;
@@ -335,8 +346,8 @@
     padding-top: 3px;
   }
   .why h3 {
-    margin: 22px 0 10px;
-    font-size: clamp(1.45rem, 1.9vw, 1.95rem);
+    margin: 0;
+    font-size: clamp(1.4rem, 1.8vw, 1.85rem);
     line-height: 1.1;
   }
   .why li p {
@@ -399,9 +410,14 @@
     .copy p:last-child { font-size: 15px; line-height: 1.5; max-width: 26rem; }
     .why { justify-content: flex-start; padding-top: calc(var(--nav-h) + 3svh); gap: 32px; }
     .why h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); }
-    .why ol { grid-template-columns: 1fr; gap: 30px; }
-    .why .num { width: 40px; height: 40px; font-size: 19px; }
-    .why h3 { margin: 14px 0 6px; font-size: 1.45rem; }
+    .why ol { grid-template-columns: 1fr; gap: 28px; }
+    /* Star-E beside each reason instead of over it, to keep the list short. */
+    .why li { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: center; }
+    .why .star { grid-column: 2; grid-row: 1 / span 2; height: 104px; margin: 0; }
+    .why .head { grid-column: 1; grid-row: 1; margin-bottom: 6px; gap: 10px; }
+    .why li p { grid-column: 1; grid-row: 2; align-self: start; }
+    .why .num { width: 36px; height: 36px; font-size: 17px; }
+    .why h3 { font-size: 1.3rem; }
     .why li p { font-size: 15px; line-height: 1.5; max-width: 30rem; }
     .why-close { font-size: 1.45rem; }
     .why li { --d: 0ms !important; }
@@ -512,19 +528,19 @@
   <h2 class="display why-block r" id="why-title">Why <em>Calore?<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
   <ol>
     <li class="why-block r" style="--d:0ms">
-      <span class="num" aria-hidden="true">1</span>
-      <h3 class="display">One photo is all it takes.</h3>
-      <p>There's no searching a database or typing in ingredients. Snap your plate, take a few photos of a shared table, or scan the nutrition label on a packaged snack. Calore works out the rest in seconds.</p>
+      <img class="star" src="assets/star-camera.webp" width="343" height="400" alt="Star-E taking a photo with a camera" loading="lazy" decoding="async">
+      <div class="head"><span class="num" aria-hidden="true">1</span><h3 class="display">One photo is all it takes.</h3></div>
+      <p>No searching or typing in ingredients. Snap your plate, a shared table or a nutrition label, and Calore does the rest in seconds.</p>
     </li>
     <li class="why-block r" style="--d:120ms">
-      <span class="num" aria-hidden="true">2</span>
-      <h3 class="display">Star-E explains it in plain words.</h3>
-      <p>You don't need to be a nutrition expert. Star-E, Calore's mascot, tells you what your numbers mean, and every tip matches what's on your screen. Missed a day? That's fine. No guilt, no nagging, just a clear view of how you're doing.</p>
+      <img class="star" src="assets/star-wave.webp" width="321" height="400" alt="Star-E waving" loading="lazy" decoding="async">
+      <div class="head"><span class="num" aria-hidden="true">2</span><h3 class="display">Star-E explains it in plain words.</h3></div>
+      <p>Star-E, Calore's mascot, tells you what your numbers mean, right next to them. Missed a day? No guilt, no nagging.</p>
     </li>
     <li class="why-block r" style="--d:240ms">
-      <span class="num" aria-hidden="true">3</span>
-      <h3 class="display">Eat better together.</h3>
-      <p>Add your friends on Calore and see the meals they share, react, and cheer each other on. You choose which meals to share. Everything else stays private. It's easier to stay on track when your friends are on the same journey.</p>
+      <img class="star" src="assets/star-friends.webp" width="499" height="400" alt="Star-E with its friends, a happy avocado and apple" loading="lazy" decoding="async">
+      <div class="head"><span class="num" aria-hidden="true">3</span><h3 class="display">Eat better together.</h3></div>
+      <p>Add friends, see the meals they share and cheer each other on. You choose what to share. The rest stays private.</p>
     </li>
   </ol>
   <p class="display why-close why-block r">Snap any meal. Understand it in plain words. Share the journey with friends.</p>
