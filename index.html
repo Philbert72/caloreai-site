@@ -213,12 +213,12 @@
 
   /* ── Sections ────────────────────────────────────── */
   /* The lead is the hero's share of the scroll: the stage holds still for
-     two screens (half phone, whole phone, then Home), then scrolls away like
-     any section. Every section carries its own phone, so the words and the
-     phone always move as one. */
+     two screens (the half phone grows to the whole phone, then Home comes
+     in), then scrolls away like any section. Every section carries its own
+     phone, so the words and the phone always move as one. */
   .lead { height: 200svh; }
-  /* Stops the page settles on: the hero, the whole phone, Home. */
-  .stop { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
+  /* Stops the page settles on inside the hero: the half phone and Home. */
+  .stop { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
   .section {
     position: relative;
     min-height: 100svh;
@@ -226,7 +226,6 @@
     align-items: center;
     padding: 0 var(--gutter);
     scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
   .stage .section {
     position: absolute;
@@ -234,9 +233,11 @@
     z-index: 1;
     min-height: 0;
     pointer-events: auto;
+    scroll-snap-align: none;
   }
   .foot { scroll-snap-align: end; }
-  /* Touch keeps its own momentum, then settles on the nearest stop. */
+  /* Touch keeps its own momentum, then settles on a stop; a hard flick can
+     carry past several. */
   @media (hover: none) and (pointer: coarse) {
     html { scroll-snap-type: y mandatory; }
   }
@@ -329,7 +330,6 @@
 
 <main class="story">
   <span class="stop" style="top:0" aria-hidden="true"></span>
-  <span class="stop" style="top:100svh" aria-hidden="true"></span>
   <span class="stop" style="top:200svh" aria-hidden="true"></span>
 
   <div class="stage">
@@ -583,67 +583,83 @@
   function queue() { if (!queued) queued = requestAnimationFrame(frame); }
 
   // ── Stops ──────────────────────────────────────────
-  // The page only ever rests on a stop: the half phone, the whole phone,
-  // Home, each section, and the footer. A wheel turn or a key glides to the
-  // next one, through Lenis; a scrollbar drag settles on the nearest. Touch
-  // keeps the phone's own momentum and uses CSS scroll snapping with the
-  // same stops, so Lenis only runs where there is a wheel.
+  // The page comes to rest only on a stop: the half phone, Home, each
+  // section, and the footer. In between it follows the wheel or trackpad
+  // freely, through Lenis, and the moment the input stops it carries on to
+  // the next stop in the direction it was going. Keys step a stop at a time;
+  // a scrollbar drag settles on the nearest. Touch keeps the phone's own
+  // momentum and uses CSS scroll snapping with the same stops.
   const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
   const stops = () => {
     const top = story.offsetTop, max = maxScroll();
-    const list = [top, top + vh, top + 2 * vh, ...sections.map(s => s.offsetTop), max];
+    const list = [top, top + 2 * vh, ...sections.map(s => s.offsetTop), max];
     return [...new Set(list.map(y => Math.round(clamp(y, 0, max))))].sort((a, b) => a - b);
   };
   const nearest = y => stops().reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a);
-  const step = dir => {
-    const y = scrollY, list = stops();
+  const beyond = (y, dir) => {
+    const list = stops();
     return dir > 0 ? (list.find(s => s > y + 2) ?? list[list.length - 1])
                    : ([...list].reverse().find(s => s < y - 2) ?? 0);
   };
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
 
-  // One step per gesture: a trackpad keeps sending a fading tail of wheel
-  // events after the fingers lift, and that tail must not count again.
-  let moving = false, movedAt = 0, lastWheel = 0, lastMag = 0;
-  function onWheel(e) {
-    if (e.ctrlKey) return;
-    if (e.cancelable) e.preventDefault();
-    const now = performance.now(), gap = now - lastWheel, mag = Math.abs(e.deltaY);
-    lastWheel = now;
-    if (moving || mag < 2) { lastMag = mag; return; }
-    const tail = now - movedAt < 1200 && gap < 250 && mag <= lastMag * 1.2;
-    lastMag = mag;
-    if (!tail) glideTo(step(Math.sign(e.deltaY)));
+  let target = null;   // the stop a glide is heading for
+  let from = null;     // the stop the current wheel gesture started from
+  let travel = 0;      // how far the gesture has turned the wheel since
+  let idle = 0;
+
+  function glideTo(to, { keys = false } = {}) {
+    to = Math.round(clamp(to, 0, maxScroll()));
+    if (!lenis || reduce.matches) {
+      target = null;
+      scrollTo({ top: to, behavior: reduce.matches ? 'instant' : 'smooth' });
+      return;
+    }
+    const dist = Math.abs(to - lenis.animatedScroll);
+    if (dist < 1) { target = null; return; }
+    target = to;
+    lenis.scrollTo(to, {
+      // Already moving after a wheel turn, so it eases out from speed; a key
+      // press starts from rest.
+      duration: keys ? 0.8 : 0.55 + 0.3 * Math.min(2, dist / vh),
+      easing: keys ? inOut : easeOut,
+      force: true,
+      onComplete: () => { if (target === to) target = null; },
+    });
   }
 
-  // Lenis does the scrolling; the wheel only ever asks it for the next stop.
+  // Where a wheel gesture lands: a nudge drifts back, anything more carries
+  // on to the next stop that way, and a long swipe to the stop nearest where
+  // it ran out. Turning the wheel again mid-glide simply continues from the
+  // stop it was heading for, so going back or on never waits.
+  function land() {
+    // Measured from the stop, not from where Lenis has got to: a turn made
+    // mid-glide counts from the stop the glide was heading for.
+    const at = clamp(from + travel, 0, maxScroll()), moved = at - from, dir = Math.sign(moved);
+    let to;
+    if (Math.abs(moved) < vh * 0.04) to = from;
+    else {
+      to = nearest(at + dir * vh * 0.4);
+      if ((to - from) * dir <= 0) to = beyond(from, dir);
+    }
+    from = null;
+    glideTo(to);
+  }
+
   const lenis = window.Lenis && !touch.matches ? new Lenis({
     autoRaf: true,
-    smoothWheel: true,
-    virtualScroll: ({ event }) => {
-      if (!event.type.includes('wheel')) return true;
-      onWheel(event);
-      return false;
+    smoothWheel: !reduce.matches,
+    virtualScroll: ({ event, deltaY }) => {
+      if (!event.type.includes('wheel') || event.ctrlKey) return true;
+      if (from === null) { from = target ?? nearest(lenis.targetScroll); travel = 0; }
+      travel += deltaY;
+      target = null;
+      clearTimeout(idle);
+      idle = setTimeout(land, reduce.matches ? 60 : 140);
+      return true;
     },
   }) : null;
   if (lenis) lenis.on('scroll', render);
-  else if (!touch.matches) addEventListener('wheel', onWheel, { passive: false });
-
-  function glideTo(to) {
-    if (Math.abs(to - scrollY) < 1) return;
-    const done = () => { moving = false; movedAt = performance.now(); queue(); };
-    if (reduce.matches || !lenis) {
-      scrollTo({ top: to, behavior: reduce.matches ? 'instant' : 'smooth' });
-      return done();
-    }
-    moving = true;
-    lenis.scrollTo(to, {
-      duration: 1.05 + Math.min(0.4, Math.abs(to - scrollY) / vh * 0.12),
-      easing: inOut,
-      lock: true,
-      force: true,
-      onComplete: done,
-    });
-  }
 
   addEventListener('keydown', e => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -652,21 +668,28 @@
     const up = e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
     if (e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
-      glideTo(e.key === 'Home' ? 0 : maxScroll());
+      glideTo(e.key === 'Home' ? 0 : maxScroll(), { keys: true });
     } else if (down || up) {
       e.preventDefault();
-      if (!moving) glideTo(step(down ? 1 : -1));
+      // A second press mid-glide steps on from where the first was going.
+      glideTo(beyond(target ?? scrollY, down ? 1 : -1), { keys: true });
     }
   });
 
-  // Anything else that leaves the page between stops settles on the nearest.
+  // Anything else that leaves the page between stops (a scrollbar drag,
+  // find-in-page) settles on the nearest once it holds still.
   let settle = 0;
   addEventListener('scroll', () => {
     queue();
     clearTimeout(settle);
-    if (!moving && !touch.matches) {
-      settle = setTimeout(() => { if (!moving) glideTo(nearest(scrollY)); }, 220);
-    }
+    if (touch.matches || from !== null || target !== null) return;
+    if (lenis && lenis.isScrolling === 'smooth') return;
+    settle = setTimeout(() => {
+      if (from === null && target === null) {
+        const to = nearest(scrollY);
+        if (Math.abs(to - scrollY) > 1) glideTo(to, { keys: true });
+      }
+    }, 220);
   }, { passive: true });
 
   function relayout() { layout(); queue(); }
