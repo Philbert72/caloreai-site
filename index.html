@@ -6,6 +6,20 @@
 <title>Calore: snap the plate, we count the rest</title>
 <meta name="description" content="Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day.">
 <meta name="theme-color" content="#f7f4ec">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://caloreai.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calore">
+<meta property="og:url" content="https://caloreai.app/">
+<meta property="og:title" content="Calore: snap the plate, we count the rest">
+<meta property="og:description" content="Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat. Free beta on iPhone.">
+<meta property="og:image" content="https://caloreai.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calore: Snap the plate. We count the rest. Free beta on iPhone, beside the app's home screen.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/app-home.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -782,7 +796,7 @@
   </ul>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha256-gPU+d/HBPjefwkbSteKZGI4gvLKy/n67E+jox1Y6bac=" crossorigin="anonymous"></script>
 <script>
 (() => {
   const story = document.querySelector('.story');
@@ -790,6 +804,7 @@
   const nav = document.querySelector('.nav');
   const line = story.querySelector('.hero-line');
   const heroText = line.querySelector('.hero-text');
+  const heroCta = heroText.querySelector('.cta');
   const sun = story.querySelector('.sun');
   const phone = story.querySelector('.phone');
   const sections = [...story.querySelectorAll('.sections .section')];
@@ -910,7 +925,11 @@
       line.style.filter = q > 0.001 ? `blur(${q * q * 14}px)` : '';
       line.style.opacity = 1 - span(u, T.leave[0] + 0.35, T.leave[1] - 0.1);
     }
-    line.style.visibility = u > T.leave[1] ? 'hidden' : '';
+    // Once the line has gone, only its button leaves the page; the headline
+    // stays, unseen, for screen readers.
+    const gone = u > T.leave[1];
+    heroCta.style.visibility = gone ? 'hidden' : '';
+    if (gone) { line.style.filter = ''; line.style.webkitMaskImage = line.style.maskImage = ''; }
 
     // The sun holds behind the hero, riding with the phone, then burns off.
     const sq = rm ? span(u, 1.0, 1.3) : span(u, T.leave[0], T.leave[1] - 0.1);
@@ -1038,6 +1057,9 @@
   addEventListener('keydown', e => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    // Space belongs to the control it lands on: it opens an FAQ answer or
+    // presses a button.
+    if (e.key === ' ' && e.target.closest && e.target.closest('summary, button, [role="button"]')) return;
     const down = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey);
     const up = e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
     if (e.key === 'Home' || e.key === 'End') {
