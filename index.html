@@ -294,6 +294,69 @@
     text-wrap: pretty;
   }
 
+  /* ── Why Calore ──────────────────────────────────── */
+  /* One screen after the phone has gone: the heading, three reasons side by
+     side, and the line that sums them up. */
+  .why {
+    position: relative;
+    z-index: 3;
+    min-height: 100svh;
+    padding: calc(var(--nav-h) + 5svh) var(--gutter) 7svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(32px, 6svh, 72px);
+    background: var(--cream);
+    scroll-snap-align: start;
+  }
+  .why h2 {
+    margin: 0;
+    font-size: clamp(2.3rem, 4vw, 4.4rem);
+    line-height: 1;
+  }
+  .why h2 em { font-style: normal; position: relative; white-space: nowrap; }
+  .why h2 em svg { position: absolute; left: -2%; bottom: -0.06em; width: 104%; height: 0.28em; z-index: -1; }
+  .why ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 72px);
+  }
+  .why .num {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--sun);
+    font: 800 22px/1 "Baloo 2", Nunito, sans-serif;
+    padding-top: 3px;
+  }
+  .why h3 {
+    margin: 22px 0 10px;
+    font-size: clamp(1.45rem, 1.9vw, 1.95rem);
+    line-height: 1.1;
+  }
+  .why li p {
+    margin: 0;
+    font-size: clamp(16px, 1.2vw, 18px);
+    color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+  .why-close {
+    margin: 0;
+    padding-top: clamp(24px, 4svh, 40px);
+    border-top: 2px solid rgb(12 60 38 / 0.12);
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+    line-height: 1.3;
+  }
+  /* Each part comes out of a blur where it stands as it scrolls into view;
+     the reasons follow one another. */
+  .why.reveal .r { transition: opacity 700ms ease-out var(--d, 0ms), filter 700ms ease-out var(--d, 0ms); }
+  .why.reveal .r:not(.in) { opacity: 0; filter: blur(10px); }
+
   /* ── Footer ──────────────────────────────────────── */
   .foot {
     position: relative;
@@ -334,12 +397,22 @@
     .copy { width: 100%; }
     .copy h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 10px; }
     .copy p:last-child { font-size: 15px; line-height: 1.5; max-width: 26rem; }
+    .why { justify-content: flex-start; padding-top: calc(var(--nav-h) + 3svh); gap: 32px; }
+    .why h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); }
+    .why ol { grid-template-columns: 1fr; gap: 30px; }
+    .why .num { width: 40px; height: 40px; font-size: 19px; }
+    .why h3 { margin: 14px 0 6px; font-size: 1.45rem; }
+    .why li p { font-size: 15px; line-height: 1.5; max-width: 30rem; }
+    .why-close { font-size: 1.45rem; }
+    .why li { --d: 0ms !important; }
   }
 
   /* Nothing travels: no entrance, no glide; things fade where they are. */
   @media (prefers-reduced-motion: reduce) {
     .hero-line .line > span, .cta { animation: none; }
     .phone .shot { transform: none; transition: opacity 300ms ease-out; }
+    .why.reveal .r { transition: opacity 400ms ease-out; }
+    .why.reveal .r:not(.in) { filter: none; }
   }
   /* Lenis's own stylesheet (lenis@1.3.27/dist/lenis.css), inlined. */
   html.lenis, html.lenis body { height: auto; }
@@ -357,7 +430,8 @@
   </ul>
 </nav>
 
-<main class="story">
+<main>
+<div class="story">
   <span class="stop" style="top:0" aria-hidden="true"></span>
 
   <div class="stage">
@@ -431,6 +505,30 @@
       </div>
     </section>
   </div>
+</div>
+
+<!-- After the phone has gone: the case for Calore, in one screen. -->
+<section class="why" aria-labelledby="why-title">
+  <h2 class="display why-block r" id="why-title">Why <em>Calore?<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+  <ol>
+    <li class="why-block r" style="--d:0ms">
+      <span class="num" aria-hidden="true">1</span>
+      <h3 class="display">One photo is all it takes.</h3>
+      <p>There's no searching a database or typing in ingredients. Snap your plate, take a few photos of a shared table, or scan the nutrition label on a packaged snack. Calore works out the rest in seconds.</p>
+    </li>
+    <li class="why-block r" style="--d:120ms">
+      <span class="num" aria-hidden="true">2</span>
+      <h3 class="display">Star-E explains it in plain words.</h3>
+      <p>You don't need to be a nutrition expert. Star-E, Calore's mascot, tells you what your numbers mean, and every tip matches what's on your screen. Missed a day? That's fine. No guilt, no nagging, just a clear view of how you're doing.</p>
+    </li>
+    <li class="why-block r" style="--d:240ms">
+      <span class="num" aria-hidden="true">3</span>
+      <h3 class="display">Eat better together.</h3>
+      <p>Add your friends on Calore and see the meals they share, react, and cheer each other on. You choose which meals to share. Everything else stays private. It's easier to stay on track when your friends are on the same journey.</p>
+    </li>
+  </ol>
+  <p class="display why-close why-block r">Snap any meal. Understand it in plain words. Share the journey with friends.</p>
+</section>
 </main>
 
 <footer class="foot">
@@ -459,6 +557,7 @@
   const sections = [...story.querySelectorAll('.sections .section')];
   const copies = sections.map(s => s.querySelector('.copy'));
   const shots = [...phone.querySelectorAll('.shot')];
+  const why = document.querySelector('.why');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const touch = matchMedia('(hover: none) and (pointer: coarse)');
 
@@ -611,9 +710,20 @@
   const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
   const stops = () => {
     const top = story.offsetTop, max = maxScroll();
-    const list = [top, ...sections.map(s => s.getBoundingClientRect().top + scrollY), max];
+    const list = [top, ...sections.map(s => s.getBoundingClientRect().top + scrollY), ...whyStops(), max];
     return [...new Set(list.map(y => Math.round(clamp(y, 0, max))))].sort((a, b) => a - b);
   };
+  // Why Calore rests at its top; where it runs past one screen (a narrow
+  // window), it also rests with each later part just under the nav.
+  function whyStops() {
+    const list = [why.getBoundingClientRect().top + scrollY];
+    for (const b of why.querySelectorAll('.why-block')) {
+      const r = b.getBoundingClientRect(), last = list[list.length - 1];
+      const t = r.top + scrollY - navH - 24;
+      if (r.bottom + scrollY > last + vh - 24 && t > last + 40) list.push(t);
+    }
+    return list;
+  }
   const nearest = y => stops().reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a);
   const beyond = (y, dir) => {
     const list = stops();
@@ -710,6 +820,15 @@
       }
     }, 220);
   }, { passive: true });
+
+  // Why Calore's parts come out of a blur as they scroll into view.
+  if ('IntersectionObserver' in window) {
+    why.classList.add('reveal');
+    const seen = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+    }), { threshold: 0.2 });
+    why.querySelectorAll('.r').forEach(el => seen.observe(el));
+  }
 
   function relayout() { layout(); queue(); }
   new ResizeObserver(relayout).observe(stage);
