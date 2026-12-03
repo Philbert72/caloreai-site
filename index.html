@@ -127,10 +127,11 @@
     top: calc(50% + var(--nav-h) / 2);
     transform: translateY(-50%);
     width: var(--text-w, 40vw);
-    font-size: min(clamp(2.75rem, 6.4vw, 6.75rem), calc(var(--text-w, 40vw) / 4.4));
+    /* Two lines; the longer, "We count the rest.", is about 7.7em wide. */
+    font-size: min(clamp(2.5rem, 5vw, 5.5rem), calc(var(--text-w, 40vw) / 8));
   }
-  .hero-line .grp { display: block; }
-  .hero-line .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .hero-line .grp { display: block; white-space: nowrap; }
+  .hero-line .line { display: inline-block; vertical-align: top; overflow: hidden; padding-bottom: 0.06em; }
   .hero-line .line > span {
     display: block;
     animation: rise 1100ms var(--ease-out) both;
@@ -330,8 +331,7 @@
     .nav .wordmark img { height: 24px; }
     .nav ul a { padding: 7px 12px; font-size: 14px; }
     .hero-line { inset: calc(var(--nav-h) + 3svh) var(--gutter) auto; }
-    .hero-text { position: static; transform: none; width: auto; font-size: clamp(2.3rem, 10.4vw, 3.4rem); }
-    .hero-line .line { display: inline-block; vertical-align: top; }
+    .hero-text { position: static; transform: none; width: auto; font-size: clamp(2rem, 10vw, 3.4rem); }
     .cta { margin-top: 18px; padding: 13px 22px 13px 17px; font-size: 16px; }
     .section { align-items: flex-start; padding-top: calc(var(--nav-h) + 3svh); }
     .copy { width: 100%; }
