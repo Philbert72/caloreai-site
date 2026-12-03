@@ -449,6 +449,73 @@
     .faq details[open]::details-content { height: auto; opacity: 1; }
   }
 
+  /* ── Get Calore ──────────────────────────────────── */
+  /* A forest card that fills what the footer leaves of the last screen:
+     the line, the button, and Star-E cheering on a cream plate. */
+  .get {
+    position: relative;
+    z-index: 1;
+    min-height: calc(100svh - var(--foot-h, 160px));
+    padding: calc(var(--nav-h) + 3svh) var(--gutter) clamp(24px, 5svh, 56px);
+    display: flex;
+    align-items: center;
+    scroll-snap-align: start;
+  }
+  .get-card {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding: clamp(36px, 5vw, 80px);
+    border-radius: clamp(28px, 3.5vw, 48px);
+    background: var(--forest);
+    color: var(--cream);
+    overflow: hidden;
+  }
+  .get h2 {
+    margin: 0 0 30px;
+    font-size: clamp(2.6rem, 5.2vw, 5.4rem);
+    line-height: 0.98;
+  }
+  .get h2 em { font-style: normal; position: relative; white-space: nowrap; }
+  .get h2 em svg { position: absolute; left: -2%; bottom: -0.06em; width: 104%; height: 0.28em; z-index: -1; opacity: 0.9; }
+  .get h2 em { z-index: 0; }
+  .get p { margin: 0; max-width: 30rem; font-size: clamp(16px, 1.3vw, 19px); color: #d3e6bf; text-wrap: pretty; }
+  .cta.cta-sun {
+    background: var(--sun);
+    color: var(--forest);
+    box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.5);
+    animation: none;
+  }
+  .cta.cta-sun svg { color: var(--forest); }
+  .cta.cta-sun[href]:hover { background: #ffe24d; }
+  .get-note { display: block; margin-top: 14px; font-size: 14px; color: #b9cfae; }
+  .cta.cta-sun:focus-visible { outline-color: var(--sun); }
+  .get-star {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 420px, 46svh);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+  .get-star::before {
+    content: "";
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    background: var(--cream);
+    box-shadow: inset 0 0 0 14px rgb(12 60 38 / 0.06);
+  }
+  .get-star img {
+    position: relative;
+    width: 82%;
+    height: auto;
+    animation: bob 3.6s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: translate3d(0, -3%, 0) rotate(-2deg); } }
+
   /* ── Footer ──────────────────────────────────────── */
   .foot {
     position: relative;
@@ -502,6 +569,11 @@
     .why li p { font-size: 15px; line-height: 1.5; max-width: 30rem; }
     .why-close { font-size: 1.45rem; }
     .why li, .faq details { --d: 0ms !important; }
+    .get { align-items: flex-start; padding-top: calc(var(--nav-h) + 8px); padding-bottom: 20px; }
+    .get-card { grid-template-columns: 1fr; padding: 32px 24px 28px; gap: 8px; }
+    .get-star { grid-row: 1; width: min(52%, 190px); }
+    .get h2 { font-size: clamp(2.2rem, 10vw, 3.2rem); margin-bottom: 20px; }
+    .get p { font-size: 15px; line-height: 1.5; }
     .faq { grid-template-columns: 1fr; align-items: start; align-content: start; gap: 24px; padding-top: calc(var(--nav-h) + 3svh); }
     .faq h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 8px; }
     .faq-intro p { font-size: 15px; }
@@ -518,6 +590,7 @@
     .reveal .r:not(.in) { filter: none; }
     .faq details::details-content { transition: none; }
     .faq summary i { transition: none; }
+    .get-star img { animation: none; }
   }
   /* Lenis's own stylesheet (lenis@1.3.27/dist/lenis.css), inlined. */
   html.lenis, html.lenis body { height: auto; }
@@ -548,10 +621,10 @@
           <span class="grp"><span class="line"><span>Snap the</span></span> <span class="line"><span>plate.</span></span></span>
           <span class="grp"><span class="line"><span>We count</span></span> <span class="line"><span>the rest.</span></span></span>
         </h1>
-        <!-- Coming soon: add href="https://apps.apple.com/…" once Calore is live. -->
-        <a class="cta" aria-disabled="true">
+        <!-- The public TestFlight beta; swap in the App Store link once Calore is live. -->
+        <a class="cta" href="https://testflight.apple.com/join/UWBtjBtW">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>
-          Coming soon to the App Store
+          Join the beta on TestFlight
         </a>
       </div>
     </div>
@@ -622,7 +695,7 @@
       <p>No searching or typing in ingredients. Snap your plate, a shared table or a nutrition label, and Calore does the rest in seconds.</p>
     </li>
     <li class="part r" style="--d:120ms">
-      <img class="star" src="assets/star-wave.webp" width="321" height="400" alt="Star-E waving" loading="lazy" decoding="async">
+      <img class="star" src="assets/star-laptop.webp" width="353" height="400" alt="Star-E typing on a laptop" loading="lazy" decoding="async">
       <div class="head"><span class="num" aria-hidden="true">2</span><h3 class="display">Star-E explains it in plain words.</h3></div>
       <p>Star-E, Calore's mascot, tells you what your numbers mean, right next to them. Missed a day? No guilt, no nagging.</p>
     </li>
@@ -642,33 +715,56 @@
   </div>
   <div class="faq-list">
       <details class="part r" style="--d:60ms">
+        <summary><span>How do I get Calore?</span><i aria-hidden="true"></i></summary>
+        <p>Calore is in beta on iPhone. <a href="https://testflight.apple.com/join/UWBtjBtW">Join the beta on TestFlight</a> and it installs like any other app. The beta has room for 10,000 people.</p>
+      </details>
+      <details class="part r" style="--d:120ms">
         <summary><span>Is Calore free?</span><i aria-hidden="true"></i></summary>
         <p>Yes. Calore is free to use, with a few scans a day. Calore Pro is an optional subscription that gives you more scans a day and extras like several photos for one meal. You buy it through the App Store and can cancel any time.</p>
       </details>
-      <details class="part r" style="--d:120ms">
+      <details class="part r" style="--d:180ms">
         <summary><span>How accurate are the numbers?</span><i aria-hidden="true"></i></summary>
         <p>Every scan is an estimate. A photo can't show everything in a dish, like the oil it was cooked in, so when a portion looks off you can correct it.</p>
       </details>
-      <details class="part r" style="--d:180ms">
+      <details class="part r" style="--d:240ms">
         <summary><span>Can I scan packaged food?</span><i aria-hidden="true"></i></summary>
         <p>Yes. Scan the nutrition label on the pack and Calore reads the numbers from it.</p>
       </details>
-      <details class="part r" style="--d:240ms">
+      <details class="part r" style="--d:300ms">
         <summary><span>How does Calore set my targets?</span><i aria-hidden="true"></i></summary>
         <p>From your age, sex, height, weight, goal weight and how active you are. It works out a daily calorie target and how much protein, carbs and fat to aim for.</p>
       </details>
-      <details class="part r" style="--d:300ms">
+      <details class="part r" style="--d:360ms">
         <summary><span>Who can see my meals and photos?</span><i aria-hidden="true"></i></summary>
         <p>Only you, unless you share a meal with your friends. Photos are kept in private storage, and Calore has no ads or trackers. The AI that reads your photo gets the photo, not your name or email, and doesn't train on it.</p>
       </details>
-      <details class="part r" style="--d:360ms">
+      <details class="part r" style="--d:420ms">
         <summary><span>Is Calore medical advice?</span><i aria-hidden="true"></i></summary>
         <p>No. Calore helps you keep track of what you eat. If you're pregnant, have a health condition or have a history of disordered eating, talk to a doctor or dietitian before changing how you eat.</p>
       </details>
-      <details class="part r" style="--d:420ms">
+      <details class="part r" style="--d:480ms">
         <summary><span>How do I delete my account?</span><i aria-hidden="true"></i></summary>
         <p>In the app, go to Profile, then Account, then Delete account. Everything is removed straight away. No app? Email <a href="mailto:admin@caloreai.app">admin@caloreai.app</a> from your account's address. <a href="/delete-account/">More on deleting your account</a></p>
       </details>
+  </div>
+</section>
+
+<!-- The last word before the footer; the two share the final screen. -->
+<section class="get" aria-labelledby="get-title">
+  <div class="get-card part r">
+    <div class="get-text">
+      <h2 class="display" id="get-title">Snap your <em>next meal.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+      <p>Take a photo and Calore counts the calories, protein, carbs and fat for you. Free to use.</p>
+      <!-- The public TestFlight beta; swap in the App Store link once Calore is live. -->
+      <a class="cta cta-sun" href="https://testflight.apple.com/join/UWBtjBtW">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>
+        Join the beta on TestFlight
+      </a>
+      <small class="get-note">Free on iPhone, for the first 10,000 people.</small>
+    </div>
+    <div class="get-star" aria-hidden="true">
+      <img src="assets/star-bowl.webp" width="499" height="560" alt="" loading="lazy" decoding="async">
+    </div>
   </div>
 </section>
 </main>
@@ -701,6 +797,8 @@
   const shots = [...phone.querySelectorAll('.shot')];
   const why = document.querySelector('.why');
   const faq = document.querySelector('.faq');
+  const get = document.querySelector('.get');
+  const foot = document.querySelector('.foot');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const touch = matchMedia('(hover: none) and (pointer: coarse)');
 
@@ -758,6 +856,9 @@
       // Opening: the same phone sunk so only its top half shows.
       start = { s: centre.s * 1.1, x: centre.x, y: centre.y + PH * centre.s * 0.3 };
     }
+
+    // The last section and the footer share the final screen.
+    document.documentElement.style.setProperty('--foot-h', foot.offsetHeight + 'px');
 
     // The sun sits behind the top of the phone, a little wider than it.
     const d = PW * start.s * 1.3;
@@ -853,7 +954,7 @@
   const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
   const stops = () => {
     const top = story.offsetTop, max = maxScroll();
-    const list = [top, ...sections.map(s => s.getBoundingClientRect().top + scrollY), ...partStops(why), ...partStops(faq), max];
+    const list = [top, ...sections.map(s => s.getBoundingClientRect().top + scrollY), ...partStops(why), ...partStops(faq), ...partStops(get), max];
     return [...new Set(list.map(y => Math.round(clamp(y, 0, max))))].sort((a, b) => a - b);
   };
   // Why Calore and the FAQ rest at their tops; where one runs past a screen
@@ -971,7 +1072,7 @@
     const seen = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
     }), { threshold: 0.2 });
-    [why, faq].forEach(sec => {
+    [why, faq, get].forEach(sec => {
       sec.classList.add('reveal');
       sec.querySelectorAll('.r').forEach(el => seen.observe(el));
     });
