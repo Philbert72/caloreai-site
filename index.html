@@ -90,8 +90,12 @@
     top: 0;
     z-index: 2;
     height: 100svh;
+    /* Clip sideways only. The stage is the height of the screen with the
+       browser bars showing; when they tuck away the screen grows, and a
+       vertical clip would cut the phone's shadow off in a hard line. */
     overflow: hidden;
-    contain: layout paint;
+    overflow: clip visible;
+    contain: layout;
     pointer-events: none;
   }
 
@@ -307,6 +311,10 @@
     .hero-line .line > span { animation: none; }
     .phone .shot { transform: none; transition: opacity 300ms ease-out; }
   }
+  /* Lenis's own stylesheet (lenis@1.3.27/dist/lenis.css), inlined. */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+  .lenis.lenis-smooth iframe { pointer-events: none; }
 </style>
 </head>
 <body>
@@ -404,6 +412,7 @@
   </ul>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
 <script>
 (() => {
   const story = document.querySelector('.story');
@@ -576,8 +585,9 @@
   // ── Stops ──────────────────────────────────────────
   // The page only ever rests on a stop: the half phone, the whole phone,
   // Home, each section, and the footer. A wheel turn or a key glides to the
-  // next one; a scrollbar drag settles on the nearest. Touch uses CSS
-  // scroll snapping with the same stops.
+  // next one, through Lenis; a scrollbar drag settles on the nearest. Touch
+  // keeps the phone's own momentum and uses CSS scroll snapping with the
+  // same stops, so Lenis only runs where there is a wheel.
   const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
   const stops = () => {
     const top = story.offsetTop, max = maxScroll();
@@ -591,40 +601,49 @@
                    : ([...list].reverse().find(s => s < y - 2) ?? 0);
   };
 
-  let moving = 0, movedAt = 0;
-  function glideTo(to) {
-    cancelAnimationFrame(moving);
-    moving = 0;
-    const from = scrollY;
-    if (Math.abs(to - from) < 1) return;
-    if (reduce.matches) { scrollTo(0, to); return; }
-    const dur = 1000 + Math.min(400, Math.abs(to - from) / vh * 120);
-    let t0 = 0;
-    const tick = now => {
-      t0 = t0 || now;
-      const t = clamp((now - t0) / dur);
-      scrollTo(0, lerp(from, to, inOut(t)));
-      render();
-      if (t < 1) moving = requestAnimationFrame(tick);
-      else { moving = 0; movedAt = performance.now(); }
-    };
-    moving = requestAnimationFrame(tick);
-  }
-
   // One step per gesture: a trackpad keeps sending a fading tail of wheel
   // events after the fingers lift, and that tail must not count again.
-  let lastWheel = 0, lastMag = 0;
-  addEventListener('wheel', e => {
+  let moving = false, movedAt = 0, lastWheel = 0, lastMag = 0;
+  function onWheel(e) {
     if (e.ctrlKey) return;
-    e.preventDefault();
+    if (e.cancelable) e.preventDefault();
     const now = performance.now(), gap = now - lastWheel, mag = Math.abs(e.deltaY);
     lastWheel = now;
     if (moving || mag < 2) { lastMag = mag; return; }
     const tail = now - movedAt < 1200 && gap < 250 && mag <= lastMag * 1.2;
     lastMag = mag;
-    if (tail) return;
-    glideTo(step(Math.sign(e.deltaY)));
-  }, { passive: false });
+    if (!tail) glideTo(step(Math.sign(e.deltaY)));
+  }
+
+  // Lenis does the scrolling; the wheel only ever asks it for the next stop.
+  const lenis = window.Lenis && !touch.matches ? new Lenis({
+    autoRaf: true,
+    smoothWheel: true,
+    virtualScroll: ({ event }) => {
+      if (!event.type.includes('wheel')) return true;
+      onWheel(event);
+      return false;
+    },
+  }) : null;
+  if (lenis) lenis.on('scroll', render);
+  else if (!touch.matches) addEventListener('wheel', onWheel, { passive: false });
+
+  function glideTo(to) {
+    if (Math.abs(to - scrollY) < 1) return;
+    const done = () => { moving = false; movedAt = performance.now(); queue(); };
+    if (reduce.matches || !lenis) {
+      scrollTo({ top: to, behavior: reduce.matches ? 'instant' : 'smooth' });
+      return done();
+    }
+    moving = true;
+    lenis.scrollTo(to, {
+      duration: 1.05 + Math.min(0.4, Math.abs(to - scrollY) / vh * 0.12),
+      easing: inOut,
+      lock: true,
+      force: true,
+      onComplete: done,
+    });
+  }
 
   addEventListener('keydown', e => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
