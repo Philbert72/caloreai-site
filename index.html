@@ -39,7 +39,13 @@
   }
 
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; background: var(--cream); }
+  /* Safari on iPhone fills the strip behind its floating bottom bar with
+     the page background once the page runs out. While the footer is on
+     screen that strip is green, so the footer reaches the bottom edge;
+     the rest of the time it stays cream, so pulling past the top doesn't
+     flash green. */
+  html.foot-in { background: var(--forest); }
   body {
     margin: 0;
     background: var(--cream);
@@ -1159,6 +1165,11 @@
   const get = document.querySelector('.get');
   const foot = document.querySelector('.foot');
   foot.querySelector('.foot-year').textContent = new Date().getFullYear();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      document.documentElement.classList.toggle('foot-in', e.isIntersecting);
+    }).observe(foot);
+  }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const touch = matchMedia('(hover: none) and (pointer: coarse)');
 
