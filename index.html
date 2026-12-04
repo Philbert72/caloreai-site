@@ -40,12 +40,26 @@
 
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; background: var(--cream); }
-  /* Safari on iPhone fills the strip behind its floating bottom bar with
-     the page background once the page runs out. While the footer is on
-     screen that strip is green, so the footer reaches the bottom edge;
-     the rest of the time it stays cream, so pulling past the top doesn't
-     flash green. */
+  /* While the footer is on screen, pulling past the bottom shows green, not
+     cream. The rest of the time it stays cream, so pulling past the top
+     doesn't flash green. */
   html.foot-in { background: var(--forest); }
+  /* Safari on iPhone ignores the html background for the strip behind its
+     bottom bar. It uses a fixed element touching the bottom edge, or else
+     the body's cream. This thin green line sits on top of the footer
+     (same colour, so it can't be seen) while the footer is on screen,
+     which makes that strip green and lets the footer reach the edge. It
+     uses display, not opacity: an invisible fixed element still tints. */
+  .chin {
+    display: none;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    height: 2px;
+    background-color: var(--forest);
+    pointer-events: none;
+  }
+  html.foot-in .chin { display: block; }
   body {
     margin: 0;
     background: var(--cream);
@@ -65,7 +79,7 @@
      against cream and forest. */
   .nav {
     --nav-ink: var(--forest);
-    --nav-tint: rgb(247 244 236 / 0.92);
+    --nav-tint: var(--cream);
     position: fixed;
     inset: 0 0 auto 0;
     z-index: 20;
@@ -81,13 +95,14 @@
   }
   .nav.on-dark {
     --nav-ink: var(--cream);
-    --nav-tint: rgb(12 60 38 / 0.92);
+    --nav-tint: var(--forest);
   }
-  /* While words or pictures pass underneath, a frosted band in the same
-     state's tint keeps them from running into the header. It is nearly
-     solid, so on iPhone it reads as one surface with the strip Safari paints
-     behind the clock, and it fades out underneath instead of ending in a
-     hard edge. */
+  /* While words or pictures pass underneath, a band in the same state's
+     tint keeps them from running into the header, and fades out underneath
+     instead of ending in a hard edge. It is fully solid: Safari on iPhone
+     paints the strip behind the clock in the colour of a fixed header, and
+     only a solid band reads as one surface with that strip. A see-through
+     one showed blurred words below a plain strip. */
   .nav.header-frosted {
     background-color: var(--nav-tint);
     -webkit-backdrop-filter: blur(18px);
@@ -322,12 +337,6 @@
     z-index: 1;
     width: min(32rem, 40vw);
     will-change: filter, opacity;
-    /* Title and Star-E share the first row; everything else spans below. */
-    display: grid;
-    grid-template-columns: minmax(0, max-content) auto;
-    justify-content: start;
-    column-gap: clamp(14px, 2vw, 28px);
-    align-items: center;
   }
   .copy h2 {
     margin: 0 0 18px;
@@ -351,31 +360,6 @@
     color: var(--text-secondary);
     text-wrap: pretty;
   }
-
-  /* Star-E beside each section's title, reacting to it: tucking into a
-     meal, sipping while looking back, curling for the targets, dancing
-     with friends. It sits in the words, so it fades with them. */
-  .copy > * { grid-column: 1 / -1; }
-  .copy > h2 { grid-column: 1; }
-  .react {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-    display: block;
-    height: clamp(96px, 13svh, 150px);
-    width: auto;
-    margin: 0 0 18px;
-    transform-origin: 50% 100%;
-    pointer-events: none;
-  }
-  .react-ramen { animation: nibble 2.8s ease-in-out infinite; }
-  .react-tea { animation: sway 4.2s ease-in-out infinite; }
-  .react-curl { animation: lift 1.8s ease-in-out infinite; }
-  .react-dance { animation: groove 1.4s ease-in-out infinite; }
-  @keyframes nibble { 50% { transform: translateY(-3%) rotate(-2deg); } }
-  @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
-  @keyframes lift { 50% { transform: translateY(-4%) scale(1.02, 0.98); } }
-  @keyframes groove { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-3%); } }
 
   /* ── A real scan ─────────────────────────────────── */
   /* The warteg lunch: a scan line passes over the photo, the parts of the
@@ -781,7 +765,6 @@
     .copy { width: 100%; }
     .copy h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 10px; }
     .copy > p { font-size: 15px; line-height: 1.5; max-width: 26rem; }
-    .react { height: 76px; margin-bottom: 10px; }
     .scan {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "text" "photo" "card";
@@ -849,7 +832,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     .nav, .nav *, .nav::after { transition: none !important; }
-    .react { animation: none; }
     .scan-line { display: none; }
     .scan-tags li, .scan-macros i { transition: none; }
     .hero-line .line > span, .cta { animation: none; }
@@ -929,7 +911,6 @@
     <section class="section">
       <div class="copy">
         <h2 class="display">Every meal, counted from <em>one photo.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
-        <img class="react react-ramen" src="assets/star-ramen.webp" width="366" height="400" alt="" loading="lazy" decoding="async">
         <p>Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day against goals made for your body.</p>
       </div>
     </section>
@@ -937,7 +918,6 @@
     <section class="section">
       <div class="copy">
         <h2 class="display">Look back at any day.</h2>
-        <img class="react react-tea" src="assets/star-tea.webp" width="289" height="400" alt="" loading="lazy" decoding="async">
         <p>Meals keeps every day you've logged. Pick a day in the week to see each meal with its calories and macros, how the day added up, and your daily average for the week.</p>
       </div>
     </section>
@@ -945,7 +925,6 @@
     <section class="section">
       <div class="copy">
         <h2 class="display">Targets made for your body.</h2>
-        <img class="react react-curl" src="assets/star-curl.webp" width="324" height="400" alt="" loading="lazy" decoding="async">
         <p>Calore works out your calorie, protein, carb and fat targets from your body and your pace, then shows today against each one. Log your weight to see how far you are from your goal, and about how long it'll take.</p>
       </div>
     </section>
@@ -953,7 +932,6 @@
     <section class="section">
       <div class="copy">
         <h2 class="display">Eat with friends.</h2>
-        <img class="react react-dance" src="assets/star-dance.webp" width="363" height="400" alt="" loading="lazy" decoding="async">
         <p>Add friends and see what they're eating. Cheer a meal on, leave a comment, or log the same dish for yourself.</p>
       </div>
     </section>
@@ -1090,6 +1068,7 @@
     </ul>
   </div>
 </footer>
+<div class="chin" aria-hidden="true"></div>
 
 <script>
 // The header has no background of its own, so it reads the surface behind
