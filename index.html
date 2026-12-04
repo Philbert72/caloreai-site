@@ -317,7 +317,18 @@
   @media (hover: none) and (pointer: coarse) {
     html { scroll-snap-type: y mandatory; }
   }
-  .copy { position: relative; z-index: 1; width: min(32rem, 40vw); will-change: filter, opacity; }
+  .copy {
+    position: relative;
+    z-index: 1;
+    width: min(32rem, 40vw);
+    will-change: filter, opacity;
+    /* Title and Star-E share the first row; everything else spans below. */
+    display: grid;
+    grid-template-columns: minmax(0, max-content) auto;
+    justify-content: start;
+    column-gap: clamp(14px, 2vw, 28px);
+    align-items: center;
+  }
   .copy h2 {
     margin: 0 0 18px;
     font-size: clamp(2.3rem, 4vw, 4.4rem);
@@ -341,20 +352,19 @@
     text-wrap: pretty;
   }
 
-  /* Star-E leaning on the phone's bottom-left corner, reacting to the
-     screen: tucking into a meal, sipping while looking back, curling for
-     the targets, dancing with friends. It sits in the stage just in front
-     of the phone; layout() places it and render() fades it with its
-     section's words. */
+  /* Star-E beside each section's title, reacting to it: tucking into a
+     meal, sipping while looking back, curling for the targets, dancing
+     with friends. It sits in the words, so it fades with them. */
+  .copy > * { grid-column: 1 / -1; }
+  .copy > h2 { grid-column: 1; }
   .react {
-    position: absolute;
-    left: 0;
-    top: 0;
-    opacity: 0;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
     display: block;
-    height: clamp(120px, 17svh, 180px);
+    height: clamp(96px, 13svh, 150px);
     width: auto;
-    margin: 0;
+    margin: 0 0 18px;
     transform-origin: 50% 100%;
     pointer-events: none;
   }
@@ -771,7 +781,7 @@
     .copy { width: 100%; }
     .copy h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 10px; }
     .copy > p { font-size: 15px; line-height: 1.5; max-width: 26rem; }
-    .react { height: min(100px, 12svh); }
+    .react { height: 76px; margin-bottom: 10px; }
     .scan {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "text" "photo" "card";
@@ -910,14 +920,6 @@
         </div>
       </div>
     </div>
-    <!-- Star-E leans on the phone's corner, one pose per section, and fades
-         with that section's words. -->
-    <div class="reacts" aria-hidden="true">
-      <img class="react react-ramen" src="assets/star-ramen.webp" width="366" height="400" alt="" loading="lazy" decoding="async">
-      <img class="react react-tea" src="assets/star-tea.webp" width="289" height="400" alt="" loading="lazy" decoding="async">
-      <img class="react react-curl" src="assets/star-curl.webp" width="324" height="400" alt="" loading="lazy" decoding="async">
-      <img class="react react-dance" src="assets/star-dance.webp" width="363" height="400" alt="" loading="lazy" decoding="async">
-    </div>
   </div>
   <!-- The sections scroll past the pinned phone; each switches its screen
        to the tab it talks about. -->
@@ -927,6 +929,7 @@
     <section class="section">
       <div class="copy">
         <h2 class="display">Every meal, counted from <em>one photo.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+        <img class="react react-ramen" src="assets/star-ramen.webp" width="366" height="400" alt="" loading="lazy" decoding="async">
         <p>Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day against goals made for your body.</p>
       </div>
     </section>
@@ -934,6 +937,7 @@
     <section class="section">
       <div class="copy">
         <h2 class="display">Look back at any day.</h2>
+        <img class="react react-tea" src="assets/star-tea.webp" width="289" height="400" alt="" loading="lazy" decoding="async">
         <p>Meals keeps every day you've logged. Pick a day in the week to see each meal with its calories and macros, how the day added up, and your daily average for the week.</p>
       </div>
     </section>
@@ -941,6 +945,7 @@
     <section class="section">
       <div class="copy">
         <h2 class="display">Targets made for your body.</h2>
+        <img class="react react-curl" src="assets/star-curl.webp" width="324" height="400" alt="" loading="lazy" decoding="async">
         <p>Calore works out your calorie, protein, carb and fat targets from your body and your pace, then shows today against each one. Log your weight to see how far you are from your goal, and about how long it'll take.</p>
       </div>
     </section>
@@ -948,6 +953,7 @@
     <section class="section">
       <div class="copy">
         <h2 class="display">Eat with friends.</h2>
+        <img class="react react-dance" src="assets/star-dance.webp" width="363" height="400" alt="" loading="lazy" decoding="async">
         <p>Add friends and see what they're eating. Cheer a meal on, leave a comment, or log the same dish for yourself.</p>
       </div>
     </section>
@@ -1176,7 +1182,6 @@
   const phone = story.querySelector('.phone');
   const sections = [...story.querySelectorAll('.sections .section')];
   const copies = sections.map(s => s.querySelector('.copy'));
-  const stars = [...stage.querySelectorAll('.react')];
   const shots = [...phone.querySelectorAll('.shot')];
   const scan = document.querySelector('.scan');
   const why = document.querySelector('.why');
@@ -1247,15 +1252,6 @@
       start = { s: centre.s * 1.1, x: centre.x, y: centre.y + PH * centre.s * 0.3 };
     }
 
-    // Star-E leans on the resting phone's bottom-left corner: about a
-    // third of it in front of the phone, its feet just below the phone's.
-    const floor = rest.y + PH * rest.s / 2, edge = rest.x - PW * rest.s / 2;
-    stars.forEach(star => {
-      const w = star.offsetWidth, h = star.offsetHeight;
-      star.style.left = Math.round(Math.max(4, edge - w * 0.66)) + 'px';
-      star.style.top = Math.round(Math.min(vh - h - 4, floor - h * 0.9)) + 'px';
-    });
-
     // The last section and the footer share the final screen.
     document.documentElement.style.setProperty('--foot-h', foot.offsetHeight + 'px');
 
@@ -1323,11 +1319,7 @@
     sun.style.transform = `translate3d(${sx - d / 2}px, ${sy - d / 2}px, 0) scale(${(0.6 + 0.4 * b) * (p.s / start.s) * (1 + (rm ? 0 : sq * 0.25))})`;
 
 
-    sections.forEach((s, i) => {
-      const o = near(s.getBoundingClientRect().top);
-      show(copies[i], o, !rm);
-      if (stars[i]) show(stars[i], o, !rm);
-    });
+    sections.forEach((s, i) => show(copies[i], near(s.getBoundingClientRect().top), !rm));
 
     // The phone's screen follows the section closest to its place.
     const next = Math.round(clamp(u - FIRST, 0, shots.length - 1));
