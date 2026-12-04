@@ -312,13 +312,172 @@
     height: 0.28em;
     z-index: -1;
   }
-  .copy p:last-child {
+  .copy > p {
     margin: 0;
     max-width: 30rem;
     font-size: clamp(17px, 1.35vw, 20px);
     color: var(--text-secondary);
     text-wrap: pretty;
   }
+
+  /* Star-E under each section's words, reacting to it: tucking into a
+     meal, sipping while looking back, curling for the targets, dancing
+     with friends. Fades in and out with the words. */
+  .react {
+    display: block;
+    height: clamp(110px, 16svh, 170px);
+    width: auto;
+    margin-top: clamp(20px, 4svh, 40px);
+    transform-origin: 50% 100%;
+    pointer-events: none;
+  }
+  .react-ramen { animation: nibble 2.8s ease-in-out infinite; }
+  .react-tea { animation: sway 4.2s ease-in-out infinite; }
+  .react-curl { animation: lift 1.8s ease-in-out infinite; }
+  .react-dance { animation: groove 1.4s ease-in-out infinite; }
+  @keyframes nibble { 50% { transform: translateY(-3%) rotate(-2deg); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  @keyframes lift { 50% { transform: translateY(-4%) scale(1.02, 0.98); } }
+  @keyframes groove { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-3%); } }
+
+  /* ── A real scan ─────────────────────────────────── */
+  /* The warteg lunch: a scan line passes over the photo, the parts of the
+     plate are named one by one, then the totals count up beside it. */
+  .scan {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    padding: calc(var(--nav-h) + 5svh) var(--gutter) 7svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(560px, 64svh, 46vw);
+    grid-template-areas: "text photo" "card photo";
+    align-content: center;
+    align-items: end;
+    column-gap: clamp(32px, 6vw, 96px);
+    row-gap: clamp(20px, 3.5svh, 36px);
+    scroll-snap-align: start;
+  }
+  .scan-text { grid-area: text; }
+  .scan h2 { margin: 0 0 16px; font-size: clamp(2.3rem, 4vw, 4.4rem); line-height: 1; }
+  .scan h2 em { font-style: normal; position: relative; white-space: nowrap; }
+  .scan h2 em svg { position: absolute; left: -2%; bottom: -0.06em; width: 104%; height: 0.28em; z-index: -1; }
+  .scan-text p { margin: 0; max-width: 30rem; font-size: clamp(17px, 1.35vw, 20px); color: var(--text-secondary); text-wrap: pretty; }
+
+  .scan-photo {
+    grid-area: photo;
+    align-self: center;
+    position: relative;
+    margin: 0;
+    aspect-ratio: 1;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -28px rgb(12 60 38 / 0.45);
+  }
+  .scan-photo { container-type: inline-size; }
+  .scan-photo img { width: 100%; height: 100%; object-fit: cover; }
+  /* Viewfinder corners. */
+  .scan-frame {
+    position: absolute;
+    inset: 16px;
+    --c: rgb(255 255 255 / 0.9);
+    background:
+      linear-gradient(var(--c), var(--c)) 0 0 / 30px 4px, linear-gradient(var(--c), var(--c)) 0 0 / 4px 30px,
+      linear-gradient(var(--c), var(--c)) 100% 0 / 30px 4px, linear-gradient(var(--c), var(--c)) 100% 0 / 4px 30px,
+      linear-gradient(var(--c), var(--c)) 0 100% / 30px 4px, linear-gradient(var(--c), var(--c)) 0 100% / 4px 30px,
+      linear-gradient(var(--c), var(--c)) 100% 100% / 30px 4px, linear-gradient(var(--c), var(--c)) 100% 100% / 4px 30px;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+  }
+  /* A sun-yellow line with a soft wash behind it, top to bottom once. */
+  .scan-line {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(255 218 31 / 0), rgb(255 218 31 / 0.28) 92%, rgb(255 236 140 / 0.95) 99%, #fff);
+    box-shadow: 0 6px 22px 2px rgb(255 218 31 / 0.55);
+    transform: translateY(-101%);
+    opacity: 0;
+  }
+  .scan.run .scan-line { animation: scanline 1.5s cubic-bezier(0.45, 0, 0.3, 1) 350ms both; }
+  @keyframes scanline {
+    0% { transform: translateY(-101%); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(0); opacity: 0; }
+  }
+  .scan-tags { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+  .scan-tags li {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    translate: -8px -50%;
+    padding: 6px 12px 6px 6px;
+    border-radius: 999px;
+    background: rgb(247 244 236 / 0.94);
+    color: var(--forest);
+    font-weight: 700;
+    font-size: clamp(10px, 2.6cqw, 14px);
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px -6px rgb(12 60 38 / 0.45);
+    transition: opacity 400ms ease-out, filter 400ms ease-out, scale 500ms var(--ease-out);
+    transition-delay: calc(1050ms + var(--i) * 170ms);
+  }
+  .scan-tags li::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 3px var(--forest);
+  }
+  .scan-tags li.to-left { flex-direction: row-reverse; translate: calc(-100% + 8px) -50%; padding: 6px 6px 6px 12px; }
+  .scan.armed:not(.run) .scan-tags li { opacity: 0; filter: blur(6px); scale: 0.85; transition: none; }
+
+  .scan-card {
+    grid-area: card;
+    max-width: 30rem;
+    padding: 24px 26px 26px;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid #e3ded2;
+    box-shadow: 0 24px 48px -32px rgb(12 60 38 / 0.35);
+  }
+  .scan-card p { margin: 0; }
+  .scan-dish { font-weight: 700; font-size: 17px; line-height: 1.35; }
+  .scan-card .scan-local { margin-top: 4px; font-size: 14px; color: var(--text-secondary); font-style: italic; }
+  .scan-card .scan-kcal {
+    margin: 14px 0 16px;
+    font-family: "Baloo 2", Nunito, sans-serif;
+    font-weight: 800;
+    font-size: clamp(44px, 4.4vw, 60px);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .scan-kcal small { font-family: Nunito, sans-serif; font-size: 18px; font-weight: 700; color: var(--text-secondary); }
+  .scan-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .scan-macros li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 6px;
+    padding: 10px 12px 12px;
+    border-radius: 14px;
+    background: #f7f4ec;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  .scan-macros b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .scan-macros i {
+    grid-column: 1 / -1;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(var(--fill), var(--fill)) 0 0 / var(--share) 100% no-repeat, #e3e0d6;
+    transition: background-size 900ms var(--ease-out) 1850ms;
+  }
+  .scan.armed:not(.run) .scan-macros i { background-size: 0 100%, auto; transition: none; }
 
   /* ── Why Calore ──────────────────────────────────── */
   /* One screen after the phone has gone: the heading, three reasons side by
@@ -584,7 +743,33 @@
     .section { align-items: flex-start; padding-top: calc(var(--nav-h) + 3svh); }
     .copy { width: 100%; }
     .copy h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 10px; }
-    .copy p:last-child { font-size: 15px; line-height: 1.5; max-width: 26rem; }
+    .copy > p { font-size: 15px; line-height: 1.5; max-width: 26rem; }
+    /* Out of the words' flow, so the phone keeps its size: Star-E stands
+       in the gutter beside the foot of the phone. */
+    .react {
+      position: absolute;
+      left: calc(var(--phone-left, 70px) / 2 - var(--gutter));
+      translate: -50% 0;
+      top: calc(var(--phone-foot, 100svh) - var(--nav-h) - 3svh - var(--react-h) - 14px);
+      --react-h: min(76px, 10svh);
+      height: var(--react-h);
+      margin: 0;
+    }
+    .scan {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "text" "photo" "card";
+      align-content: start;
+      padding-top: calc(var(--nav-h) + 3svh);
+    }
+    .scan h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 10px; }
+    .scan-text p { font-size: 15px; line-height: 1.5; }
+    .scan { row-gap: 18px; }
+    .scan-photo { width: min(100%, 460px, 38svh); justify-self: center; border-radius: 22px; }
+    .scan-card { max-width: none; padding: 18px 20px 20px; }
+    .scan-dish { font-size: 16px; }
+    .scan-card .scan-kcal { margin: 10px 0 12px; font-size: 40px; }
+    .scan-macros { gap: 8px; }
+    .scan-macros li { padding: 9px 10px 11px; font-size: 13px; }
     .why { justify-content: flex-start; padding-top: calc(var(--nav-h) + 3svh); gap: 32px; }
     .why h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); }
     .why ol { grid-template-columns: 1fr; gap: 28px; }
@@ -620,6 +805,12 @@
     .foot li:first-child { padding-left: 0; border-left: 0; }
   }
 
+  /* The narrowest phones: each macro's grams go under its name. */
+  @media (max-width: 379px) {
+    .scan-macros li { grid-template-columns: 1fr; gap: 2px; }
+    .scan-macros i { margin-top: 6px; }
+  }
+
   @media (max-width: 639px) {
     .foot { padding: 32px var(--gutter) 28px; }
     .foot-logo { height: 24px; }
@@ -631,6 +822,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .nav, .nav * { transition: none !important; }
+    .react { animation: none; }
+    .scan-line { display: none; }
+    .scan-tags li, .scan-macros i { transition: none; }
     .hero-line .line > span, .cta { animation: none; }
     .phone .shot { transform: none; transition: opacity 300ms ease-out; }
     .reveal .r { transition: opacity 400ms ease-out; }
@@ -709,6 +903,7 @@
       <div class="copy">
         <h2 class="display">Every meal, counted from <em>one photo.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
         <p>Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day against goals made for your body.</p>
+        <img class="react react-ramen" src="assets/star-ramen.webp" width="366" height="400" alt="" loading="lazy" decoding="async">
       </div>
     </section>
 
@@ -716,6 +911,7 @@
       <div class="copy">
         <h2 class="display">Look back at any day.</h2>
         <p>Meals keeps every day you've logged. Pick a day in the week to see each meal with its calories and macros, how the day added up, and your daily average for the week.</p>
+        <img class="react react-tea" src="assets/star-tea.webp" width="289" height="400" alt="" loading="lazy" decoding="async">
       </div>
     </section>
 
@@ -723,6 +919,7 @@
       <div class="copy">
         <h2 class="display">Targets made for your body.</h2>
         <p>Calore works out your calorie, protein, carb and fat targets from your body and your pace, then shows today against each one. Log your weight to see how far you are from your goal, and about how long it'll take.</p>
+        <img class="react react-curl" src="assets/star-curl.webp" width="324" height="400" alt="" loading="lazy" decoding="async">
       </div>
     </section>
 
@@ -730,10 +927,45 @@
       <div class="copy">
         <h2 class="display">Eat with friends.</h2>
         <p>Add friends and see what they're eating. Cheer a meal on, leave a comment, or log the same dish for yourself.</p>
+        <img class="react react-dance" src="assets/star-dance.webp" width="363" height="400" alt="" loading="lazy" decoding="async">
       </div>
     </section>
   </div>
 </div>
+
+<!-- A real scan: the warteg lunch from the Social tab, with the totals
+     Calore gave it. The app only gives totals, so the parts it found are
+     named without numbers of their own. -->
+<section class="scan" aria-labelledby="scan-title">
+  <div class="scan-text part r">
+    <h2 class="display" id="scan-title">One photo. <em>Every number.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+    <p>A real warteg lunch, scanned in Calore. It picked out each part of the plate and added up the calories, protein, carbs and fat.</p>
+  </div>
+  <figure class="scan-photo part r" style="--d:120ms">
+    <img src="assets/warteg-plate.webp" width="800" height="800" loading="lazy" decoding="async"
+         alt="A warteg lunch on a flowered plate: rice, a thick fried omelette, tempeh, tofu and stir-fried greens.">
+    <span class="scan-frame" aria-hidden="true"></span>
+    <span class="scan-line" aria-hidden="true"></span>
+    <ul class="scan-tags" aria-label="What Calore found on the plate">
+      <li style="--x:28%;--y:74%;--i:0">Rice</li>
+      <li class="to-left" style="--x:62%;--y:38%;--i:1">Fried omelette</li>
+      <li class="to-left" style="--x:93%;--y:21%;--i:2">Tempeh</li>
+      <li class="to-left" style="--x:90%;--y:60%;--i:3">Stir-fried greens</li>
+      <li class="to-left" style="--x:84%;--y:88%;--i:4">Tofu</li>
+    </ul>
+  </figure>
+  <div class="scan-card part r" style="--d:240ms">
+    <p class="scan-dish">Rice with thick fried omelette, tempeh, tofu and stir-fried greens</p>
+    <p class="scan-local" lang="id">Nasi dengan telur dadar, tempe orek, tahu, dan sayur tumis</p>
+    <p class="scan-kcal"><span data-count="810">810</span> <small>kcal</small></p>
+    <!-- Each bar is that macro's share of the meal's calories, as in the app. -->
+    <ul class="scan-macros">
+      <li style="--share:17%;--fill:#7dbb2e;--ink:#3e7b1e"><span>Protein</span><b><span data-count="35">35</span>g</b><i></i></li>
+      <li style="--share:39%;--fill:#f2c200;--ink:#866700"><span>Carbs</span><b><span data-count="78">78</span>g</b><i></i></li>
+      <li style="--share:43%;--fill:#e8794a;--ink:#b04e18"><span>Fat</span><b><span data-count="39">39</span>g</b><i></i></li>
+    </ul>
+  </div>
+</section>
 
 <!-- After the phone has gone: the case for Calore, in one screen. -->
 <section class="why" aria-labelledby="why-title">
@@ -921,6 +1153,7 @@
   const sections = [...story.querySelectorAll('.sections .section')];
   const copies = sections.map(s => s.querySelector('.copy'));
   const shots = [...phone.querySelectorAll('.shot')];
+  const scan = document.querySelector('.scan');
   const why = document.querySelector('.why');
   const faq = document.querySelector('.faq');
   const get = document.querySelector('.get');
@@ -980,6 +1213,9 @@
       centre = fit(line.offsetTop + line.offsetHeight + 22);
       // Under the tallest section's copy, so no line is ever covered.
       rest = fit(navH + vh * 0.03 + Math.max(...copies.map(c => c.offsetHeight)) + 22);
+      // Star-E stands beside the foot of the resting phone, in the gutter.
+      story.style.setProperty('--phone-foot', Math.round(rest.y + PH * rest.s / 2) + 'px');
+      story.style.setProperty('--phone-left', Math.round(rest.x - PW * rest.s / 2) + 'px');
       // Opening: the same phone sunk so only its top half shows.
       start = { s: centre.s * 1.1, x: centre.x, y: centre.y + PH * centre.s * 0.3 };
     }
@@ -1084,7 +1320,7 @@
   const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
   const stops = () => {
     const top = story.offsetTop, max = maxScroll();
-    const list = [top, ...sections.map(s => s.getBoundingClientRect().top + scrollY), ...partStops(why), ...partStops(faq), ...partStops(get), max];
+    const list = [top, ...sections.map(s => s.getBoundingClientRect().top + scrollY), ...partStops(scan), ...partStops(why), ...partStops(faq), ...partStops(get), max];
     return [...new Set(list.map(y => Math.round(clamp(y, 0, max))))].sort((a, b) => a - b);
   };
   // Why Calore and the FAQ rest at their tops; where one runs past a screen
@@ -1205,10 +1441,51 @@
     const seen = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
     }), { threshold: 0.2 });
-    [why, faq, get].forEach(sec => {
+    [scan, why, faq, get].forEach(sec => {
       sec.classList.add('reveal');
       sec.querySelectorAll('.r').forEach(el => seen.observe(el));
     });
+  }
+
+  // The scan plays each time the section comes into view: the line passes,
+  // the parts are named, then the totals count up from zero.
+  if ('IntersectionObserver' in window) {
+    const counts = [...scan.querySelectorAll('[data-count]')];
+    const reset = () => {
+      scan.classList.remove('run');
+      if (!reduce.matches) counts.forEach(el => { el.textContent = '0'; });
+    };
+    let timer = 0, raf = 0;
+    const play = () => {
+      scan.classList.add('run');
+      if (reduce.matches) { counts.forEach(el => { el.textContent = el.dataset.count; }); return; }
+      timer = setTimeout(() => {
+        let t0 = 0;
+        const tick = now => {
+          t0 = t0 || now;
+          const t = out(clamp((now - t0) / 1100));
+          counts.forEach(el => { el.textContent = Math.round(+el.dataset.count * t); });
+          if (t < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      }, 1850);
+    };
+    scan.classList.add('armed');
+    reset();
+    // Never scan an empty frame: wait for the photo, which starts loading
+    // once the rest of the page has.
+    const photo = scan.querySelector('.scan-photo img');
+    const ready = () => photo.decode ? photo.decode().catch(() => {}) : Promise.resolve();
+    addEventListener('load', () => { photo.loading = 'eager'; });
+    let waiting = false, inView = false;
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (e.intersectionRatio >= 0.45 && !scan.classList.contains('run') && !waiting) {
+        waiting = true;
+        ready().then(() => { waiting = false; if (inView) play(); });
+      }
+      else if (!inView) { clearTimeout(timer); cancelAnimationFrame(raf); reset(); }
+    }, { threshold: [0, 0.45] }).observe(scan);
   }
 
   function relayout() { layout(); queue(); }
