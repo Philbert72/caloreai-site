@@ -341,14 +341,18 @@
     text-wrap: pretty;
   }
 
-  /* Star-E under each section's words, reacting to it: tucking into a
-     meal, sipping while looking back, curling for the targets, dancing
-     with friends. Fades in and out with the words. */
+  /* Star-E beside the foot of the phone, reacting to the screen: tucking
+     into a meal, sipping while looking back, curling for the targets,
+     dancing with friends. It lives in the words so it fades with them;
+     layout() stands it next to the resting phone. */
   .react {
+    position: absolute;
+    left: 0;
+    top: 100%;
     display: block;
-    height: clamp(110px, 16svh, 170px);
+    height: clamp(120px, 17svh, 180px);
     width: auto;
-    margin-top: clamp(20px, 4svh, 40px);
+    margin: 0;
     transform-origin: 50% 100%;
     pointer-events: none;
   }
@@ -765,17 +769,8 @@
     .copy { width: 100%; }
     .copy h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 10px; }
     .copy > p { font-size: 15px; line-height: 1.5; max-width: 26rem; }
-    /* Out of the words' flow, so the phone keeps its size: Star-E stands
-       in the gutter beside the foot of the phone. */
-    .react {
-      position: absolute;
-      left: calc(var(--phone-left, 70px) / 2 - var(--gutter));
-      translate: -50% 0;
-      top: calc(var(--phone-foot, 100svh) - var(--nav-h) - 3svh - var(--react-h) - 14px);
-      --react-h: min(76px, 10svh);
-      height: var(--react-h);
-      margin: 0;
-    }
+    /* Smaller, to fit the gutter beside the phone. */
+    .react { height: min(76px, 10svh); }
     .scan {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "text" "photo" "card";
@@ -1242,12 +1237,24 @@
       centre = fit(line.offsetTop + line.offsetHeight + 22);
       // Under the tallest section's copy, so no line is ever covered.
       rest = fit(navH + vh * 0.03 + Math.max(...copies.map(c => c.offsetHeight)) + 22);
-      // Star-E stands beside the foot of the resting phone, in the gutter.
-      story.style.setProperty('--phone-foot', Math.round(rest.y + PH * rest.s / 2) + 'px');
-      story.style.setProperty('--phone-left', Math.round(rest.x - PW * rest.s / 2) + 'px');
       // Opening: the same phone sunk so only its top half shows.
       start = { s: centre.s * 1.1, x: centre.x, y: centre.y + PH * centre.s * 0.3 };
     }
+
+    // Star-E stands on the same floor as the resting phone: just left of
+    // it on wide screens, centred in the gutter beside it on small ones.
+    // A section at rest starts at the top of the screen, so its words'
+    // offsets are screen positions.
+    const floor = rest.y + PH * rest.s / 2, edge = rest.x - PW * rest.s / 2;
+    sections.forEach((s, i) => {
+      const star = s.querySelector('.react'), c = copies[i];
+      if (!star) return;
+      const w = star.offsetWidth, h = star.offsetHeight;
+      const x = wide ? edge - w - Math.max(16, PW * rest.s * 0.06) : edge / 2 - w / 2;
+      const y = floor - h - (wide ? PH * rest.s * 0.02 : 14);
+      star.style.left = Math.round(x - c.offsetLeft) + 'px';
+      star.style.top = Math.round(y - c.offsetTop) + 'px';
+    });
 
     // The last section and the footer share the final screen.
     document.documentElement.style.setProperty('--foot-h', foot.offsetHeight + 'px');
