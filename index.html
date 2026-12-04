@@ -65,7 +65,7 @@
      against cream and forest. */
   .nav {
     --nav-ink: var(--forest);
-    --nav-tint: rgb(247 244 236 / 0.74);
+    --nav-tint: rgb(247 244 236 / 0.92);
     position: fixed;
     inset: 0 0 auto 0;
     z-index: 20;
@@ -81,15 +81,30 @@
   }
   .nav.on-dark {
     --nav-ink: var(--cream);
-    --nav-tint: rgb(12 60 38 / 0.74);
+    --nav-tint: rgb(12 60 38 / 0.92);
   }
   /* While words or pictures pass underneath, a frosted band in the same
-     state's tint keeps them from running into the header. */
+     state's tint keeps them from running into the header. It is nearly
+     solid, so on iPhone it reads as one surface with the strip Safari paints
+     behind the clock, and it fades out underneath instead of ending in a
+     hard edge. */
   .nav.header-frosted {
     background-color: var(--nav-tint);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
   }
+  .nav::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 22px;
+    background: linear-gradient(var(--nav-tint), rgb(247 244 236 / 0));
+    opacity: 0;
+    transition: opacity .25s ease;
+    pointer-events: none;
+  }
+  .nav.on-dark::after { background: linear-gradient(var(--nav-tint), rgb(12 60 38 / 0)); }
+  .nav.header-frosted::after { opacity: 1; }
   .nav > * { pointer-events: auto; }
   .nav :focus-visible { outline-color: currentColor; }
   /* The logo keeps its yellow star, so it swaps between the dark and the
@@ -827,7 +842,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .nav, .nav * { transition: none !important; }
+    .nav, .nav *, .nav::after { transition: none !important; }
     .react { animation: none; }
     .scan-line { display: none; }
     .scan-tags li, .scan-macros i { transition: none; }
@@ -1141,6 +1156,9 @@
   addEventListener('resize', queue);
   addEventListener('popstate', queue);
   addEventListener('hashchange', queue);
+  // Words that fade in after the scroll has stopped count once they're in.
+  addEventListener('transitionend', queue);
+  addEventListener('animationend', queue);
   addEventListener('load', queue);
   new ResizeObserver(queue).observe(document.body);
   queue();
