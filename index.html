@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Calore - Snap the Plate. We Count the Rest.</title>
-<meta name="description" content="Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day.">
+<title data-id="Calore - Cukup Foto. Kami yang Hitung.">Calore - Snap the Plate. We Count the Rest.</title>
+<meta name="description" data-id-content="Foto apa yang kamu makan. Calore menghitung kalori, protein, karbo, dan lemaknya, lalu mencatat harimu." content="Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day.">
 <meta name="theme-color" content="#f7f4ec">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32">
@@ -129,8 +129,14 @@
   .nav .wordmark .on-dark-logo, .nav.on-dark .wordmark .on-light-logo { opacity: 0; }
   .nav.on-dark .wordmark .on-dark-logo { opacity: 1; }
   .nav ul { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .nav ul a {
+  .nav ul :is(a, button) {
     display: block;
+    margin: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
     padding: 8px 14px;
     border-radius: 999px;
     font-weight: 700;
@@ -139,7 +145,7 @@
     color: inherit;
     transition: color .25s ease, background-color .25s ease, border-color .25s ease;
   }
-  .nav ul a:hover { background-color: color-mix(in srgb, currentColor 12%, transparent); }
+  .nav ul :is(a, button):hover { background-color: color-mix(in srgb, currentColor 12%, transparent); }
 
   /* ── The story ───────────────────────────────────── */
   /* One pinned stage carries the phone from the hero through every section.
@@ -757,7 +763,7 @@
   @media (max-width: 899px) {
     :root { --nav-h: 64px; }
     .nav .wordmark img { height: 21px; }
-    .nav ul a { padding: 7px 12px; font-size: 14px; }
+    .nav ul :is(a, button) { padding: 7px 12px; font-size: 14px; }
     .hero-line { inset: calc(var(--nav-h) + 3svh) var(--gutter) auto; }
     .hero-text { position: static; transform: none; width: auto; font-size: clamp(2rem, 10vw, 3.4rem); }
     .cta { margin-top: 18px; padding: 13px 22px 13px 17px; font-size: 16px; }
@@ -817,6 +823,9 @@
 
   /* The narrowest phones: each macro's grams go under its name. */
   @media (max-width: 379px) {
+    /* "Bantuan" and "Indonesia" run longer than Help and Privacy did. */
+    .nav ul { gap: 0; }
+    .nav ul :is(a, button) { padding-inline: 9px; }
     .scan-macros li { grid-template-columns: 1fr; gap: 2px; }
     .scan-macros i { margin-top: 6px; }
   }
@@ -850,14 +859,17 @@
 </head>
 <body>
 
-<nav class="nav on-light" aria-label="Main">
-  <a class="wordmark" href="/" aria-label="Calore home">
+<nav class="nav on-light" aria-label="Main" data-id-aria-label="Utama">
+  <a class="wordmark" href="/" aria-label="Calore home" data-id-aria-label="Beranda Calore">
     <img class="on-light-logo" src="assets/nav-logo-dark.png" alt="" width="420" height="75">
     <img class="on-dark-logo" src="assets/nav-logo-light.png" alt="" width="420" height="75">
   </a>
   <ul>
-    <li><a href="/feedback/">Help</a></li>
-    <li><a href="/privacy/">Privacy</a></li>
+    <li><a href="/feedback/" data-id="Bantuan">Help</a></li>
+    <!-- Switches every word on the page between English and Indonesian; see
+         the script after the footer. It names the language it switches to. -->
+    <li><button class="lang" type="button" lang="id" data-id-lang="en" data-id="English"
+                aria-label="Baca dalam Bahasa Indonesia" data-id-aria-label="Read in English">Indonesia</button></li>
   </ul>
 </nav>
 
@@ -871,13 +883,13 @@
     <div class="hero-line">
       <div class="hero-text">
         <h1 class="display">
-          <span class="grp"><span class="line"><span>Snap the</span></span> <span class="line"><span>plate.</span></span></span>
-          <span class="grp"><span class="line"><span>We count</span></span> <span class="line"><span>the rest.</span></span></span>
+          <span class="grp"><span class="line"><span data-id="Cukup">Snap the</span></span> <span class="line"><span data-id="foto.">plate.</span></span></span>
+          <span class="grp"><span class="line"><span data-id="Kami yang">We count</span></span> <span class="line"><span data-id="hitung.">the rest.</span></span></span>
         </h1>
         <!-- The public TestFlight beta; swap in the App Store link once Calore is live. -->
         <a class="cta" href="https://testflight.apple.com/join/UWBtjBtW">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>
-          Join the beta on TestFlight
+          <span data-id="Ikut beta di TestFlight">Join the beta on TestFlight</span>
         </a>
       </div>
     </div>
@@ -891,13 +903,13 @@
         <span class="btn r" style="top:840px;height:144px"></span>
         <div class="screen">
           <img class="shot on" src="assets/app-home.webp" width="1320" height="2868" fetchpriority="high"
-               alt="Calore's home screen: Good afternoon, Thomas. 2,300 kcal left today, with protein, carbs and fat below and one logged meal.">
+               alt="Calore's home screen: Good afternoon, Thomas. 2,300 kcal left today, with protein, carbs and fat below and one logged meal." data-id-alt="Layar Beranda Calore: Selamat siang, Thomas. Sisa 2.300 kkal hari ini, dengan protein, karbo, dan lemak di bawahnya, serta satu makanan yang tercatat.">
           <img class="shot" src="assets/app-meals.webp" width="1320" height="2868" decoding="async"
-               alt="The Meals tab: last week with a daily average of 1,384 kcal, and the four meals logged on Monday 23 November.">
+               alt="The Meals tab: last week with a daily average of 1,384 kcal, and the four meals logged on Monday 23 November." data-id-alt="Tab Makanan: minggu lalu dengan rata-rata harian 1.384 kkal, dan empat makanan yang tercatat pada Senin, 23 November.">
           <img class="shot" src="assets/app-goals.webp" width="1320" height="2868" decoding="async"
-               alt="The Goals tab: 810 of 3,110 kcal, protein, carbs and fat against their targets, and a body weight of 70 kg on the way to 73 kg.">
+               alt="The Goals tab: 810 of 3,110 kcal, protein, carbs and fat against their targets, and a body weight of 70 kg on the way to 73 kg." data-id-alt="Tab Target: 810 dari 3.110 kkal, protein, karbo, dan lemak dibanding targetnya, dan berat badan 70 kg menuju 73 kg.">
           <img class="shot" src="assets/app-social.webp" width="1320" height="2868" decoding="async"
-               alt="The Social tab: a friend's lunch post with its photo, 810 kcal, macros, reactions and a Log this button.">
+               alt="The Social tab: a friend's lunch post with its photo, 810 kcal, macros, reactions and a Log this button." data-id-alt="Tab Sosial: postingan makan siang seorang teman dengan fotonya, 810 kkal, makro, reaksi, dan tombol Catat ini.">
           <span class="island"></span>
         </div>
       </div>
@@ -910,29 +922,29 @@
 
     <section class="section">
       <div class="copy">
-        <h2 class="display">Every meal, counted from <em>one photo.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
-        <p>Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day against goals made for your body.</p>
+        <h2 class="display"><span data-id="Setiap makanan, dihitung dari">Every meal, counted from</span> <em><span data-id="satu foto.">one photo.</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+        <p data-id="Foto apa yang kamu makan. Calore menghitung kalori, protein, karbo, dan lemaknya, lalu mencatat harimu dibanding target yang dibuat untuk tubuhmu.">Take a picture of what you're eating. Calore works out the calories, protein, carbs and fat, and keeps count of your day against goals made for your body.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="copy">
-        <h2 class="display">Look back at any day.</h2>
-        <p>Meals keeps every day you've logged. Pick a day in the week to see each meal with its calories and macros, how the day added up, and your daily average for the week.</p>
+        <h2 class="display" data-id="Lihat lagi hari mana pun.">Look back at any day.</h2>
+        <p data-id="Tab Makanan menyimpan setiap hari yang sudah kamu catat. Pilih satu hari dalam seminggu untuk melihat tiap makanan beserta kalori dan makronya, total hari itu, dan rata-rata harianmu minggu itu.">Meals keeps every day you've logged. Pick a day in the week to see each meal with its calories and macros, how the day added up, and your daily average for the week.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="copy">
-        <h2 class="display">Targets made for your body.</h2>
-        <p>Calore works out your calorie, protein, carb and fat targets from your body and your pace, then shows today against each one. Log your weight to see how far you are from your goal, and about how long it'll take.</p>
+        <h2 class="display" data-id="Target yang dibuat untuk tubuhmu.">Targets made for your body.</h2>
+        <p data-id="Calore menghitung target kalori, protein, karbo, dan lemakmu dari tubuh dan kecepatan yang kamu pilih, lalu menunjukkan hari ini dibanding tiap target. Catat berat badanmu untuk melihat seberapa jauh lagi targetmu, dan kira-kira berapa lama lagi.">Calore works out your calorie, protein, carb and fat targets from your body and your pace, then shows today against each one. Log your weight to see how far you are from your goal, and about how long it'll take.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="copy">
-        <h2 class="display">Eat with friends.</h2>
-        <p>Add friends and see what they're eating. Cheer a meal on, leave a comment, or log the same dish for yourself.</p>
+        <h2 class="display" data-id="Makan bareng teman.">Eat with friends.</h2>
+        <p data-id="Tambah teman dan lihat apa yang mereka makan. Semangati makanannya, tinggalkan komentar, atau catat menu yang sama untuk dirimu sendiri.">Add friends and see what they're eating. Cheer a meal on, leave a comment, or log the same dish for yourself.</p>
       </div>
     </section>
   </div>
@@ -943,95 +955,95 @@
      named without numbers of their own. -->
 <section class="scan" aria-labelledby="scan-title">
   <div class="scan-text part r">
-    <h2 class="display" id="scan-title">One photo. <em>Every number.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
-    <p>A real warteg lunch, scanned in Calore. It picked out each part of the plate and added up the calories, protein, carbs and fat.</p>
+    <h2 class="display" id="scan-title"><span data-id="Satu foto.">One photo.</span> <em><span data-id="Semua angkanya.">Every number.</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+    <p data-id="Makan siang warteg sungguhan, dipindai di Calore. Calore mengenali tiap bagian di piring, lalu menjumlahkan kalori, protein, karbo, dan lemaknya.">A real warteg lunch, scanned in Calore. It picked out each part of the plate and added up the calories, protein, carbs and fat.</p>
   </div>
   <figure class="scan-photo part r" style="--d:120ms">
     <img src="assets/warteg-plate.webp" width="800" height="800" loading="lazy" decoding="async"
-         alt="A warteg lunch on a flowered plate: rice, a thick fried omelette, tempeh, tofu and stir-fried greens.">
+         alt="A warteg lunch on a flowered plate: rice, a thick fried omelette, tempeh, tofu and stir-fried greens." data-id-alt="Makan siang warteg di piring bermotif bunga: nasi, telur dadar tebal, tempe, tahu, dan sayur tumis.">
     <span class="scan-frame" aria-hidden="true"></span>
     <span class="scan-line" aria-hidden="true"></span>
-    <ul class="scan-tags" aria-label="What Calore found on the plate">
-      <li style="--x:28%;--y:74%;--i:0">Rice</li>
-      <li class="to-left" style="--x:62%;--y:38%;--i:1">Fried omelette</li>
-      <li class="to-left" style="--x:93%;--y:21%;--i:2">Tempeh</li>
-      <li class="to-left" style="--x:90%;--y:60%;--i:3">Stir-fried greens</li>
-      <li class="to-left" style="--x:84%;--y:88%;--i:4">Tofu</li>
+    <ul class="scan-tags" aria-label="What Calore found on the plate" data-id-aria-label="Yang ditemukan Calore di piring">
+      <li style="--x:28%;--y:74%;--i:0" data-id="Nasi">Rice</li>
+      <li class="to-left" style="--x:62%;--y:38%;--i:1" data-id="Telur dadar">Fried omelette</li>
+      <li class="to-left" style="--x:93%;--y:21%;--i:2" data-id="Tempe">Tempeh</li>
+      <li class="to-left" style="--x:90%;--y:60%;--i:3" data-id="Sayur tumis">Stir-fried greens</li>
+      <li class="to-left" style="--x:84%;--y:88%;--i:4" data-id="Tahu">Tofu</li>
     </ul>
   </figure>
   <div class="scan-card part r" style="--d:240ms">
-    <p class="scan-dish">Rice with thick fried omelette, tempeh, tofu and stir-fried greens</p>
-    <p class="scan-local" lang="id">Nasi dengan telur dadar, tempe orek, tahu, dan sayur tumis</p>
-    <p class="scan-kcal"><span data-count="810">810</span> <small>kcal</small></p>
+    <p class="scan-dish" data-id="Nasi dengan telur dadar, tempe orek, tahu, dan sayur tumis">Rice with thick fried omelette, tempeh, tofu and stir-fried greens</p>
+    <p class="scan-local" lang="id" data-id-lang="en" data-id="Rice with thick fried omelette, tempeh, tofu and stir-fried greens">Nasi dengan telur dadar, tempe orek, tahu, dan sayur tumis</p>
+    <p class="scan-kcal"><span data-count="810">810</span> <small data-id="kkal">kcal</small></p>
     <!-- Each bar is that macro's share of the meal's calories, as in the app. -->
     <ul class="scan-macros">
       <li style="--share:17%;--fill:#7dbb2e;--ink:#3e7b1e"><span>Protein</span><b><span data-count="35">35</span>g</b><i></i></li>
-      <li style="--share:39%;--fill:#f2c200;--ink:#866700"><span>Carbs</span><b><span data-count="78">78</span>g</b><i></i></li>
-      <li style="--share:43%;--fill:#e8794a;--ink:#b04e18"><span>Fat</span><b><span data-count="39">39</span>g</b><i></i></li>
+      <li style="--share:39%;--fill:#f2c200;--ink:#866700"><span data-id="Karbo">Carbs</span><b><span data-count="78">78</span>g</b><i></i></li>
+      <li style="--share:43%;--fill:#e8794a;--ink:#b04e18"><span data-id="Lemak">Fat</span><b><span data-count="39">39</span>g</b><i></i></li>
     </ul>
   </div>
 </section>
 
 <!-- After the phone has gone: the case for Calore, in one screen. -->
 <section class="why" aria-labelledby="why-title">
-  <h2 class="display part r" id="why-title">Why <em>Calore?<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+  <h2 class="display part r" id="why-title"><span data-id="Kenapa">Why</span> <em>Calore?<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
   <ol>
     <li class="part r" style="--d:0ms">
-      <img class="star" src="assets/star-camera.webp" width="343" height="400" alt="Star-E taking a photo with a camera" loading="lazy" decoding="async">
-      <div class="head"><span class="num" aria-hidden="true">1</span><h3 class="display">One photo is all it takes.</h3></div>
-      <p>No searching or typing in ingredients. Snap your plate, a shared table or a nutrition label, and Calore does the rest in seconds.</p>
+      <img class="star" src="assets/star-camera.webp" width="343" height="400" alt="Star-E taking a photo with a camera" data-id-alt="Star-E memotret dengan kamera" loading="lazy" decoding="async">
+      <div class="head"><span class="num" aria-hidden="true">1</span><h3 class="display" data-id="Cukup satu foto.">One photo is all it takes.</h3></div>
+      <p data-id="Tak perlu mencari atau mengetik bahan. Foto piringmu, satu meja bersama, atau label gizi, dan Calore mengurus sisanya dalam hitungan detik.">No searching or typing in ingredients. Snap your plate, a shared table or a nutrition label, and Calore does the rest in seconds.</p>
     </li>
     <li class="part r" style="--d:120ms">
-      <img class="star" src="assets/star-laptop.webp" width="353" height="400" alt="Star-E typing on a laptop" loading="lazy" decoding="async">
-      <div class="head"><span class="num" aria-hidden="true">2</span><h3 class="display">Star-E explains it in plain words.</h3></div>
-      <p>Star-E, Calore's mascot, tells you what your numbers mean, right next to them. Missed a day? No guilt, no nagging.</p>
+      <img class="star" src="assets/star-laptop.webp" width="353" height="400" alt="Star-E typing on a laptop" data-id-alt="Star-E mengetik di laptop" loading="lazy" decoding="async">
+      <div class="head"><span class="num" aria-hidden="true">2</span><h3 class="display" data-id="Star-E menjelaskannya dengan bahasa sederhana.">Star-E explains it in plain words.</h3></div>
+      <p data-id="Star-E, maskot Calore, menjelaskan arti angka-angkamu tepat di sebelahnya. Terlewat sehari? Tak perlu merasa bersalah, tak ada omelan.">Star-E, Calore's mascot, tells you what your numbers mean, right next to them. Missed a day? No guilt, no nagging.</p>
     </li>
     <li class="part r" style="--d:240ms">
-      <img class="star" src="assets/star-friends.webp" width="499" height="400" alt="Star-E with its friends, a happy avocado and apple" loading="lazy" decoding="async">
-      <div class="head"><span class="num" aria-hidden="true">3</span><h3 class="display">Eat better together.</h3></div>
-      <p>Add friends, see the meals they share and cheer each other on. You choose what to share. The rest stays private.</p>
+      <img class="star" src="assets/star-friends.webp" width="499" height="400" alt="Star-E with its friends, a happy avocado and apple" data-id-alt="Star-E bersama teman-temannya, alpukat dan apel yang ceria" loading="lazy" decoding="async">
+      <div class="head"><span class="num" aria-hidden="true">3</span><h3 class="display" data-id="Makan lebih baik, bareng-bareng.">Eat better together.</h3></div>
+      <p data-id="Tambah teman, lihat makanan yang mereka bagikan, dan saling menyemangati. Kamu yang memilih apa yang dibagikan. Sisanya tetap privat.">Add friends, see the meals they share and cheer each other on. You choose what to share. The rest stays private.</p>
     </li>
   </ol>
-  <p class="display why-close part r">Snap any meal. Understand it in plain words. Share the journey with friends.</p>
+  <p class="display why-close part r" data-id="Foto makanan apa pun. Pahami dengan bahasa sederhana. Jalani perjalananmu bareng teman.">Snap any meal. Understand it in plain words. Share the journey with friends.</p>
 </section>
 
 <section class="faq" aria-labelledby="faq-title">
   <div class="faq-intro part r">
-    <h2 class="display" id="faq-title">Questions, answered.</h2>
-    <p>Can't find yours? <a href="/feedback/">Ask us</a> and we'll get back to you.</p>
+    <h2 class="display" id="faq-title" data-id="Tanya jawab.">Questions, answered.</h2>
+    <p data-id='Pertanyaanmu tidak ada? <a href="/feedback/">Tanya kami</a> dan kami akan membalasmu.'>Can't find yours? <a href="/feedback/">Ask us</a> and we'll get back to you.</p>
   </div>
   <div class="faq-list">
       <details class="part r" style="--d:60ms">
-        <summary><span>How do I get Calore?</span><i aria-hidden="true"></i></summary>
-        <p>Calore is in beta on iPhone. <a href="https://testflight.apple.com/join/UWBtjBtW">Join the beta on TestFlight</a> and it installs like any other app. The beta has room for 10,000 people.</p>
+        <summary><span data-id="Bagaimana cara mendapatkan Calore?">How do I get Calore?</span><i aria-hidden="true"></i></summary>
+        <p data-id='Calore sedang beta di iPhone. <a href="https://testflight.apple.com/join/UWBtjBtW">Ikut beta di TestFlight</a> dan Calore terpasang seperti aplikasi lainnya. Beta ini terbuka untuk 10.000 orang.'>Calore is in beta on iPhone. <a href="https://testflight.apple.com/join/UWBtjBtW">Join the beta on TestFlight</a> and it installs like any other app. The beta has room for 10,000 people.</p>
       </details>
       <details class="part r" style="--d:120ms">
-        <summary><span>Is Calore free?</span><i aria-hidden="true"></i></summary>
-        <p>Yes. Calore is free to use, with a few scans a day. Calore Pro is an optional subscription that gives you more scans a day and extras like several photos for one meal. You buy it through the App Store and can cancel any time.</p>
+        <summary><span data-id="Apakah Calore gratis?">Is Calore free?</span><i aria-hidden="true"></i></summary>
+        <p data-id='Ya. Calore gratis dipakai, dengan beberapa kali pindai per hari. Calore Pro adalah langganan opsional yang memberimu lebih banyak pindaian per hari dan fitur tambahan seperti beberapa foto untuk satu makanan. Kamu membelinya lewat App Store dan bisa membatalkannya kapan saja.'>Yes. Calore is free to use, with a few scans a day. Calore Pro is an optional subscription that gives you more scans a day and extras like several photos for one meal. You buy it through the App Store and can cancel any time.</p>
       </details>
       <details class="part r" style="--d:180ms">
-        <summary><span>How accurate are the numbers?</span><i aria-hidden="true"></i></summary>
-        <p>Every scan is an estimate. A photo can't show everything in a dish, like the oil it was cooked in, so when a portion looks off you can correct it.</p>
+        <summary><span data-id="Seberapa akurat angkanya?">How accurate are the numbers?</span><i aria-hidden="true"></i></summary>
+        <p data-id='Setiap pindaian adalah perkiraan. Foto tidak bisa menunjukkan semua isi hidangan, seperti minyak untuk memasaknya, jadi kalau porsinya terlihat kurang pas, kamu bisa mengoreksinya.'>Every scan is an estimate. A photo can't show everything in a dish, like the oil it was cooked in, so when a portion looks off you can correct it.</p>
       </details>
       <details class="part r" style="--d:240ms">
-        <summary><span>Can I scan packaged food?</span><i aria-hidden="true"></i></summary>
-        <p>Yes. Scan the nutrition label on the pack and Calore reads the numbers from it.</p>
+        <summary><span data-id="Bisakah aku memindai makanan kemasan?">Can I scan packaged food?</span><i aria-hidden="true"></i></summary>
+        <p data-id='Bisa. Pindai label gizi di kemasannya dan Calore akan membaca angkanya.'>Yes. Scan the nutrition label on the pack and Calore reads the numbers from it.</p>
       </details>
       <details class="part r" style="--d:300ms">
-        <summary><span>How does Calore set my targets?</span><i aria-hidden="true"></i></summary>
-        <p>From your age, sex, height, weight, goal weight and how active you are. It works out a daily calorie target and how much protein, carbs and fat to aim for.</p>
+        <summary><span data-id="Bagaimana Calore menentukan targetku?">How does Calore set my targets?</span><i aria-hidden="true"></i></summary>
+        <p data-id='Dari usia, jenis kelamin, tinggi badan, berat badan, target berat, dan seberapa aktif kamu. Calore menghitung target kalori harian dan berapa banyak protein, karbo, dan lemak yang perlu kamu capai.'>From your age, sex, height, weight, goal weight and how active you are. It works out a daily calorie target and how much protein, carbs and fat to aim for.</p>
       </details>
       <details class="part r" style="--d:360ms">
-        <summary><span>Who can see my meals and photos?</span><i aria-hidden="true"></i></summary>
-        <p>Only you, unless you share a meal with your friends. Photos are kept in private storage, and Calore has no ads or trackers. The AI that reads your photo gets the photo, not your name or email, and doesn't train on it.</p>
+        <summary><span data-id="Siapa yang bisa melihat makanan dan fotoku?">Who can see my meals and photos?</span><i aria-hidden="true"></i></summary>
+        <p data-id='Hanya kamu, kecuali kamu membagikan makanan ke teman-temanmu. Foto disimpan di penyimpanan privat, dan Calore tidak punya iklan atau pelacak. AI yang membaca fotomu hanya menerima fotonya, bukan nama atau emailmu, dan tidak dilatih dengannya.'>Only you, unless you share a meal with your friends. Photos are kept in private storage, and Calore has no ads or trackers. The AI that reads your photo gets the photo, not your name or email, and doesn't train on it.</p>
       </details>
       <details class="part r" style="--d:420ms">
-        <summary><span>Is Calore medical advice?</span><i aria-hidden="true"></i></summary>
-        <p>No. Calore helps you keep track of what you eat. If you're pregnant, have a health condition or have a history of disordered eating, talk to a doctor or dietitian before changing how you eat.</p>
+        <summary><span data-id="Apakah Calore nasihat medis?">Is Calore medical advice?</span><i aria-hidden="true"></i></summary>
+        <p data-id='Bukan. Calore membantumu mencatat apa yang kamu makan. Kalau kamu sedang hamil, punya kondisi kesehatan, atau punya riwayat gangguan makan, bicarakan dulu dengan dokter atau ahli gizi sebelum mengubah pola makanmu.'>No. Calore helps you keep track of what you eat. If you're pregnant, have a health condition or have a history of disordered eating, talk to a doctor or dietitian before changing how you eat.</p>
       </details>
       <details class="part r" style="--d:480ms">
-        <summary><span>How do I delete my account?</span><i aria-hidden="true"></i></summary>
-        <p>In the app, go to Profile, then Account, then Delete account. Everything is removed straight away. No app? Email <a href="mailto:admin@caloreai.app">admin@caloreai.app</a> from your account's address. <a href="/delete-account/">More on deleting your account</a></p>
+        <summary><span data-id="Bagaimana cara menghapus akunku?">How do I delete my account?</span><i aria-hidden="true"></i></summary>
+        <p data-id='Di aplikasi, buka Profil, lalu Akun, lalu Hapus akun. Semuanya langsung dihapus. Tidak punya aplikasinya? Kirim email ke <a href="mailto:admin@caloreai.app">admin@caloreai.app</a> dari alamat email akunmu. <a href="/delete-account/">Selengkapnya tentang menghapus akun</a>'>In the app, go to Profile, then Account, then Delete account. Everything is removed straight away. No app? Email <a href="mailto:admin@caloreai.app">admin@caloreai.app</a> from your account's address. <a href="/delete-account/">More on deleting your account</a></p>
       </details>
   </div>
 </section>
@@ -1040,14 +1052,14 @@
 <section class="get" aria-labelledby="get-title">
   <div class="get-card part r" data-header-surface="dark">
     <div class="get-text">
-      <h2 class="display" id="get-title">Snap your <em>next meal.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
-      <p>Take a photo and Calore counts the calories, protein, carbs and fat for you. Free to use.</p>
+      <h2 class="display" id="get-title"><span data-id="Foto">Snap your</span> <em><span data-id="makanan berikutnya.">next meal.</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+      <p data-id="Ambil foto dan Calore menghitung kalori, protein, karbo, dan lemaknya untukmu. Gratis dipakai.">Take a photo and Calore counts the calories, protein, carbs and fat for you. Free to use.</p>
       <!-- The public TestFlight beta; swap in the App Store link once Calore is live. -->
       <a class="cta cta-sun" href="https://testflight.apple.com/join/UWBtjBtW">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>
-        Join the beta on TestFlight
+        <span data-id="Ikut beta di TestFlight">Join the beta on TestFlight</span>
       </a>
-      <small class="get-note">Free on iPhone, for the first 10,000 people.</small>
+      <small class="get-note" data-id="Gratis di iPhone, untuk 10.000 orang pertama.">Free on iPhone, for the first 10,000 people.</small>
     </div>
     <div class="get-star" aria-hidden="true">
       <img src="assets/star-bowl.webp" width="499" height="560" alt="" loading="lazy" decoding="async">
@@ -1059,17 +1071,55 @@
 <footer class="foot">
   <img class="foot-logo" src="assets/calore-logo-white.png" width="466" height="84" alt="Calore">
   <div class="foot-row">
-    <p>Copyright © <span class="foot-year">2026</span> Calore. All rights reserved.</p>
+    <p><span data-id="Hak cipta">Copyright</span> © <span class="foot-year">2026</span> Calore. <span data-id="Semua hak dilindungi.">All rights reserved.</span></p>
     <ul>
-      <li><a href="/terms/">Terms of Service</a></li>
-      <li><a href="/privacy/">Privacy Policy</a></li>
-      <li><a href="/feedback/">Help &amp; feedback</a></li>
-      <li><a href="/delete-account/">Delete your account</a></li>
+      <li><a href="/terms/" data-id="Ketentuan Layanan">Terms of Service</a></li>
+      <li><a href="/privacy/" data-id="Kebijakan Privasi">Privacy Policy</a></li>
+      <li><a href="/feedback/" data-id="Bantuan &amp; masukan">Help &amp; feedback</a></li>
+      <li><a href="/delete-account/" data-id="Hapus akun">Delete your account</a></li>
     </ul>
   </div>
 </footer>
 <div class="chin" aria-hidden="true"></div>
 
+<script>
+// English and Indonesian. Every translated element carries its Indonesian in
+// data-id (its inner HTML), and attributes in data-id-<name> (alt,
+// aria-label, content, lang, src). The English is read off the page once,
+// so the markup stays the source for both. The choice is remembered, and
+// ?lang=id or ?lang=en in the address picks one for a shared link.
+(() => {
+  const ATTRS = ['alt', 'aria-label', 'content', 'lang', 'src'];
+  const texts = [...document.querySelectorAll('[data-id]')];
+  const attrs = [...document.querySelectorAll(ATTRS.map(a => `[data-id-${a}]`).join())];
+  texts.forEach(el => { el.dataset.en = el.innerHTML; });
+  attrs.forEach(el => ATTRS.forEach(a => {
+    if (el.hasAttribute(`data-id-${a}`)) el.setAttribute(`data-en-${a}`, el.getAttribute(a) ?? '');
+  }));
+  let current = 'en';
+  function set(lang) {
+    if (lang === current) return;
+    current = lang;
+    document.documentElement.lang = lang;
+    texts.forEach(el => { el.innerHTML = el.dataset[lang]; });
+    attrs.forEach(el => ATTRS.forEach(a => {
+      const v = el.getAttribute(`data-${lang}-${a}`);
+      if (v !== null) el.setAttribute(a, v);
+    }));
+    dispatchEvent(new Event('langchange'));
+  }
+  const store = (lang) => { try { localStorage.setItem('lang', lang); } catch (e) {} };
+  let pick = new URLSearchParams(location.search).get('lang');
+  if (pick === 'id' || pick === 'en') store(pick);
+  else { try { pick = localStorage.getItem('lang'); } catch (e) {} }
+  if (pick === 'id') set('id');
+  document.querySelector('.lang').addEventListener('click', () => {
+    const next = current === 'id' ? 'en' : 'id';
+    set(next);
+    store(next);
+  });
+})();
+</script>
 <script>
 // The header has no background of its own, so it reads the surface behind
 // it and takes .on-dark or .on-light. Only the section (or anything marked
@@ -1502,6 +1552,7 @@
   function relayout() { layout(); queue(); }
   new ResizeObserver(relayout).observe(stage);
   reduce.addEventListener('change', () => { boot = 1; relayout(); });
+  addEventListener('langchange', relayout);
   document.fonts && document.fonts.ready.then(relayout);
   layout();
   render();
