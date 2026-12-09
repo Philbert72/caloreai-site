@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calore: Penghitung Kalori AI dari Foto Makanan</title>
+<meta name="description" content="Foto makananmu dan Calore menghitung kalori, protein, karbo, dan lemaknya, lalu mencatat harimu. Paham makanan Indonesia. Gratis di iPhone.">
+<meta name="theme-color" content="#f7f4ec">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://caloreai.app/id/">
+<link rel="alternate" hreflang="en" href="https://caloreai.app/">
+<link rel="alternate" hreflang="id" href="https://caloreai.app/id/">
+<link rel="alternate" hreflang="x-default" href="https://caloreai.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calore">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://caloreai.app/id/">
+<meta property="og:title" content="Calore - Cukup Foto. Kami yang Hitung.">
+<meta property="og:description" content="Foto makananmu dan Calore menghitung kalori, protein, karbo, dan lemaknya. Beta gratis di iPhone.">
+<meta property="og:image" content="https://caloreai.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calore: Cukup foto. Kami yang hitung. Beta gratis di iPhone, di samping layar beranda aplikasi.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calore - Cukup Foto. Kami yang Hitung.">
+<meta name="twitter:description" content="Foto makananmu dan Calore menghitung kalori, protein, karbo, dan lemaknya. Beta gratis di iPhone.">
+<meta name="twitter:image" content="https://caloreai.app/assets/og.jpg">
+<meta name="twitter:image:alt" content="Calore: Cukup foto. Kami yang hitung.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://caloreai.app/#org",
+      "name": "Calore",
+      "url": "https://caloreai.app/",
+      "logo": "https://caloreai.app/apple-touch-icon.png",
+      "email": "admin@caloreai.app"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://caloreai.app/#website",
+      "url": "https://caloreai.app/",
+      "name": "Calore",
+      "inLanguage": [
+        "en",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://caloreai.app/#org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://caloreai.app/#app",
+      "name": "Calore",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "iOS",
+      "description": "Foto makananmu dan Calore menghitung kalori, protein, karbo, dan lemaknya, lalu mencatat harimu.",
+      "image": "https://caloreai.app/assets/og.jpg",
+      "url": "https://caloreai.app/id/",
+      "inLanguage": [
+        "en",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://caloreai.app/#org"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Bagaimana cara mendapatkan Calore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Calore sedang beta di iPhone. Ikut beta di TestFlight dan Calore terpasang seperti aplikasi lainnya. Beta ini terbuka untuk 10.000 orang."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah Calore gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ya. Calore gratis dipakai, dengan beberapa kali pindai per hari. Calore Pro adalah langganan opsional yang memberimu lebih banyak pindaian per hari dan fitur tambahan seperti beberapa foto untuk satu makanan. Kamu membelinya lewat App Store dan bisa membatalkannya kapan saja."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bisakah aku memindai makanan kemasan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bisa. Pindai label gizi di kemasannya dan Calore akan membaca angkanya."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana Calore menentukan targetku?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dari usia, jenis kelamin, tinggi badan, berat badan, target berat, dan seberapa aktif kamu. Calore menghitung target kalori harian dan berapa banyak protein, karbo, dan lemak yang perlu kamu capai."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" as="image" href="/assets/app-home.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+  /* Same palette and faces as style.css and the app, so the site and the
+     product read as one thing. The homepage carries its own layout. */
+  :root {
+    --forest: #0c3c26;
+    --lime: #a1d845;
+    --sun: #ffda1f;
+    --cream: #f7f4ec;
+    --text-secondary: #4f6156;
+    --nav-h: 76px;
+    --gutter: clamp(20px, 5.5vw, 88px);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--cream); }
+  /* While the footer is on screen, pulling past the bottom shows green, not
+     cream. The rest of the time it stays cream, so pulling past the top
+     doesn't flash green. */
+  html.foot-in { background: var(--forest); }
+  /* Safari on iPhone ignores the html background for the strip behind its
+     bottom bar. It uses a fixed element touching the bottom edge, or else
+     the body's cream. This thin green line sits on top of the footer
+     (same colour, so it can't be seen) while the footer is on screen,
+     which makes that strip green and lets the footer reach the edge. It
+     uses display, not opacity: an invisible fixed element still tints. */
+  .chin {
+    display: none;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    height: 2px;
+    background-color: var(--forest);
+    pointer-events: none;
+  }
+  html.foot-in .chin { display: block; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--forest);
+    font: 400 17px/1.6 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--sun); color: var(--forest); }
+  a { color: inherit; text-underline-offset: 4px; text-decoration-color: var(--lime); }
+  :focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; border-radius: 6px; }
+  img { display: block; max-width: 100%; }
+
+  /* ── Nav ─────────────────────────────────────────── */
+  /* No bar of its own: the header reads what is behind it and takes
+     .on-light (forest ink) or .on-dark (cream ink); see the script after the
+     footer. Each state only swaps these tokens. Both inks are about 11.8:1
+     against cream and forest. */
+  .nav {
+    --nav-ink: var(--forest);
+    --nav-tint: var(--cream);
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 20;
+    height: var(--nav-h);
+    padding: 0 var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    color: var(--nav-ink);
+    background-color: transparent;
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease;
+  }
+  .nav.on-dark {
+    --nav-ink: var(--cream);
+    --nav-tint: var(--forest);
+  }
+  /* While words or pictures pass underneath, a band in the same state's
+     tint keeps them from running into the header, and fades out underneath
+     instead of ending in a hard edge. It is fully solid: Safari on iPhone
+     paints the strip behind the clock in the colour of a fixed header, and
+     only a solid band reads as one surface with that strip. A see-through
+     one showed blurred words below a plain strip. */
+  .nav.header-frosted {
+    background-color: var(--nav-tint);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  .nav::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 22px;
+    background: linear-gradient(var(--nav-tint), rgb(247 244 236 / 0));
+    opacity: 0;
+    transition: opacity .25s ease;
+    pointer-events: none;
+  }
+  .nav.on-dark::after { background: linear-gradient(var(--nav-tint), rgb(12 60 38 / 0)); }
+  .nav.header-frosted::after { opacity: 1; }
+  .nav > * { pointer-events: auto; }
+  .nav :focus-visible { outline-color: currentColor; }
+  /* The logo keeps its yellow star, so it swaps between the dark and the
+     light artwork rather than taking the text colour. */
+  .nav .wordmark { display: grid; }
+  .nav .wordmark img { grid-area: 1 / 1; height: 25px; width: auto; transition: opacity .25s ease; }
+  .nav .wordmark .on-dark-logo, .nav.on-dark .wordmark .on-light-logo { opacity: 0; }
+  .nav.on-dark .wordmark .on-dark-logo { opacity: 1; }
+  .nav ul { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .nav ul :is(a, button) {
+    display: block;
+    margin: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    color: inherit;
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease;
+  }
+  .nav ul :is(a, button):hover { background-color: color-mix(in srgb, currentColor 12%, transparent); }
+
+  /* ── The story ───────────────────────────────────── */
+  /* One pinned stage carries the phone from the hero through every section.
+     The hero is the line and the sun; the sections scroll past the phone as
+     ordinary page content, and the phone's screen follows them. */
+  .story { position: relative; }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 100svh;
+    /* Clip sideways only. The stage is the height of the screen with the
+       browser bars showing; when they tuck away the screen grows, and a
+       vertical clip would cut the phone's shadow off in a hard line. */
+    overflow: hidden;
+    overflow: clip visible;
+    contain: layout;
+    pointer-events: none;
+  }
+
+  .display {
+    font-family: "Baloo 2", Nunito, system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  /* The hero line and its download button, stacked on the left; the phone
+     fills the right. */
+  .hero-line {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    z-index: 1;
+    will-change: filter, opacity;
+  }
+  .hero-line h1 {
+    margin: 0;
+    font-size: 1em;
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+  }
+  .hero-text {
+    position: absolute;
+    left: var(--gutter);
+    top: calc(50% + var(--nav-h) / 2);
+    transform: translateY(-50%);
+    width: var(--text-w, 40vw);
+    /* Two lines; the longer, "We count the rest.", is about 7.7em wide. */
+    font-size: min(clamp(2.5rem, 5vw, 5.5rem), calc(var(--text-w, 40vw) / 8));
+  }
+  .hero-line .grp { display: block; white-space: nowrap; }
+  .hero-line .line { display: inline-block; vertical-align: top; overflow: hidden; padding-bottom: 0.06em; }
+  .hero-line .line > span {
+    display: block;
+    animation: rise 1100ms var(--ease-out) both;
+  }
+  .hero-line .grp:first-child .line:nth-child(2) > span { animation-delay: 90ms; }
+  .hero-line .grp:last-child .line:nth-child(1) > span { animation-delay: 180ms; }
+  .hero-line .grp:last-child .line:nth-child(2) > span { animation-delay: 270ms; }
+  @keyframes rise { from { transform: translate3d(0, 108%, 0); } }
+
+  /* The download button. Until the app is on the App Store it says so and
+     goes nowhere; give it an href and it becomes the link. */
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 34px;
+    padding: 18px 30px 18px 24px;
+    border-radius: 999px;
+    background: var(--forest);
+    color: var(--cream);
+    font: 700 18px/1.2 Nunito, system-ui, sans-serif;
+    letter-spacing: 0;
+    text-decoration: none;
+    pointer-events: auto;
+    box-shadow: 0 14px 30px -14px rgb(12 60 38 / 0.55);
+    animation: cta-in 900ms var(--ease-out) 380ms both;
+    transition: transform 160ms ease-out, background-color 160ms ease-out;
+  }
+  .cta svg { width: 22px; height: 22px; flex: none; color: var(--sun); }
+  .cta:not([href]) { cursor: default; }
+  .cta[href]:hover { background: #125234; transform: translateY(-1px); }
+  .cta[href]:active { transform: translateY(1px); }
+  .cta:focus-visible { outline-color: var(--forest); }
+  @keyframes cta-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
+
+  .sun {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    background: var(--sun);
+    z-index: 0;
+    will-change: transform, opacity;
+  }
+
+  /* ── Phone ───────────────────────────────────────── */
+  /* Drawn at 720px wide and only ever scaled down, so the screenshots stay
+     sharp at every pose. */
+  .phone {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 720px;
+    height: 1508px;
+    z-index: 2;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  .phone .body {
+    position: absolute;
+    inset: 0;
+    border-radius: 125px;
+    padding: 23px;
+    background: linear-gradient(150deg, #2c3a33 0%, #101814 38%, #18221d 70%, #0b110e 100%);
+    box-shadow:
+      inset 0 0 0 2px #3d4b44,
+      inset 0 0 0 8px #0c120f,
+      0 70px 130px -36px rgb(12 60 38 / 0.45),
+      0 26px 52px -20px rgb(12 60 38 / 0.35);
+  }
+  .phone .screen {
+    position: relative;
+    height: 100%;
+    border-radius: 103px;
+    overflow: hidden;
+    background: var(--cream);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+  }
+  /* The screen changes on its own clock, not the scroll's: the next screen
+     slides up into place, the way the app moves between tabs. */
+  .phone .shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: translate3d(0, 6%, 0) scale(1.02);
+    transition: opacity 420ms ease-out, transform 700ms var(--ease-out);
+  }
+  .phone .shot.on { opacity: 1; transform: none; }
+  .phone .island {
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    width: 200px;
+    height: 58px;
+    margin-left: -100px;
+    border-radius: 999px;
+    background: #050706;
+    z-index: 5;
+  }
+  .phone .btn {
+    position: absolute;
+    width: 8px;
+    background: linear-gradient(90deg, #0d1411, #33423a);
+    border-radius: 4px;
+  }
+  .phone .btn.l { left: -6px; }
+  .phone .btn.r { right: -6px; background: linear-gradient(270deg, #0d1411, #33423a); }
+
+  /* ── Sections ────────────────────────────────────── */
+  /* The lead is the hero's share of the scroll: two screens in which the
+     half phone grows to the whole phone and the headline dissolves. Then the
+     sections scroll past the pinned phone; once Social has gone by, the
+     stage scrolls away with it. */
+  .sections {
+    position: relative;
+    z-index: 1;
+    margin-top: -100svh;
+  }
+  .lead { height: 200svh; }
+  /* The stop at the very top, for touch snapping. */
+  .stop { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
+  .section {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--gutter);
+    scroll-snap-align: start;
+  }
+  .foot { scroll-snap-align: end; }
+  /* Touch keeps its own momentum, then settles on a stop; a hard flick can
+     carry past several. */
+  @media (hover: none) and (pointer: coarse) {
+    html { scroll-snap-type: y mandatory; }
+  }
+  .copy {
+    position: relative;
+    z-index: 1;
+    width: min(32rem, 40vw);
+    will-change: filter, opacity;
+  }
+  .copy h2 {
+    margin: 0 0 18px;
+    font-size: clamp(2.3rem, 4vw, 4.4rem);
+    line-height: 1;
+  }
+  .copy h2 em { font-style: normal; position: relative; white-space: nowrap; }
+  /* A hand-drawn sun-yellow underline. */
+  .copy h2 em svg {
+    position: absolute;
+    left: -2%;
+    bottom: -0.06em;
+    width: 104%;
+    height: 0.28em;
+    z-index: -1;
+  }
+  .copy > p {
+    margin: 0;
+    max-width: 30rem;
+    font-size: clamp(17px, 1.35vw, 20px);
+    color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+
+  /* ── A real scan ─────────────────────────────────── */
+  /* The warteg lunch: a scan line passes over the photo, the parts of the
+     plate are named one by one, then the totals count up beside it. */
+  .scan {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    padding: calc(var(--nav-h) + 5svh) var(--gutter) 7svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(560px, 64svh, 46vw);
+    grid-template-areas: "text photo" "card photo";
+    align-content: center;
+    align-items: end;
+    column-gap: clamp(32px, 6vw, 96px);
+    row-gap: clamp(20px, 3.5svh, 36px);
+    scroll-snap-align: start;
+  }
+  .scan-text { grid-area: text; }
+  .scan h2 { margin: 0 0 16px; font-size: clamp(2.3rem, 4vw, 4.4rem); line-height: 1; }
+  .scan h2 em { font-style: normal; position: relative; white-space: nowrap; }
+  .scan h2 em svg { position: absolute; left: -2%; bottom: -0.06em; width: 104%; height: 0.28em; z-index: -1; }
+  .scan-text p { margin: 0; max-width: 30rem; font-size: clamp(17px, 1.35vw, 20px); color: var(--text-secondary); text-wrap: pretty; }
+
+  .scan-photo {
+    grid-area: photo;
+    align-self: center;
+    position: relative;
+    margin: 0;
+    aspect-ratio: 1;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -28px rgb(12 60 38 / 0.45);
+  }
+  .scan-photo { container-type: inline-size; }
+  .scan-photo img { width: 100%; height: 100%; object-fit: cover; }
+  /* Viewfinder corners. */
+  .scan-frame {
+    position: absolute;
+    inset: 16px;
+    --c: rgb(255 255 255 / 0.9);
+    background:
+      linear-gradient(var(--c), var(--c)) 0 0 / 30px 4px, linear-gradient(var(--c), var(--c)) 0 0 / 4px 30px,
+      linear-gradient(var(--c), var(--c)) 100% 0 / 30px 4px, linear-gradient(var(--c), var(--c)) 100% 0 / 4px 30px,
+      linear-gradient(var(--c), var(--c)) 0 100% / 30px 4px, linear-gradient(var(--c), var(--c)) 0 100% / 4px 30px,
+      linear-gradient(var(--c), var(--c)) 100% 100% / 30px 4px, linear-gradient(var(--c), var(--c)) 100% 100% / 4px 30px;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+  }
+  /* A sun-yellow line with a soft wash behind it, top to bottom once. */
+  .scan-line {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(255 218 31 / 0), rgb(255 218 31 / 0.28) 92%, rgb(255 236 140 / 0.95) 99%, #fff);
+    box-shadow: 0 6px 22px 2px rgb(255 218 31 / 0.55);
+    transform: translateY(-101%);
+    opacity: 0;
+  }
+  .scan.run .scan-line { animation: scanline 1.5s cubic-bezier(0.45, 0, 0.3, 1) 350ms both; }
+  @keyframes scanline {
+    0% { transform: translateY(-101%); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(0); opacity: 0; }
+  }
+  .scan-tags { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+  .scan-tags li {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    translate: -8px -50%;
+    padding: 6px 12px 6px 6px;
+    border-radius: 999px;
+    background: rgb(247 244 236 / 0.94);
+    color: var(--forest);
+    font-weight: 700;
+    font-size: clamp(10px, 2.6cqw, 14px);
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px -6px rgb(12 60 38 / 0.45);
+    transition: opacity 400ms ease-out, filter 400ms ease-out, scale 500ms var(--ease-out);
+    transition-delay: calc(1050ms + var(--i) * 170ms);
+  }
+  .scan-tags li::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 3px var(--forest);
+  }
+  .scan-tags li.to-left { flex-direction: row-reverse; translate: calc(-100% + 8px) -50%; padding: 6px 6px 6px 12px; }
+  .scan.armed:not(.run) .scan-tags li { opacity: 0; filter: blur(6px); scale: 0.85; transition: none; }
+
+  .scan-card {
+    grid-area: card;
+    max-width: 30rem;
+    padding: 24px 26px 26px;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid #e3ded2;
+    box-shadow: 0 24px 48px -32px rgb(12 60 38 / 0.35);
+  }
+  .scan-card p { margin: 0; }
+  .scan-dish { font-weight: 700; font-size: 17px; line-height: 1.35; }
+  .scan-card .scan-local { margin-top: 4px; font-size: 14px; color: var(--text-secondary); font-style: italic; }
+  .scan-card .scan-kcal {
+    margin: 14px 0 16px;
+    font-family: "Baloo 2", Nunito, sans-serif;
+    font-weight: 800;
+    font-size: clamp(44px, 4.4vw, 60px);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .scan-kcal small { font-family: Nunito, sans-serif; font-size: 18px; font-weight: 700; color: var(--text-secondary); }
+  .scan-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .scan-macros li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 6px;
+    padding: 10px 12px 12px;
+    border-radius: 14px;
+    background: #f7f4ec;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  .scan-macros b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .scan-macros i {
+    grid-column: 1 / -1;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(var(--fill), var(--fill)) 0 0 / var(--share) 100% no-repeat, #e3e0d6;
+    transition: background-size 900ms var(--ease-out) 1850ms;
+  }
+  .scan.armed:not(.run) .scan-macros i { background-size: 0 100%, auto; transition: none; }
+
+  /* ── Why Calore ──────────────────────────────────── */
+  /* One screen after the phone has gone: the heading, three reasons side by
+     side, and the line that sums them up. */
+  /* No background of its own, and under the stage: the phone's shadow
+     fades out over the top of it instead of being cut off at its edge. */
+  .why {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    padding: calc(var(--nav-h) + 5svh) var(--gutter) 7svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(32px, 6svh, 72px);
+    scroll-snap-align: start;
+  }
+  .why h2 {
+    margin: 0;
+    font-size: clamp(2.3rem, 4vw, 4.4rem);
+    line-height: 1;
+  }
+  .why h2 em { font-style: normal; position: relative; white-space: nowrap; }
+  .why h2 em svg { position: absolute; left: -2%; bottom: -0.06em; width: 104%; height: 0.28em; z-index: -1; }
+  .why ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 72px);
+  }
+  .why li { display: flex; flex-direction: column; }
+  /* Star-E stands over each reason, feet on a shared line. */
+  .why .star {
+    width: auto;
+    height: clamp(120px, 17svh, 170px);
+    margin-bottom: 22px;
+    align-self: flex-start;
+  }
+  .why .head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .why .num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--sun);
+    font: 800 22px/1 "Baloo 2", Nunito, sans-serif;
+    padding-top: 3px;
+  }
+  .why h3 {
+    margin: 0;
+    font-size: clamp(1.4rem, 1.8vw, 1.85rem);
+    line-height: 1.1;
+  }
+  .why li p {
+    margin: 0;
+    font-size: clamp(16px, 1.2vw, 18px);
+    color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+  .why-close {
+    margin: 0;
+    padding-top: clamp(24px, 4svh, 40px);
+    border-top: 2px solid rgb(12 60 38 / 0.12);
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+    line-height: 1.3;
+  }
+  /* Each part comes out of a blur where it stands as it scrolls into view;
+     the reasons follow one another. */
+  .reveal .r { transition: opacity 700ms ease-out var(--d, 0ms), filter 700ms ease-out var(--d, 0ms); }
+  .reveal .r:not(.in) { opacity: 0; filter: blur(10px); }
+
+  /* ── FAQ ─────────────────────────────────────────── */
+  /* The heading holds on the left while the questions open on the right. */
+  .faq {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    padding: calc(var(--nav-h) + 5svh) var(--gutter) 9svh;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: center;
+    scroll-snap-align: start;
+  }
+  .faq h2 {
+    margin: 0 0 14px;
+    font-size: clamp(2.3rem, 4vw, 4.4rem);
+    line-height: 1;
+  }
+  .faq-intro p { margin: 0; font-size: clamp(16px, 1.2vw, 18px); color: var(--text-secondary); }
+  .faq-intro a { color: var(--forest); font-weight: 700; text-decoration-thickness: 2px; }
+  .faq-list { border-top: 2px solid rgb(12 60 38 / 0.12); }
+  .faq details { border-bottom: 2px solid rgb(12 60 38 / 0.12); }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: clamp(14px, 2.1svh, 20px) 0;
+    cursor: pointer;
+    list-style: none;
+    font: 800 clamp(1.15rem, 1.45vw, 1.45rem)/1.3 "Baloo 2", Nunito, sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:focus-visible { outline-offset: 2px; }
+  /* A plus in a ring that turns to a cross on a sun disc once open. */
+  .faq summary i {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px rgb(12 60 38 / 0.18);
+    transition: background-color 200ms ease-out, box-shadow 200ms ease-out, transform 300ms var(--ease-out);
+  }
+  .faq summary i::before, .faq summary i::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 2.5px;
+    margin: -1.25px 0 0 -7px;
+    border-radius: 2px;
+    background: var(--forest);
+  }
+  .faq summary i::after { transform: rotate(90deg); }
+  .faq summary:hover i { box-shadow: inset 0 0 0 2px rgb(12 60 38 / 0.4); }
+  .faq details[open] summary i { background: var(--sun); box-shadow: none; transform: rotate(45deg); }
+  .faq details p {
+    margin: 0;
+    padding: 0 56px 22px 0;
+    max-width: 40rem;
+    font-size: clamp(16px, 1.15vw, 18px);
+    color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+  .faq details a { color: var(--forest); font-weight: 700; }
+  /* Where the browser can, the answer opens to its height instead of
+     appearing at once. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+    .faq details::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: height 380ms var(--ease-out), opacity 300ms ease-out, content-visibility 380ms allow-discrete;
+    }
+    .faq details[open]::details-content { height: auto; opacity: 1; }
+  }
+
+  /* ── Get Calore ──────────────────────────────────── */
+  /* A forest card that fills what the footer leaves of the last screen:
+     the line, the button, and Star-E cheering on a cream plate. */
+  .get {
+    position: relative;
+    z-index: 1;
+    min-height: calc(100svh - var(--foot-h, 160px));
+    padding: calc(var(--nav-h) + 3svh) var(--gutter) clamp(24px, 5svh, 56px);
+    display: flex;
+    align-items: center;
+    scroll-snap-align: start;
+  }
+  .get-card {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding: clamp(36px, 5vw, 80px);
+    border-radius: clamp(28px, 3.5vw, 48px);
+    background: var(--forest);
+    color: var(--cream);
+    overflow: hidden;
+  }
+  .get h2 {
+    margin: 0 0 30px;
+    font-size: clamp(2.6rem, 5.2vw, 5.4rem);
+    line-height: 0.98;
+  }
+  .get h2 em { font-style: normal; position: relative; white-space: nowrap; }
+  .get h2 em svg { position: absolute; left: -2%; bottom: -0.06em; width: 104%; height: 0.28em; z-index: -1; opacity: 0.9; }
+  .get h2 em { z-index: 0; }
+  .get p { margin: 0; max-width: 30rem; font-size: clamp(16px, 1.3vw, 19px); color: #d3e6bf; text-wrap: pretty; }
+  .cta.cta-sun {
+    background: var(--sun);
+    color: var(--forest);
+    box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.5);
+    animation: none;
+  }
+  .cta.cta-sun svg { color: var(--forest); }
+  .cta.cta-sun[href]:hover { background: #ffe24d; }
+  .get-note { display: block; margin-top: 14px; font-size: 14px; color: #b9cfae; }
+  .cta.cta-sun:focus-visible { outline-color: var(--sun); }
+  .get-star {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 420px, 46svh);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+  .get-star::before {
+    content: "";
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    background: var(--cream);
+    box-shadow: inset 0 0 0 14px rgb(12 60 38 / 0.06);
+  }
+  .get-star img {
+    position: relative;
+    width: 82%;
+    height: auto;
+    animation: bob 3.6s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: translate3d(0, -3%, 0) rotate(-2deg); } }
+
+  /* ── Footer ──────────────────────────────────────── */
+  /* The logo on its own line, a hairline, then one quiet row: the
+     copyright, and the links split by thin rules. */
+  .foot {
+    position: relative;
+    z-index: 5;
+    background: var(--forest);
+    color: rgba(255, 255, 255, 0.72);
+    padding: 40px var(--gutter) 36px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .foot-logo { display: block; height: 28px; width: auto; }
+  .foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 10px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .foot-row p { margin: 0 22px 0 0; }
+  .foot ul { display: flex; flex-wrap: wrap; row-gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .foot li { padding: 0 22px; border-left: 1px solid rgba(255, 255, 255, 0.22); }
+  .foot a { color: inherit; text-decoration: none; }
+  .foot a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .foot :focus-visible { outline-color: var(--sun); }
+
+  /* ── Small screens ───────────────────────────────── */
+  /* The line sits above the phone; section copy sits above it too and
+     scrolls up behind it. */
+  @media (max-width: 899px) {
+    :root { --nav-h: 64px; }
+    .nav .wordmark img { height: 21px; }
+    .nav ul :is(a, button) { padding: 7px 12px; font-size: 14px; }
+    .hero-line { inset: calc(var(--nav-h) + 3svh) var(--gutter) auto; }
+    .hero-text { position: static; transform: none; width: auto; font-size: clamp(2rem, 10vw, 3.4rem); }
+    .cta { margin-top: 18px; padding: 13px 22px 13px 17px; font-size: 16px; }
+    .section { align-items: flex-start; padding-top: calc(var(--nav-h) + 3svh); }
+    .copy { width: 100%; }
+    .copy h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 10px; }
+    .copy > p { font-size: 15px; line-height: 1.5; max-width: 26rem; }
+    .scan {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "text" "photo" "card";
+      align-content: start;
+      padding-top: calc(var(--nav-h) + 3svh);
+    }
+    .scan h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 10px; }
+    .scan-text p { font-size: 15px; line-height: 1.5; }
+    .scan { row-gap: 18px; }
+    .scan-photo { width: min(100%, 460px, 38svh); justify-self: center; border-radius: 22px; }
+    .scan-card { max-width: none; padding: 18px 20px 20px; }
+    .scan-dish { font-size: 16px; }
+    .scan-card .scan-kcal { margin: 10px 0 12px; font-size: 40px; }
+    .scan-macros { gap: 8px; }
+    .scan-macros li { padding: 9px 10px 11px; font-size: 13px; }
+    .why { justify-content: flex-start; padding-top: calc(var(--nav-h) + 3svh); gap: 32px; }
+    .why h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); }
+    .why ol { grid-template-columns: 1fr; gap: 28px; }
+    /* Star-E beside each reason instead of over it, to keep the list short. */
+    .why li { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: center; }
+    .why .star { grid-column: 2; grid-row: 1 / span 2; height: 104px; margin: 0; }
+    .why .head { grid-column: 1; grid-row: 1; margin-bottom: 6px; gap: 10px; }
+    .why li p { grid-column: 1; grid-row: 2; align-self: start; }
+    .why .num { width: 36px; height: 36px; font-size: 17px; }
+    .why h3 { font-size: 1.3rem; }
+    .why li p { font-size: 15px; line-height: 1.5; max-width: 30rem; }
+    .why-close { font-size: 1.45rem; }
+    .why li, .faq details { --d: 0ms !important; }
+    .get { align-items: flex-start; padding-top: calc(var(--nav-h) + 8px); padding-bottom: 20px; }
+    .get-card { grid-template-columns: 1fr; padding: 32px 24px 28px; gap: 8px; }
+    .get-star { grid-row: 1; width: min(52%, 190px); }
+    .get h2 { font-size: clamp(2.2rem, 10vw, 3.2rem); margin-bottom: 20px; }
+    .get p { font-size: 15px; line-height: 1.5; }
+    .faq { grid-template-columns: 1fr; align-items: start; align-content: start; gap: 24px; padding-top: calc(var(--nav-h) + 3svh); }
+    .faq h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 8px; }
+    .faq-intro p { font-size: 15px; }
+    .faq summary { font-size: 1.1rem; padding: 13px 0; gap: 14px; }
+    .faq summary i { width: 32px; height: 32px; }
+    .faq details p { font-size: 15px; line-height: 1.5; padding: 0 0 16px; }
+  }
+
+  /* Nothing travels: no entrance, no glide; things fade where they are. */
+  /* The one-row footer needs about 905px; below that the copyright takes
+     its own line, so no divider is left starting a line. */
+  @media (max-width: 1023px) {
+    .foot-row { display: block; }
+    .foot-row p { margin: 0 0 12px; }
+    .foot li:first-child { padding-left: 0; border-left: 0; }
+  }
+
+  /* The narrowest phones: each macro's grams go under its name. */
+  @media (max-width: 379px) {
+    /* "Bantuan" and "Indonesia" run longer than Help and Privacy did. */
+    .nav ul { gap: 0; }
+    .nav ul :is(a, button) { padding-inline: 9px; }
+    .scan-macros li { grid-template-columns: 1fr; gap: 2px; }
+    .scan-macros i { margin-top: 6px; }
+  }
+
+  @media (max-width: 639px) {
+    .foot { padding: 32px var(--gutter) 28px; }
+    .foot-logo { height: 24px; }
+    .foot-row { display: block; margin-top: 22px; padding-top: 20px; }
+    .foot-row p { margin: 0 0 14px; }
+    .foot ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+    .foot li { padding: 0; border: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav, .nav *, .nav::after { transition: none !important; }
+    .scan-line { display: none; }
+    .scan-tags li, .scan-macros i { transition: none; }
+    .hero-line .line > span, .cta { animation: none; }
+    .phone .shot { transform: none; transition: opacity 300ms ease-out; }
+    .reveal .r { transition: opacity 400ms ease-out; }
+    .reveal .r:not(.in) { filter: none; }
+    .faq details::details-content { transition: none; }
+    .faq summary i { transition: none; }
+    .get-star img { animation: none; }
+  }
+  /* Lenis's own stylesheet (lenis@1.3.27/dist/lenis.css), inlined. */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+  .lenis.lenis-smooth iframe { pointer-events: none; }
+</style>
+</head>
+<body>
+
+<nav class="nav on-light" aria-label="Utama">
+  <a class="wordmark" href="/id/" aria-label="Beranda Calore">
+    <img class="on-light-logo" src="/assets/nav-logo-dark.png" alt="" width="420" height="75">
+    <img class="on-dark-logo" src="/assets/nav-logo-light.png" alt="" width="420" height="75">
+  </a>
+  <ul>
+    <li><a href="/feedback/id/">Bantuan</a></li>
+    <!-- Switches every word on the page between English and Indonesian; see
+         the script after the footer. It names the language it switches to. -->
+    <li><a class="lang" href="/" lang="en" hreflang="en" aria-label="Read in English">English</a></li>
+  </ul>
+</nav>
+
+<main>
+<div class="story">
+  <span class="stop" style="top:0" aria-hidden="true"></span>
+
+  <div class="stage">
+    <div class="sun" aria-hidden="true"></div>
+
+    <div class="hero-line">
+      <div class="hero-text">
+        <h1 class="display">
+          <span class="grp"><span class="line"><span>Cukup</span></span> <span class="line"><span>foto.</span></span></span>
+          <span class="grp"><span class="line"><span>Kami yang</span></span> <span class="line"><span>hitung.</span></span></span>
+        </h1>
+        <!-- The public TestFlight beta; swap in the App Store link once Calore is live. -->
+        <a class="cta" href="https://testflight.apple.com/join/UWBtjBtW">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>
+          <span>Ikut beta di TestFlight</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="body">
+        <span class="btn l" style="top:252px;height:74px"></span>
+        <span class="btn l" style="top:384px;height:132px"></span>
+        <span class="btn l" style="top:540px;height:132px"></span>
+        <span class="btn r" style="top:420px;height:204px"></span>
+        <span class="btn r" style="top:840px;height:144px"></span>
+        <div class="screen">
+          <img class="shot on" src="/assets/app-home.webp" width="1320" height="2868" fetchpriority="high"
+               alt="Layar Beranda Calore: Selamat siang, Thomas. Sisa 2.300 kkal hari ini, dengan protein, karbo, dan lemak di bawahnya, serta satu makanan yang tercatat.">
+          <img class="shot" src="/assets/app-meals.webp" width="1320" height="2868" decoding="async"
+               alt="Tab Makanan: minggu lalu dengan rata-rata harian 1.384 kkal, dan empat makanan yang tercatat pada Senin, 23 November.">
+          <img class="shot" src="/assets/app-goals.webp" width="1320" height="2868" decoding="async"
+               alt="Tab Target: 810 dari 3.110 kkal, protein, karbo, dan lemak dibanding targetnya, dan berat badan 70 kg menuju 73 kg.">
+          <img class="shot" src="/assets/app-social.webp" width="1320" height="2868" decoding="async"
+               alt="Tab Sosial: postingan makan siang seorang teman dengan fotonya, 810 kkal, makro, reaksi, dan tombol Catat ini.">
+          <span class="island"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- The sections scroll past the pinned phone; each switches its screen
+       to the tab it talks about. -->
+  <div class="sections">
+    <div class="lead" aria-hidden="true"></div>
+
+    <section class="section">
+      <div class="copy">
+        <h2 class="display"><span>Setiap makanan, dihitung dari</span> <em><span>satu foto.</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+        <p>Foto apa yang kamu makan. Calore menghitung kalori, protein, karbo, dan lemaknya, lalu mencatat harimu dibanding target yang dibuat untuk tubuhmu.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <h2 class="display">Lihat lagi hari mana pun.</h2>
+        <p>Tab Makanan menyimpan setiap hari yang sudah kamu catat. Pilih satu hari dalam seminggu untuk melihat tiap makanan beserta kalori dan makronya, total hari itu, dan rata-rata harianmu minggu itu.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <h2 class="display">Target yang dibuat untuk tubuhmu.</h2>
+        <p>Calore menghitung target kalori, protein, karbo, dan lemakmu dari tubuh dan kecepatan yang kamu pilih, lalu menunjukkan hari ini dibanding tiap target. Catat berat badanmu untuk melihat seberapa jauh lagi targetmu, dan kira-kira berapa lama lagi.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="copy">
+        <h2 class="display">Makan bareng teman.</h2>
+        <p>Tambah teman dan lihat apa yang mereka makan. Semangati makanannya, tinggalkan komentar, atau catat menu yang sama untuk dirimu sendiri.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- A real scan: the warteg lunch from the Social tab, with the totals
+     Calore gave it. The app only gives totals, so the parts it found are
+     named without numbers of their own. -->
+<section class="scan" aria-labelledby="scan-title">
+  <div class="scan-text part r">
+    <h2 class="display" id="scan-title"><span>Satu foto.</span> <em><span>Semua angkanya.</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+    <p>Makan siang warteg sungguhan, dipindai di Calore. Calore mengenali tiap bagian di piring, lalu menjumlahkan kalori, protein, karbo, dan lemaknya.</p>
+  </div>
+  <figure class="scan-photo part r" style="--d:120ms">
+    <img src="/assets/warteg-plate.webp" width="800" height="800" loading="lazy" decoding="async"
+         alt="Makan siang warteg di piring bermotif bunga: nasi, telur dadar tebal, tempe, tahu, dan sayur tumis.">
+    <span class="scan-frame" aria-hidden="true"></span>
+    <span class="scan-line" aria-hidden="true"></span>
+    <ul class="scan-tags" aria-label="Yang ditemukan Calore di piring">
+      <li style="--x:28%;--y:74%;--i:0">Nasi</li>
+      <li class="to-left" style="--x:62%;--y:38%;--i:1">Telur dadar</li>
+      <li class="to-left" style="--x:93%;--y:21%;--i:2">Tempe</li>
+      <li class="to-left" style="--x:90%;--y:60%;--i:3">Sayur tumis</li>
+      <li class="to-left" style="--x:84%;--y:88%;--i:4">Tahu</li>
+    </ul>
+  </figure>
+  <div class="scan-card part r" style="--d:240ms">
+    <p class="scan-dish">Nasi dengan telur dadar, tempe orek, tahu, dan sayur tumis</p>
+    <p class="scan-local" lang="id">Nasi dengan telur dadar, tempe orek, tahu, dan sayur tumis</p>
+    <p class="scan-kcal"><span data-count="810">810</span> <small>kkal</small></p>
+    <!-- Each bar is that macro's share of the meal's calories, as in the app. -->
+    <ul class="scan-macros">
+      <li style="--share:17%;--fill:#7dbb2e;--ink:#3e7b1e"><span>Protein</span><b><span data-count="35">35</span>g</b><i></i></li>
+      <li style="--share:39%;--fill:#f2c200;--ink:#866700"><span>Karbo</span><b><span data-count="78">78</span>g</b><i></i></li>
+      <li style="--share:43%;--fill:#e8794a;--ink:#b04e18"><span>Lemak</span><b><span data-count="39">39</span>g</b><i></i></li>
+    </ul>
+  </div>
+</section>
+
+<!-- After the phone has gone: the case for Calore, in one screen. -->
+<section class="why" aria-labelledby="why-title">
+  <h2 class="display part r" id="why-title"><span>Kenapa</span> <em>Calore?<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+  <ol>
+    <li class="part r" style="--d:0ms">
+      <img class="star" src="/assets/star-camera.webp" width="343" height="400" alt="Star-E memotret dengan kamera" loading="lazy" decoding="async">
+      <div class="head"><span class="num" aria-hidden="true">1</span><h3 class="display">Cukup satu foto.</h3></div>
+      <p>Tak perlu mencari atau mengetik bahan. Foto piringmu, satu meja bersama, atau label gizi, dan Calore mengurus sisanya dalam hitungan detik.</p>
+    </li>
+    <li class="part r" style="--d:120ms">
+      <img class="star" src="/assets/star-laptop.webp" width="353" height="400" alt="Star-E mengetik di laptop" loading="lazy" decoding="async">
+      <div class="head"><span class="num" aria-hidden="true">2</span><h3 class="display">Star-E menjelaskannya dengan bahasa sederhana.</h3></div>
+      <p>Star-E, maskot Calore, menjelaskan arti angka-angkamu tepat di sebelahnya. Terlewat sehari? Tak perlu merasa bersalah, tak ada omelan.</p>
+    </li>
+    <li class="part r" style="--d:240ms">
+      <img class="star" src="/assets/star-friends.webp" width="499" height="400" alt="Star-E bersama teman-temannya, alpukat dan apel yang ceria" loading="lazy" decoding="async">
+      <div class="head"><span class="num" aria-hidden="true">3</span><h3 class="display">Makan lebih baik, bareng-bareng.</h3></div>
+      <p>Tambah teman, lihat makanan yang mereka bagikan, dan saling menyemangati. Kamu yang memilih apa yang dibagikan. Sisanya tetap privat.</p>
+    </li>
+  </ol>
+  <p class="display why-close part r">Foto makanan apa pun. Pahami dengan bahasa sederhana. Jalani perjalananmu bareng teman.</p>
+</section>
+
+<section class="faq" aria-labelledby="faq-title">
+  <div class="faq-intro part r">
+    <h2 class="display" id="faq-title">Tanya jawab.</h2>
+    <p>Pertanyaanmu tidak ada? <a href="/feedback/id/">Tanya kami</a> dan kami akan membalasmu.</p>
+  </div>
+  <div class="faq-list">
+      <details class="part r" style="--d:60ms">
+        <summary><span>Bagaimana cara mendapatkan Calore?</span><i aria-hidden="true"></i></summary>
+        <p>Calore sedang beta di iPhone. <a href="https://testflight.apple.com/join/UWBtjBtW">Ikut beta di TestFlight</a> dan Calore terpasang seperti aplikasi lainnya. Beta ini terbuka untuk 10.000 orang.</p>
+      </details>
+      <details class="part r" style="--d:120ms">
+        <summary><span>Apakah Calore gratis?</span><i aria-hidden="true"></i></summary>
+        <p>Ya. Calore gratis dipakai, dengan beberapa kali pindai per hari. Calore Pro adalah langganan opsional yang memberimu lebih banyak pindaian per hari dan fitur tambahan seperti beberapa foto untuk satu makanan. Kamu membelinya lewat App Store dan bisa membatalkannya kapan saja.</p>
+      </details>
+      <details class="part r" style="--d:180ms">
+        <summary><span>Seberapa akurat angkanya?</span><i aria-hidden="true"></i></summary>
+        <p>Setiap pindaian adalah perkiraan. Foto tidak bisa menunjukkan semua isi hidangan, seperti minyak untuk memasaknya, jadi kalau porsinya terlihat kurang pas, kamu bisa mengoreksinya.</p>
+      </details>
+      <details class="part r" style="--d:240ms">
+        <summary><span>Bisakah aku memindai makanan kemasan?</span><i aria-hidden="true"></i></summary>
+        <p>Bisa. Pindai label gizi di kemasannya dan Calore akan membaca angkanya.</p>
+      </details>
+      <details class="part r" style="--d:300ms">
+        <summary><span>Bagaimana Calore menentukan targetku?</span><i aria-hidden="true"></i></summary>
+        <p>Dari usia, jenis kelamin, tinggi badan, berat badan, target berat, dan seberapa aktif kamu. Calore menghitung target kalori harian dan berapa banyak protein, karbo, dan lemak yang perlu kamu capai.</p>
+      </details>
+      <details class="part r" style="--d:360ms">
+        <summary><span>Siapa yang bisa melihat makanan dan fotoku?</span><i aria-hidden="true"></i></summary>
+        <p>Hanya kamu, kecuali kamu membagikan makanan ke teman-temanmu. Foto disimpan di penyimpanan privat, dan Calore tidak punya iklan atau pelacak. AI yang membaca fotomu hanya menerima fotonya, bukan nama atau emailmu, dan tidak dilatih dengannya.</p>
+      </details>
+      <details class="part r" style="--d:420ms">
+        <summary><span>Apakah Calore nasihat medis?</span><i aria-hidden="true"></i></summary>
+        <p>Bukan. Calore membantumu mencatat apa yang kamu makan. Kalau kamu sedang hamil, punya kondisi kesehatan, atau punya riwayat gangguan makan, bicarakan dulu dengan dokter atau ahli gizi sebelum mengubah pola makanmu.</p>
+      </details>
+      <details class="part r" style="--d:480ms">
+        <summary><span>Bagaimana cara menghapus akunku?</span><i aria-hidden="true"></i></summary>
+        <p>Di aplikasi, buka Profil, lalu Akun, lalu Hapus akun. Semuanya langsung dihapus. Tidak punya aplikasinya? Kirim email ke <a href="mailto:admin@caloreai.app">admin@caloreai.app</a> dari alamat email akunmu. <a href="/hapus-akun/">Selengkapnya tentang menghapus akun</a></p>
+      </details>
+  </div>
+</section>
+
+<!-- The last word before the footer; the two share the final screen. -->
+<section class="get" aria-labelledby="get-title">
+  <div class="get-card part r" data-header-surface="dark">
+    <div class="get-text">
+      <h2 class="display" id="get-title"><span>Foto</span> <em><span>makanan berikutnya.</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 50 5, 120 4, 197 10" fill="none" stroke="#ffda1f" stroke-width="9" stroke-linecap="round"/></svg></em></h2>
+      <p>Ambil foto dan Calore menghitung kalori, protein, karbo, dan lemaknya untukmu. Gratis dipakai.</p>
+      <!-- The public TestFlight beta; swap in the App Store link once Calore is live. -->
+      <a class="cta cta-sun" href="https://testflight.apple.com/join/UWBtjBtW">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>
+        <span>Ikut beta di TestFlight</span>
+      </a>
+      <small class="get-note">Gratis di iPhone, untuk 10.000 orang pertama.</small>
+    </div>
+    <div class="get-star" aria-hidden="true">
+      <img src="/assets/star-bowl.webp" width="499" height="560" alt="" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img class="foot-logo" src="/assets/calore-logo-white.png" width="466" height="84" alt="Calore">
+  <div class="foot-row">
+    <p><span>Hak cipta</span> © <span class="foot-year">2026</span> Calore. <span>Semua hak dilindungi.</span></p>
+    <ul>
+      <li><a href="/ketentuan/">Ketentuan Layanan</a></li>
+      <li><a href="/privasi/">Kebijakan Privasi</a></li>
+      <li><a href="/feedback/id/">Bantuan & masukan</a></li>
+      <li><a href="/hapus-akun/">Hapus akun</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="chin" aria-hidden="true"></div>
+
+<script>
+// The header has no background of its own, so it reads the surface behind
+// it and takes .on-dark or .on-light. Only the section (or anything marked
+// with data-header-surface) and its ancestors count, never the pictures and
+// cards inside, so the colour doesn't flicker over small things.
+(() => {
+  const header = document.querySelector('.nav');
+  if (!header) return;
+  const SECTION = '[data-header-surface], section, footer, main > *, body > *';
+  // Words and pictures that would run into the header if they slid under it.
+  const CONTENT = 'h1, h2, h3, p, li, summary, small, img, .phone, .cta, .get-card, .foot-row';
+
+  const hit = (x, y) => document.elementsFromPoint(x, y).find(el => !header.contains(el));
+
+  function rgba(c) {
+    const m = c.match(/[\d.]+/g);
+    return m ? { r: +m[0], g: +m[1], b: +m[2], a: m[3] === undefined ? 1 : +m[3] } : null;
+  }
+  function tone(el) {
+    if (!el) return 'light';
+    const section = el.closest(SECTION) || el;
+    const marked = section.dataset && section.dataset.headerSurface;
+    if (marked === 'dark' || marked === 'light') return marked;
+    for (let n = section; n && n !== document.documentElement; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      if (cs.backgroundImage && cs.backgroundImage !== 'none') return 'dark';
+      const c = rgba(cs.backgroundColor);
+      if (c && c.a > 0.08) return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b < 160 ? 'dark' : 'light';
+    }
+    return 'light';
+  }
+  // How visible an element really is, through every faded ancestor.
+  function seen(el) {
+    let o = 1;
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      if (cs.visibility === 'hidden' || cs.display === 'none') return 0;
+      o *= +cs.opacity;
+      if (o < 0.05) return 0;
+    }
+    return o;
+  }
+  function busy(band) {
+    const marked = document.elementsFromPoint(band.left + band.width / 2, band.bottom - 4)
+      .find(el => !header.contains(el) && el.closest('[data-header-frosted]'));
+    if (marked) return true;
+    for (const el of document.querySelectorAll(CONTENT)) {
+      if (header.contains(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.bottom > band.top && r.top < band.bottom && r.right > band.left && r.left < band.right && r.height && seen(el) > 0.05) return true;
+    }
+    return false;
+  }
+
+  let queued = 0;
+  function update() {
+    queued = 0;
+    const band = header.getBoundingClientRect();
+    const x = band.left + band.width / 2;
+    const top = hit(x, band.top + 4), bottom = hit(x, band.bottom - 4);
+    const dark = tone(bottom || top) === 'dark';
+    header.classList.toggle('on-dark', dark);
+    header.classList.toggle('on-light', !dark);
+    header.classList.toggle('header-frosted', busy(band));
+  }
+  const queue = () => { if (!queued) queued = requestAnimationFrame(update); };
+
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('popstate', queue);
+  addEventListener('hashchange', queue);
+  // Words that fade in after the scroll has stopped count once they're in.
+  addEventListener('transitionend', queue);
+  addEventListener('animationend', queue);
+  addEventListener('load', queue);
+  new ResizeObserver(queue).observe(document.body);
+  queue();
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha256-gPU+d/HBPjefwkbSteKZGI4gvLKy/n67E+jox1Y6bac=" crossorigin="anonymous"></script>
+<script>
+(() => {
+  const story = document.querySelector('.story');
+  const stage = story.querySelector('.stage');
+  const line = story.querySelector('.hero-line');
+  const heroText = line.querySelector('.hero-text');
+  const heroCta = heroText.querySelector('.cta');
+  const sun = story.querySelector('.sun');
+  const phone = story.querySelector('.phone');
+  const sections = [...story.querySelectorAll('.sections .section')];
+  const copies = sections.map(s => s.querySelector('.copy'));
+  const shots = [...phone.querySelectorAll('.shot')];
+  const scan = document.querySelector('.scan');
+  const why = document.querySelector('.why');
+  const faq = document.querySelector('.faq');
+  const get = document.querySelector('.get');
+  const foot = document.querySelector('.foot');
+  foot.querySelector('.foot-year').textContent = new Date().getFullYear();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      document.documentElement.classList.toggle('foot-in', e.isIntersecting);
+    }).observe(foot);
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const touch = matchMedia('(hover: none) and (pointer: coarse)');
+
+  // Decode the later screens early, so none switches in blank.
+  addEventListener('load', () => shots.forEach(img => {
+    img.decode && img.decode().catch(() => {});
+  }));
+
+  const PW = phone.offsetWidth, PH = phone.offsetHeight;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const inOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const out = t => 1 - Math.pow(1 - t, 3);
+  const span = (u, a, b) => clamp((u - a) / (b - a));   // progress of u through [a, b]
+  const mix = (a, b, t) => ({ s: lerp(a.s, b.s, t), x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) });
+  const pose = p => `translate3d(${p.x - PW / 2}px, ${p.y - PH / 2}px, 0) scale(${p.s})`;
+
+  // The timeline, in screen-heights of scroll. The page rests at 0 (half
+  // phone); section i rests at FIRST + i, beside the pinned phone. FIRST
+  // matches the 200svh lead.
+  const T = {
+    rise: [0, 0.9],       // the big top half of the phone → the whole phone
+    leave: [1.0, 1.6],    // the line dissolves and the sun burns off
+  };
+  const FIRST = 2;
+
+  let vw, vh, wide, navH, start, centre, rest;
+
+  function layout() {
+    vw = stage.clientWidth;
+    vh = stage.clientHeight;
+    wide = vw >= 900;
+    navH = wide ? 76 : 64;
+    const fit = top => {
+      const s = Math.min((vh - top - 18) / PH, vw * 0.78 / PW);
+      return { s, x: vw / 2, y: top + PH * s / 2 };
+    };
+
+    if (wide) {
+      // The phone keeps to the right the whole way; the hero only makes it big.
+      const s1 = Math.min((vh - navH - 40) / PH, 0.82);
+      const x = Math.min(vw * 0.7, vw - 88 - PW * s1 / 2);
+      centre = rest = { s: s1, x, y: navH / 2 + vh / 2 };
+      // Opening: big, from just under the nav, with only its top half on screen.
+      const top = navH + vh * 0.06;
+      const s0 = Math.min((vh - top) / (PH * 0.56), 2 * (vw - 24 - x) / PW, 1);
+      start = { s: s0, x, y: top + PH * s0 / 2 };
+      const gutter = parseFloat(getComputedStyle(heroText).left) || 0;
+      line.style.setProperty('--text-w', Math.max(240, x - PW * s0 / 2 - 48 - gutter) + 'px');
+    } else {
+      line.style.removeProperty('--text-w');
+      centre = fit(line.offsetTop + line.offsetHeight + 22);
+      // Under the tallest section's copy, so no line is ever covered.
+      rest = fit(navH + vh * 0.03 + Math.max(...copies.map(c => c.offsetHeight)) + 22);
+      // Opening: the same phone sunk so only its top half shows.
+      start = { s: centre.s * 1.1, x: centre.x, y: centre.y + PH * centre.s * 0.3 };
+    }
+
+    // The last section and the footer share the final screen.
+    document.documentElement.style.setProperty('--foot-h', foot.offsetHeight + 'px');
+
+    // The sun sits behind the top of the phone, a little wider than it.
+    const d = PW * start.s * 1.3;
+    sun.style.width = sun.style.height = d + 'px';
+  }
+
+  // A short entrance on load: the phone and the sun settle in as the line rises.
+  const BOOT_MS = 1300;
+  let boot = reduce.matches ? 1 : 0, bootAt = 0;
+
+  // Words scroll past the phone, coming out of a blur as they reach their
+  // place and going back into one as they leave.
+  function show(el, o, blur) {
+    el.style.opacity = o;
+    el.style.filter = blur && o < 0.999 ? `blur(${(1 - o) * 10}px)` : '';
+  }
+  // 1 when a section is in place, falling to 0 as it moves half a screen off.
+  const near = top => 1 - clamp((Math.abs(top) / vh - 0.12) / 0.5);
+
+  function render() {
+    const u = Math.max(0, (scrollY - story.offsetTop) / vh);
+    const rm = reduce.matches;
+    const b = out(boot);
+
+    // Phone: shrinks into full view, then (on small screens) drops below the
+    // Home copy.
+    let p;
+    if (rm) p = u < 0.5 ? start : u < 1.5 ? centre : rest;
+    else if (u < T.leave[0]) p = mix(start, centre, inOut(span(u, ...T.rise)));
+    else p = mix(centre, rest, inOut(span(u, ...T.leave)));
+    const lift = (1 - b) * vh * 0.22;
+    phone.style.transform = pose({ ...p, y: p.y + lift });
+
+    // The line dissolves outward from the phone, as if the phone were
+    // pushing it away, then blurs off.
+    const q = span(u, T.leave[0] - 0.05, T.leave[1] - 0.1);
+    if (rm) {
+      line.style.opacity = 1 - span(u, 1.0, 1.3);
+    } else {
+      // Mask coordinates are the line's own box; on small screens that box
+      // starts below the nav.
+      const cx = p.x - line.offsetLeft, cy = p.y - PH * p.s / 2 - line.offsetTop;
+      const fade = Math.max(vw, vh) * 0.35;
+      // On wide screens the dissolve starts at the headline's right edge.
+      const inner = wide ? cx - (heroText.offsetLeft + heroText.offsetWidth) : 0;
+      const r = lerp(inner - fade, Math.max(vw, vh) * 1.1, Math.pow(q, 1.4));
+      const mask = q > 0 ? `radial-gradient(circle at ${cx}px ${cy}px, transparent ${r}px, #000 ${r + fade}px)` : '';
+      line.style.webkitMaskImage = line.style.maskImage = mask;
+      line.style.filter = q > 0.001 ? `blur(${q * q * 14}px)` : '';
+      line.style.opacity = 1 - span(u, T.leave[0] + 0.35, T.leave[1] - 0.1);
+    }
+    // Once the line has gone, only its button leaves the page; the headline
+    // stays, unseen, for screen readers.
+    const gone = u > T.leave[1];
+    heroCta.style.visibility = gone ? 'hidden' : '';
+    if (gone) { line.style.filter = ''; line.style.webkitMaskImage = line.style.maskImage = ''; }
+
+    // The sun holds behind the hero, riding with the phone, then burns off.
+    const sq = rm ? span(u, 1.0, 1.3) : span(u, T.leave[0], T.leave[1] - 0.1);
+    const d = sun.offsetWidth;
+    const sx = p.x, sy = p.y - PH * p.s * 0.22 + lift;
+    sun.style.opacity = b * (1 - sq);
+    sun.style.transform = `translate3d(${sx - d / 2}px, ${sy - d / 2}px, 0) scale(${(0.6 + 0.4 * b) * (p.s / start.s) * (1 + (rm ? 0 : sq * 0.25))})`;
+
+
+    sections.forEach((s, i) => show(copies[i], near(s.getBoundingClientRect().top), !rm));
+
+    // The phone's screen follows the section closest to its place.
+    const next = Math.round(clamp(u - FIRST, 0, shots.length - 1));
+    if (next !== active) {
+      shots.forEach((img, i) => img.classList.toggle('on', i === next));
+      active = next;
+    }
+  }
+  let active = 0;
+
+  let queued = 0;
+  function frame(now) {
+    queued = 0;
+    if (boot < 1) {
+      bootAt = bootAt || now;
+      boot = clamp((now - bootAt) / BOOT_MS);
+      if (boot < 1) queue();
+    }
+    render();
+  }
+  function queue() { if (!queued) queued = requestAnimationFrame(frame); }
+
+  // ── Stops ──────────────────────────────────────────
+  // The page comes to rest only on a stop: the half phone, each section,
+  // and the footer. In between it follows the wheel or trackpad
+  // freely, through Lenis, and the moment the input stops it carries on to
+  // the next stop in the direction it was going. Keys step a stop at a time;
+  // a scrollbar drag settles on the nearest. Touch keeps the phone's own
+  // momentum and uses CSS scroll snapping with the same stops.
+  const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
+  const stops = () => {
+    const top = story.offsetTop, max = maxScroll();
+    const list = [top, ...sections.map(s => s.getBoundingClientRect().top + scrollY), ...partStops(scan), ...partStops(why), ...partStops(faq), ...partStops(get), max];
+    return [...new Set(list.map(y => Math.round(clamp(y, 0, max))))].sort((a, b) => a - b);
+  };
+  // Why Calore and the FAQ rest at their tops; where one runs past a screen
+  // (a narrow window, or several answers open), it also rests with each
+  // later part just under the nav.
+  function partStops(section) {
+    const list = [section.getBoundingClientRect().top + scrollY];
+    for (const b of section.querySelectorAll('.part')) {
+      const r = b.getBoundingClientRect(), last = list[list.length - 1];
+      const t = r.top + scrollY - navH - 24;
+      if (r.bottom + scrollY > last + vh - 24 && t > last + 40) list.push(t);
+    }
+    return list;
+  }
+  const nearest = y => stops().reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a);
+  const beyond = (y, dir) => {
+    const list = stops();
+    return dir > 0 ? (list.find(s => s > y + 2) ?? list[list.length - 1])
+                   : ([...list].reverse().find(s => s < y - 2) ?? 0);
+  };
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+  let target = null;   // the stop a glide is heading for
+  let from = null;     // the stop the current wheel gesture started from
+  let travel = 0;      // how far the gesture has turned the wheel since
+  let idle = 0;
+
+  function glideTo(to, { keys = false } = {}) {
+    to = Math.round(clamp(to, 0, maxScroll()));
+    if (!lenis || reduce.matches) {
+      target = null;
+      scrollTo({ top: to, behavior: reduce.matches ? 'instant' : 'smooth' });
+      return;
+    }
+    const dist = Math.abs(to - lenis.animatedScroll);
+    if (dist < 1) { target = null; return; }
+    target = to;
+    lenis.scrollTo(to, {
+      // Already moving after a wheel turn, so it eases out from speed; a key
+      // press starts from rest.
+      duration: keys ? 0.8 : 0.55 + 0.3 * Math.min(2, dist / vh),
+      easing: keys ? inOut : easeOut,
+      force: true,
+      onComplete: () => { if (target === to) target = null; },
+    });
+  }
+
+  // Where a wheel gesture lands: a nudge drifts back, anything more carries
+  // on to the next stop that way, and a long swipe to the stop nearest where
+  // it ran out. Turning the wheel again mid-glide simply continues from the
+  // stop it was heading for, so going back or on never waits.
+  function land() {
+    // Measured from the stop, not from where Lenis has got to: a turn made
+    // mid-glide counts from the stop the glide was heading for.
+    const at = clamp(from + travel, 0, maxScroll()), moved = at - from, dir = Math.sign(moved);
+    let to;
+    if (Math.abs(moved) < vh * 0.04) to = from;
+    else {
+      to = nearest(at + dir * vh * 0.4);
+      if ((to - from) * dir <= 0) to = beyond(from, dir);
+    }
+    from = null;
+    glideTo(to);
+  }
+
+  const lenis = window.Lenis && !touch.matches ? new Lenis({
+    autoRaf: true,
+    smoothWheel: !reduce.matches,
+    virtualScroll: ({ event, deltaY }) => {
+      if (!event.type.includes('wheel') || event.ctrlKey) return true;
+      if (from === null) { from = target ?? nearest(lenis.targetScroll); travel = 0; }
+      travel += deltaY;
+      target = null;
+      clearTimeout(idle);
+      idle = setTimeout(land, reduce.matches ? 60 : 140);
+      return true;
+    },
+  }) : null;
+  if (lenis) lenis.on('scroll', render);
+
+  addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    // Space belongs to the control it lands on: it opens an FAQ answer or
+    // presses a button.
+    if (e.key === ' ' && e.target.closest && e.target.closest('summary, button, [role="button"]')) return;
+    const down = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey);
+    const up = e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
+    if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      glideTo(e.key === 'Home' ? 0 : maxScroll(), { keys: true });
+    } else if (down || up) {
+      e.preventDefault();
+      // A second press mid-glide steps on from where the first was going.
+      glideTo(beyond(target ?? scrollY, down ? 1 : -1), { keys: true });
+    }
+  });
+
+  // Anything else that leaves the page between stops (a scrollbar drag,
+  // find-in-page) settles on the nearest once it holds still.
+  let settle = 0;
+  addEventListener('scroll', () => {
+    queue();
+    clearTimeout(settle);
+    if (touch.matches || from !== null || target !== null) return;
+    if (lenis && lenis.isScrolling === 'smooth') return;
+    settle = setTimeout(() => {
+      if (from === null && target === null) {
+        const to = nearest(scrollY);
+        if (Math.abs(to - scrollY) > 1) glideTo(to, { keys: true });
+      }
+    }, 220);
+  }, { passive: true });
+
+  // Why Calore's and the FAQ's parts come out of a blur as they scroll
+  // into view.
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+    }), { threshold: 0.2 });
+    [scan, why, faq, get].forEach(sec => {
+      sec.classList.add('reveal');
+      sec.querySelectorAll('.r').forEach(el => seen.observe(el));
+    });
+  }
+
+  // The scan plays each time the section comes into view: the line passes,
+  // the parts are named, then the totals count up from zero.
+  if ('IntersectionObserver' in window) {
+    const counts = [...scan.querySelectorAll('[data-count]')];
+    const reset = () => {
+      scan.classList.remove('run');
+      if (!reduce.matches) counts.forEach(el => { el.textContent = '0'; });
+    };
+    let timer = 0, raf = 0;
+    const play = () => {
+      scan.classList.add('run');
+      if (reduce.matches) { counts.forEach(el => { el.textContent = el.dataset.count; }); return; }
+      timer = setTimeout(() => {
+        let t0 = 0;
+        const tick = now => {
+          t0 = t0 || now;
+          const t = out(clamp((now - t0) / 1100));
+          counts.forEach(el => { el.textContent = Math.round(+el.dataset.count * t); });
+          if (t < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      }, 1850);
+    };
+    scan.classList.add('armed');
+    reset();
+    // Never scan an empty frame: wait for the photo, which starts loading
+    // once the rest of the page has.
+    const photo = scan.querySelector('.scan-photo img');
+    const ready = () => photo.decode ? photo.decode().catch(() => {}) : Promise.resolve();
+    addEventListener('load', () => { photo.loading = 'eager'; });
+    let waiting = false, inView = false;
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (e.intersectionRatio >= 0.45 && !scan.classList.contains('run') && !waiting) {
+        waiting = true;
+        ready().then(() => { waiting = false; if (inView) play(); });
+      }
+      else if (!inView) { clearTimeout(timer); cancelAnimationFrame(raf); reset(); }
+    }, { threshold: [0, 0.45] }).observe(scan);
+  }
+
+  function relayout() { layout(); queue(); }
+  new ResizeObserver(relayout).observe(stage);
+  reduce.addEventListener('change', () => { boot = 1; relayout(); });
+  addEventListener('langchange', relayout);
+  document.fonts && document.fonts.ready.then(relayout);
+  layout();
+  render();
+  queue();
+})();
+</script>
+</body>
+</html>
