@@ -16,7 +16,7 @@
   <header><a class="wordmark" href="/privasi/"><img src="../calore-wordmark.png" alt="Calore"></a><a class="lang" href="../privacy/">English</a></header>
 
   <h1>Kebijakan privasi</h1>
-  <p class="updated">Diperbarui 21 November 2026</p>
+  <p class="updated">Diperbarui 16 Desember 2026</p>
 
   <p>Calore mencatat apa yang Anda makan dari sebuah foto. Halaman ini
     menjelaskan data apa yang kami kumpulkan, untuk apa, siapa saja yang
@@ -27,6 +27,9 @@
   <ul>
     <li><strong>Alamat email Anda</strong>, untuk membuat akun dan mengirim kode
       masuk.</li>
+    <li><strong>Nama pengguna, foto profil, dan teman Anda</strong>, supaya
+      teman bisa menemukan Anda dan melihat apa yang Anda bagikan. Lihat
+      <a href="#teman">Yang dilihat teman Anda</a> di bawah.</li>
     <li><strong>Data yang Anda isi sendiri</strong>: nama, usia, jenis kelamin,
       tinggi, berat, target berat badan, dan tingkat aktivitas. Semuanya dipakai
       untuk menghitung target kalori dan makro harian Anda.</li>
@@ -38,20 +41,60 @@
       menampilkannya kembali nanti.</li>
   </ul>
   <p>Kami tidak mengambil kontak, lokasi, atau aktivitas Anda di aplikasi lain.
-    Calore tidak memuat satu pun alat pelacak iklan maupun analitik.</p>
+    Calore tidak memuat iklan, ID iklan, maupun alat pelacak iklan.</p>
+
+  <h2 id="penggunaan">Data penggunaan</h2>
+  <p>Calore memakai <strong>PostHog</strong>, yang servernya berada di Uni
+    Eropa, untuk menghitung cara aplikasi dipakai. Yang dicatat:</p>
+  <ul>
+    <li>halaman utama mana yang Anda buka, dan kapan aplikasi dibuka dan
+      ditutup;</li>
+    <li>beberapa tindakan, seperti menyelesaikan pengaturan awal, masuk ke
+      akun, memindai atau mencatat makanan, mencapai batas pindaian harian,
+      melihat halaman Calore Pro, mulai berlangganan, dan mengirim permintaan
+      pertemanan, beserta jumlahnya, misalnya berapa foto dalam satu
+      pindaian;</li>
+    <li>versi aplikasi, model ponsel, sistem operasi, dan bahasa Anda.</li>
+  </ul>
+  <p>Setelah Anda masuk, data ini dikaitkan ke akun Anda hanya lewat nomor
+    akun, tidak pernah lewat nama atau email. Data ini tidak pernah memuat foto
+    Anda, apa yang Anda makan, deskripsi atau keterangan makanan, berat badan
+    atau data tubuh lainnya, tanggal lahir, maupun pembayaran Anda. Kami
+    meminta PostHog untuk tidak menebak lokasi Anda dari alamat IP. Data ini
+    tidak dipakai untuk iklan dan tidak digabungkan dengan data dari aplikasi
+    perusahaan lain.</p>
+  <p>Untuk mematikannya: <strong>Profil → Bagikan data penggunaan</strong>.
+    Selama dimatikan, aplikasi tidak mengirim apa pun ke PostHog. Pilihan ini
+    tersimpan di ponsel Anda, juga setelah Anda keluar dari akun.</p>
 
   <h2>Siapa saja yang melihatnya</h2>
   <ul>
     <li><strong>Supabase</strong> menyimpan akun, data, dan foto Anda. Foto
       disimpan di penyimpanan tertutup, dan tautannya hanya berlaku
       sementara.</li>
-    <li><strong>Penyedia model AI kami</strong>, saat ini Anthropic, menerima foto
-      setiap kali Anda memindai makanan atau label gizi, beserta deskripsi
-      yang Anda ketik dan nama makanannya, untuk memperkirakan isinya. Yang
-      mereka terima hanya itu, bukan nama, email, atau data lain tentang Anda,
-      dan mereka tidak memakainya untuk melatih model mereka.</li>
+    <li><strong>Anthropic</strong> (pembuat Claude), saat ini penyedia model AI
+      kami, menerima foto setiap kali Anda memindai makanan atau label gizi,
+      untuk mengenali makanannya dan memperkirakan gizinya. Anthropic juga
+      menerima deskripsi yang Anda ketik saat memindai beserta nama makanannya,
+      nama hidangan yang Anda koreksi, dan bahasa aplikasi Anda. Anthropic tidak
+      menerima nama, email, atau data lain tentang Anda, dan tidak memakai data
+      yang diterimanya untuk melatih modelnya.</li>
     <li><strong>Penyedia email kami</strong> menerima alamat email Anda, supaya
       kode masuk dan kode atur ulang kata sandi bisa terkirim.</li>
+    <li><strong>Apple atau Google</strong>, kalau Anda masuk lewat mereka,
+      memastikan identitas Anda dan memberi kami alamat email Anda (serta nama
+      Anda, kalau Anda izinkan). Mereka tidak menerima data Calore Anda.</li>
+    <li><strong>RevenueCat</strong>, bersama App Store Apple atau Google Play,
+      mengurus langganan Calore Pro. Mereka mengetahui nomor akun dan
+      pembelian Anda; pembayarannya sendiri diurus oleh toko aplikasi. Kami
+      tidak pernah melihat data kartu Anda.</li>
+    <li><strong>Apple</strong> mengantarkan notifikasi ke iPhone Anda, misalnya
+      permintaan pertemanan, kalau Anda mengizinkannya. Apple menerima isi
+      notifikasi dan alamat notifikasi perangkat Anda.</li>
+    <li><strong>PostHog</strong> (Uni Eropa) menerima data penggunaan yang
+      dijelaskan di atas, kecuali Anda mematikannya.</li>
+    <li><strong>Teman Anda</strong> melihat makanan yang Anda bagikan kepada
+      mereka. Lihat di bawah.</li>
   </ul>
   <p>Itu daftar lengkapnya. Kami tidak menjual data Anda, dan tidak
     membagikannya ke pengiklan atau pialang data.</p>
@@ -59,12 +102,40 @@
   <h2>Data gizi dipakai bersama, catatan makan Anda tidak</h2>
   <p>Calore memakai satu pustaka data gizi bersama untuk semua penggunanya,
     supaya satu makanan tidak perlu dikenali berulang kali. Pustaka itu
-    menjelaskan makanan, bukan orang. Catatan makan Anda sendiri, apa yang Anda
-    makan dan kapan, hanya bisa dilihat oleh Anda.</p>
+    menjelaskan makanan, bukan orang. Catatan makan Anda, apa yang Anda makan
+    dan kapan, adalah milik Anda. Orang lain hanya melihat makanan yang Anda
+    pilih untuk dibagikan kepada teman.</p>
+
+  <h2 id="teman">Yang dilihat teman Anda</h2>
+  <p>Teman adalah orang yang Anda tambahkan lewat nama pengguna, atau yang
+    bergabung lewat undangan Anda, dan sudah menerima. Tidak ada yang bisa
+    menjelajahi daftar pengguna.</p>
+  <p>Saat Anda menyimpan makanan, tombol <strong>Bagikan ke teman</strong>
+    menentukan apakah makanan itu diunggah. Tombol ini awalnya menyala;
+    matikan untuk menyimpan makanan itu untuk Anda sendiri. Makanan yang
+    dibagikan menampilkan kepada teman Anda:</p>
+  <ul>
+    <li>nama, nama pengguna, dan foto profil Anda;</li>
+    <li>foto dan nama makanannya, waktu makannya (sarapan, makan siang, dan
+      seterusnya), dan kapan;</li>
+    <li>berapa banyak yang Anda makan, beserta kalori, protein, karbohidrat,
+      dan lemaknya;</li>
+    <li>keterangan yang Anda tambahkan, serta reaksi dan komentar di
+      dalamnya.</li>
+  </ul>
+  <p>Teman tidak pernah melihat sisa catatan makan Anda, berat badan, data
+    tubuh, atau target Anda. Hanya teman Anda yang melihat unggahan Anda, dan
+    saat Anda berhenti berteman atau memblokir seseorang, unggahan Anda langsung
+    hilang dari feed mereka. Anda bisa menghapus unggahan kapan saja. Kalau
+    seseorang melaporkan unggahan atau komentar, kami membacanya untuk
+    memutuskan apakah perlu dihapus.</p>
 
   <h2>Berapa lama kami menyimpannya</h2>
   <p>Sampai Anda menghapusnya. Menghapus akun akan langsung menghapus profil,
-    catatan berat badan, catatan makan, dan foto Anda.</p>
+    catatan berat badan, catatan makan, foto, dan unggahan Anda. Data
+    penggunaan di PostHog hanya terkait dengan nomor akun Anda. Data itu
+    disimpan paling lama 12 bulan lalu dihapus, atau lebih cepat kalau Anda
+    memintanya.</p>
 
   <h2>Menghapus data Anda</h2>
   <p>Lewat aplikasi: <strong>Profil → Akun → Hapus akun</strong>.</p>
@@ -80,6 +151,53 @@
     Kata sandi Anda tidak pernah kami pegang. Proses masuk ditangani Supabase
     Auth, dan selain kata sandi Anda juga perlu memasukkan kode yang dikirim ke
     email Anda.</p>
+
+  <h2 id="dasar-hukum">Dasar kami memakai data Anda</h2>
+  <p>Kami mengelola data Anda berdasarkan Undang-Undang Nomor 27 Tahun 2022
+    tentang Pelindungan Data Pribadi, dan, kalau berlaku bagi Anda, General
+    Data Protection Regulation Uni Eropa. Setiap pemakaian punya dasar
+    hukumnya:</p>
+  <ul>
+    <li><strong>Untuk menjalankan aplikasi yang Anda daftari</strong> (akun,
+      catatan makan, foto, pindaian, teman, dan langganan): kami
+      memerlukannya untuk memenuhi perjanjian kami dengan Anda, yaitu
+      ketentuan penggunaan.</li>
+    <li><strong>Data tubuh Anda</strong> (usia, jenis kelamin, tinggi, berat,
+      dan target berat) serta catatan berat badan: persetujuan Anda, yang Anda
+      berikan saat mengisinya. Anda bisa mengubah atau menghapusnya kapan
+      saja.</li>
+    <li><strong>Data penggunaan</strong>: kepentingan sah kami untuk
+      mengetahui bagian aplikasi mana yang berjalan baik dan memperbaiki yang
+      belum. Datanya sedikit, tidak pernah dipakai untuk iklan, dan bisa Anda
+      matikan kapan saja (Profil → Bagikan data penggunaan).</li>
+    <li><strong>Notifikasi</strong>: persetujuan Anda, yang Anda berikan atau
+      tolak saat ponsel menanyakannya, dan bisa diubah di pengaturan
+      ponsel.</li>
+  </ul>
+
+  <h2 id="lokasi-data">Di mana data Anda disimpan</h2>
+  <p>Beberapa perusahaan di atas menyimpan data di luar Indonesia: PostHog di
+    Uni Eropa, sedangkan Anthropic, RevenueCat, dan penyedia kami lainnya
+    sebagian besar di Amerika Serikat. Kami hanya memakai penyedia yang
+    melindungi data pribadi setidaknya setara dengan kebijakan ini, dengan
+    perjanjian tertulis yang hanya mengizinkan mereka memakai data untuk
+    memberikan layanannya kepada kami.</p>
+
+  <h2 id="hak-anda">Hak Anda</h2>
+  <p>Anda bisa meminta kami untuk:</p>
+  <ul>
+    <li>memberi tahu data apa saja tentang Anda yang kami simpan, dan
+      memberikan salinannya;</li>
+    <li>memperbaiki data yang salah;</li>
+    <li>menghapus data Anda, atau berhenti memakai sebagiannya;</li>
+    <li>menarik persetujuan yang pernah Anda berikan, tanpa memengaruhi
+      pemrosesan sebelumnya.</li>
+  </ul>
+  <p>Sebagian besar bisa Anda lakukan sendiri di aplikasi. Untuk sisanya,
+    kirim email ke <a href="mailto:admin@caloreai.app">admin@caloreai.app</a>
+    dari alamat akun Anda; kami membalas dalam 3 hari. Kalau Anda tidak puas
+    dengan jawaban kami, Anda bisa mengadu ke lembaga pelindungan data pribadi
+    di tempat Anda tinggal.</p>
 
   <h2>Anak-anak</h2>
   <p>Calore tidak ditujukan untuk anak di bawah 13 tahun, dan kami tidak dengan
