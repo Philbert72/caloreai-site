@@ -251,8 +251,8 @@
     top: calc(50% + var(--nav-h) / 2);
     transform: translateY(-50%);
     width: var(--text-w, 40vw);
-    /* Two lines; the longer, "We count the rest.", is about 7.7em wide. */
-    font-size: min(clamp(2.5rem, 5vw, 5.5rem), calc(var(--text-w, 40vw) / 8));
+    /* Two lines; the longer, "Free calorie tracking.", is about 9em wide. */
+    font-size: min(clamp(2.5rem, 5vw, 5.5rem), calc(var(--text-w, 40vw) / 9.2));
   }
   .hero-line .grp { display: block; white-space: nowrap; }
   .hero-line .line { display: inline-block; vertical-align: top; overflow: hidden; padding-bottom: 0.06em; }
@@ -817,7 +817,7 @@
     .nav .wordmark img { height: 21px; }
     .nav ul :is(a, button) { padding: 7px 12px; font-size: 14px; }
     .hero-line { inset: calc(var(--nav-h) + 3svh) var(--gutter) auto; }
-    .hero-text { position: static; transform: none; width: auto; font-size: clamp(2rem, 10vw, 3.4rem); }
+    .hero-text { position: static; transform: none; width: auto; font-size: clamp(1.75rem, 9vw, 3.4rem); }
     .cta { margin-top: 18px; padding: 7px 18px 8px 12px; gap: 8px; border-radius: 12px; }
     .cta svg { width: 28px; height: 28px; }
     .cta-text span:first-child { font-size: 11px; }
@@ -935,8 +935,8 @@
     <div class="hero-line">
       <div class="hero-text">
         <h1 class="display">
-          <span class="grp"><span class="line"><span>Snap the</span></span> <span class="line"><span>plate.</span></span></span>
-          <span class="grp"><span class="line"><span>We count</span></span> <span class="line"><span>the rest.</span></span></span>
+          <span class="grp"><span class="line"><span>Free calorie</span></span> <span class="line"><span>tracking.</span></span></span>
+          <span class="grp"><span class="line"><span>Just snap</span></span> <span class="line"><span>the plate.</span></span></span>
         </h1>
         <!-- Calore on the App Store. -->
         <a class="cta" aria-label="Download on the App Store" href="https://apps.apple.com/id/app/calore/id6841574043">
