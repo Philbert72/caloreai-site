@@ -16,7 +16,7 @@
   <header><a class="wordmark" href="/privasi/"><img src="../calore-wordmark.png" alt="Calore"></a><a class="lang" href="../privacy/">English</a></header>
 
   <h1>Kebijakan privasi</h1>
-  <p class="updated">Diperbarui 16 Desember 2026</p>
+  <p class="updated">Diperbarui 31 Desember 2026</p>
 
   <p>Calore mencatat apa yang Anda makan dari sebuah foto. Halaman ini
     menjelaskan data apa yang kami kumpulkan, untuk apa, siapa saja yang
@@ -83,7 +83,9 @@
       menerima deskripsi yang Anda ketik saat memindai beserta nama makanannya,
       nama hidangan yang Anda koreksi, dan bahasa aplikasi Anda. Anthropic tidak
       menerima nama, email, atau data lain tentang Anda, dan tidak memakai data
-      yang diterimanya untuk melatih modelnya.</li>
+      yang diterimanya untuk melatih modelnya.
+      Kalau di foto ada produk kemasan, Anthropic juga mencari nama produk itu
+      di web untuk menemukan data gizi resminya.</li>
     <li><strong>Penyedia email kami</strong> menerima alamat email Anda, supaya
       kode masuk dan kode atur ulang kata sandi bisa terkirim.</li>
     <li><strong>Apple atau Google</strong>, kalau Anda masuk lewat mereka,
@@ -136,9 +138,13 @@
     memutuskan apakah perlu dihapus.</p>
 
   <h2>Berapa lama kami menyimpannya</h2>
-  <p>Sampai Anda menghapusnya. Menghapus akun akan langsung menghapus profil,
-    catatan berat badan, catatan makan, foto, dan unggahan Anda. Data
-    penggunaan di PostHog hanya terkait dengan nomor akun Anda. Data itu
+  <p>Sampai Anda menghapusnya. Menghapus akun akan menghapus profil, catatan
+    berat badan, catatan makan, foto, dan unggahan Anda. Jika foto belum bisa
+    dihapus dari penyimpanan, Calore akan mencoba lagi sampai terhapus. Kami
+    menyimpan kode satu arah yang dibuat dari nomor akun agar sesi lama tidak
+    bisa membuat ulang data Anda. Nomor akun, nama, dan email Anda tidak bisa
+    dibaca dari kode itu.</p>
+  <p>Data penggunaan di PostHog hanya terkait dengan nomor akun Anda. Data itu
     disimpan paling lama 12 bulan lalu dihapus, atau lebih cepat kalau Anda
     memintanya.</p>
 
